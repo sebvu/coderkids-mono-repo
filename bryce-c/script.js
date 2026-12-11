@@ -97,6 +97,7 @@
       readerBody.replaceChildren(clone);
       storyCloned = true;
     }
+    if (state.mode === "playing") togglePause();
     if (typeof storyDialog.showModal === "function") {
       if (!storyDialog.open) storyDialog.showModal();
       readerBody.scrollTop = 0;
@@ -114,6 +115,7 @@
   document.addEventListener("click", (e) => {
     const btn = e.target.closest?.(".zoom[data-lightbox]");
     if (!btn) return;
+    if (state.mode === "playing") togglePause();
     const src = btn.dataset.lightbox;
     const img = $("img", btn);
     lbImg.src = src;
@@ -357,6 +359,8 @@
   function startGame() {
     resetRun();
     state.mode = "playing";
+    pauseBtn.setAttribute("aria-pressed", "false");
+    pauseBtn.textContent = "⏸ Pause";
     hideOverlay();
     say("Wave 1 incoming. Move with arrows, WASD, or drag. Space = HONK.");
     beginWave(1);

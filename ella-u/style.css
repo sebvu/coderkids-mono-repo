@@ -406,6 +406,8 @@
   .crop.row-0 > img { top: 0; }
   .crop.row-1 > img { top: -100%; }
   .crop.row-2 > img { top: -200%; }
+  .crop.sq { aspect-ratio: 1 / 1; }
+  .crop.sq > img { position: static; width: 100%; height: 100%; object-fit: cover; }
 
   .lightbox {
     width: min(980px, 94vw); max-width: 94vw; max-height: 92vh; padding: 0;
@@ -602,9 +604,23 @@
     background: linear-gradient(170deg, #fffafd, #fdf0f6);
     border-color: rgba(226, 121, 184, 0.28);
   }
+  html[data-theme="light"] .section.alt { background: #fbf0f6; border-block-color: rgba(226, 121, 184, 0.18); }
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .pet-card,
+  html[data-theme="light"] .game-card,
+  html[data-theme="light"] .nook,
+  html[data-theme="light"] .chat-shell,
+  html[data-theme="light"] .comic-panel,
+  html[data-theme="light"] .songcard {
+    background: linear-gradient(170deg, #fffafd, #fdf0f6);
+    border-color: rgba(226, 121, 184, 0.26);
+  }
+  html[data-theme="light"] .chapter-art-btn { background: #fff; }
   html[data-theme="light"] .stagebox { background: #2a2432; }
   html[data-theme="light"] .mback, html[data-theme="light"] .tool { background: var(--surface0); }
   html[data-theme="light"] .key { background: #fff; }
+  html[data-theme="light"] .keyboard { background: var(--surface0); }
+  html[data-theme="light"] .stagebox, html[data-theme="light"] .game-overlay { background: rgba(42, 36, 50, 0.86); }
 
   /* ---------- story chapter art ---------- */
   .chapter-art { margin: 0 0 14px; }
@@ -712,6 +728,7 @@
     display: flex; align-items: center; gap: 6px; margin: 4px 0 8px;
     font-size: 0.82rem; font-weight: 700; color: var(--subtext0);
   }
+  .chat-typing[hidden] { display: none; }
   .chat-typing .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); animation: hop 0.9s ease-in-out infinite; }
   .chat-typing .dot:nth-child(2) { animation-delay: 0.12s; }
   .chat-typing .dot:nth-child(3) { animation-delay: 0.24s; }
@@ -755,8 +772,7 @@
     .chapter-art-crop { aspect-ratio: 2 / 1; }
     .chat-head { flex-wrap: wrap; }
     .chat-head .tool { margin-left: auto; }
-    .chat-form { flex-wrap: wrap; }
-    .chat-form .btn { flex: 1 1 auto; }
+    .chat-form .btn { flex: 0 0 auto; }
     .key-row-gap { gap: 4px; }
     .krow { gap: 4px; }
     .key { height: 34px; font-size: 0.72rem; }
@@ -772,3 +788,14 @@
   .lightbox-stage img.row-0 { top: 0; }
   .lightbox-stage img.row-1 { top: -100%; }
   .lightbox-stage img.row-2 { top: -200%; }
+  @media (max-width: 700px) {
+    .nav-in { grid-template-columns: 1fr auto; }
+    .brand span { display: inline; }
+    .nav-links {
+      grid-row: 2; width: 100%; flex-wrap: nowrap; overflow-x: auto;
+      justify-content: flex-start; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-tools { grid-column: 1 / -1; grid-row: 3; justify-content: center; }
+    .nav-tools .sound { grid-column: auto; justify-self: auto; }
+  }

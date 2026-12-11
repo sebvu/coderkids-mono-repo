@@ -202,11 +202,11 @@
 
     function showPage(index) {
       page = Math.max(0, Math.min(chapters.length - 1, index));
-      chapters.forEach(function (chapter, i) {
+      chapters.forEach(function (_chapter, i) {
         var on = i === page;
-        chapter.classList.toggle("on", on);
-        if (on) chapter.removeAttribute("hidden");
-        else chapter.setAttribute("hidden", "");
+        _chapter.classList.toggle("on", on);
+        if (on) _chapter.removeAttribute("hidden");
+        else _chapter.setAttribute("hidden", "");
       });
       $$("#chapterDots button").forEach(function (dot, i) {
         dot.setAttribute("aria-current", i === page ? "true" : "false");
@@ -217,7 +217,7 @@
       stopReading();
     }
 
-    chapters.forEach(function (chapter, i) {
+    chapters.forEach(function (_chapter, i) {
       var dot = document.createElement("button");
       dot.type = "button";
       dot.setAttribute("role", "tab");
@@ -846,7 +846,7 @@
       if (!running) return;
       dragging = true;
       if (canvas.setPointerCapture && e.pointerId !== undefined) {
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
       }
       basket.x = clamp(canvasPoint(e).x, basket.half + 6, W - basket.half - 6);
       e.preventDefault();
@@ -943,7 +943,23 @@
         card.className = "mcard";
         card.setAttribute("data-kind", kind.name);
         card.setAttribute("aria-label", "Hidden card");
-        card.innerHTML = '<span class="mcard-inner"><span class="mface mback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="currentColor"/></svg></span><span class="mface mfront">' + kind.glyph + '</span></span>';
+        var inner = document.createElement("span");
+        inner.className = "mcard-inner";
+        var back = document.createElement("span");
+        back.className = "mface mback";
+        var star = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        star.setAttribute("viewBox", "0 0 24 24");
+        star.setAttribute("aria-hidden", "true");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z");
+        path.setAttribute("fill", "currentColor");
+        star.appendChild(path);
+        back.appendChild(star);
+        var front = document.createElement("span");
+        front.className = "mface mfront";
+        front.textContent = kind.glyph;
+        inner.append(back, front);
+        card.appendChild(inner);
         card.addEventListener("click", function () { flipCard(card, kind); });
         grid.appendChild(card);
       });
@@ -1213,7 +1229,7 @@
     canvas.addEventListener("pointerdown", function (e) {
       drawing = true;
       if (canvas.setPointerCapture && e.pointerId !== undefined) {
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
       }
       lastPoint = point(e);
       strokeTo(lastPoint);
@@ -1386,7 +1402,7 @@
 
     function sync() {
       var index = 0;
-      chapters.forEach(function (chapter, i) { if (!chapter.hidden) index = i; });
+      chapters.forEach(function (_chapter, i) { if (!_chapter.hidden) index = i; });
       var col = index % 2;
       var row = Math.floor(index / 2);
       crop.style.backgroundPosition = (col * 100) + "% " + (row * 50) + "%";
@@ -1708,9 +1724,9 @@
       }
 
       ctx.fillStyle = "rgba(166, 227, 161, 0.25)";
-      ctx.fillRect(-10, h - 92, w + 20, 92);
+      ctx.fillRect(-10, h - 108, w + 20, 108);
       ctx.fillStyle = "rgba(166, 227, 161, 0.55)";
-      ctx.fillRect(-10, h - 92, w + 20, 4);
+      ctx.fillRect(-10, h - 108, w + 20, 4);
 
       state.items.forEach(function (item) {
         ctx.fillStyle = item.good ? "rgba(249, 226, 175, 0.22)" : "rgba(24, 24, 37, 0.85)";
@@ -1730,11 +1746,11 @@
       });
 
       drawSparkles(ctx, state.sparkles, "#f9e2af");
-      drawRosie(ctx, w / 2, h - 58, Math.min(1, w / 620));
+      drawRosie(ctx, w / 2, h - 96, Math.min(1.5, w / 560));
       ctx.font = "700 15px ui-sans-serif, system-ui, sans-serif";
       ctx.fillStyle = "rgba(245, 194, 231, 0.8)";
       ctx.textAlign = "center";
-      ctx.fillText("Rosie", w / 2, h - 14);
+      ctx.fillText("Rosie", w / 2, h - 9);
       ctx.textAlign = "start";
       if (state.shake > 0) ctx.restore();
     }
@@ -1957,8 +1973,8 @@
 
       var laneTop = h * 0.18;
       var laneGap = h * 0.3;
-      var left = 46;
-      var right = w - 46;
+      var left = 86;
+      var right = w - 96;
       var span = right - left;
 
       [laneTop, laneTop + laneGap].forEach(function (y, index) {
@@ -2071,9 +2087,13 @@
     });
 
     function homeLine() {
+      var bag = homeWords.slice();
       var out = [];
       var count = 6 + rand(4);
-      for (var i = 0; i < count; i++) out.push(pick(homeWords));
+      for (var i = 0; i < count; i++) {
+        if (!bag.length) bag = homeWords.slice();
+        out.push(bag.splice(rand(bag.length), 1)[0]);
+      }
       return out.join(" ") + ".";
     }
 
@@ -2101,9 +2121,8 @@
       var next = state.line.charAt(state.typed);
       kb.next(next);
       if (state.start) {
-        var mins = (Date.now() - state.start) / 60000;
-        var words = state.correct / 5;
-        wpmEl.textContent = String(mins > 0.02 ? Math.round(words / mins) : 0);
+        var mins = Math.max((Date.now() - state.start) / 60000, 1 / 60);
+        wpmEl.textContent = String(Math.round((state.correct / 5) / mins));
       }
       var acc = state.typedTotal ? Math.round((state.correct / state.typedTotal) * 100) : 100;
       accEl.textContent = acc + "%";
@@ -2293,12 +2312,12 @@
       [/thank|thanks|ty\b|cheers/, lore.thanks],
       [/your name|what.*name|who are you|what are you/, lore.who],
       [/everything.*(true|real)|is that true|you sure/, lore.truth],
+      [/joke|funny|laugh|silly/, lore.jokes],
       [/homework|maths?|spell|spelling|reading|school|test|exam|a\+/, lore.homework],
       [/puppy|puppies|dog|bark|rosie|woof/, lore.puppies],
       [/kitten|kitty|cat\b|cats\b|mittens|purr/, lore.kittens],
       [/glitter|sparkle|sequin/, lore.glitter],
       [/story|chapter|tale|read to me/, lore.story],
-      [/joke|funny|laugh|silly/, lore.jokes],
       [/colou?r|palette|pastel|pink|purple|mint/, lore.colours],
       [/love|luv|cuddle|snuggle/, lore.love],
       [/sad|nervous|scared|worried|hard|stress|tired|hate|dumb/, lore.reassure],

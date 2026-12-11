@@ -933,3 +933,33 @@ html[data-theme="light"] .hero-art { background: #151826; }
 @media (max-width: 900px) {
   .nav-links { mask-image: linear-gradient(90deg, #000 92%, transparent); }
 }
+
+html { scroll-behavior: smooth; }
+#story, #worlds, #minecraft, #memories, #arcade, #comic, #gallery, #color, #song, #poem, #wall67, #guestbook, .section { scroll-margin-top: 84px; }
+html[data-theme="light"] .reader-body { color: #3a3d4d; }
+html[data-theme="light"] .reader-body p { color: #3a3d4d; }
+html[data-theme="light"] .accent { filter: brightness(0.7) saturate(1.2); }
+html[data-theme="light"] .kicker { color: #5c5f73; }
+
+@media print {
+  @page { margin: 0.6in; }
+  html[data-theme], body {
+    --bg: #fff; --bg-2: #fff; --panel: #fff; --panel-2: #fff; --panel-3: #fff;
+    --ink: #111; --muted: #333; --faint: #555; --line: #bbb; --line-strong: #888;
+    background: #fff !important; color: #111 !important;
+  }
+  #printOnly { max-width: 6.6in; margin: 0 auto; text-align: center; color: #111; }
+  #printOnly h2 { font-family: var(--sans, sans-serif); font-size: 20pt; margin: 0 0 6pt; color: #111; }
+  #printOnly p { font-size: 10.5pt; color: #333; margin: 0 0 12pt; }
+  #printOnly img[src] { display: block; width: 100%; max-width: 6.4in; margin: 0 auto; }
+  #printOnly img:not([src]) { display: none; }
+  #printOnly .fine { font-size: 8pt; color: #666; margin-top: 10pt; }
+}
+
+@media (max-width: 760px) {
+  .nav-links { flex-wrap: wrap; overflow: visible; mask-image: none; row-gap: 2px; }
+  .nav-links a { padding: 6px 8px; }
+  .game-head { flex-wrap: wrap; }
+  .hud { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
+  .mc-palette { grid-template-columns: 1fr 1fr; }
+}

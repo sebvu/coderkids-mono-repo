@@ -399,6 +399,13 @@ h1 .hl {
   color: var(--muted);
 }
 
+/* keep the floating brace off the copy */
+@media (min-width: 861px) {
+  .hero-copy {
+    padding-right: 2.5rem;
+  }
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -506,7 +513,8 @@ h1 .hl {
   padding-top: 1rem;
 }
 
-.bot {
+/* hero robot container; `.bot` alone collides with maze cells and memory notes */
+.pip {
   position: relative;
   width: 100%;
   aspect-ratio: 0.82;

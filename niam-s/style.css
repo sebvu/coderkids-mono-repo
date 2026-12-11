@@ -310,7 +310,7 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; }
   .pair-card { margin: 0; background: var(--white); border: 3px solid var(--ink); border-radius: 16px; padding: 9px; box-shadow: var(--shadow); }
   .pair-card button { display: block; width: 100%; padding: 0; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--white); cursor: zoom-in; }
-  .pair-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .pair-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .pair-card figcaption { margin-top: 8px; font-family: var(--display); }
   .pair-card figcaption q { display: block; font-size: 0.95rem; text-transform: uppercase; }
   .pair-card figcaption span { font-size: 0.7rem; color: var(--muted); }
@@ -338,14 +338,14 @@
   .comic-strip { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; }
   .comic-strip li { flex: 0 0 110px; }
   .page-thumb { display: block; width: 100%; padding: 0; border: 3px solid var(--ink); border-radius: 10px; background: var(--white); overflow: hidden; cursor: pointer; box-shadow: 3px 3px 0 rgba(28,36,64,0.2); }
-  .page-thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .page-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .page-thumb span { display: block; font-family: var(--display); font-size: 0.7rem; padding: 4px 0; background: var(--ink); color: #fff; }
   .page-thumb:hover span, .page-thumb:focus-visible span { background: var(--red); }
   .beats { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .beats li { background: var(--white); border: 2px solid var(--ink); border-radius: 10px; padding: 9px 11px; font-size: 0.9rem; font-weight: 600; }
   .beats li b { font-family: var(--display); display: block; font-size: 0.7rem; color: var(--muted); }
   .ninja { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 18px; align-items: start; margin-top: 18px; }
-  .ninja-art img { display: block; width: 100%; border: 3px solid var(--ink); border-radius: 16px; }
+  .ninja-art img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 16px; }
   .ninja-text h3 { text-transform: uppercase; margin-bottom: 5px; }
   .ninja-lede { font-size: 0.9rem; color: var(--muted); }
   .scroll-hint { font-size: 0.76rem; font-weight: 700; margin-top: 6px; }
@@ -365,7 +365,7 @@
   .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); gap: 10px; list-style: none; padding: 0 0 8px; margin: 12px 0 0; overflow-x: auto; scroll-snap-type: x mandatory; }
   .strip li { scroll-snap-align: start; }
   .strip button { display: block; width: 100%; padding: 0; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--white); cursor: zoom-in; box-shadow: 3px 3px 0 rgba(28,36,64,0.18); }
-  .strip img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .strip img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .strip.big { grid-auto-columns: minmax(210px, 1fr); }
   .strip.cm { grid-auto-columns: minmax(120px, 1fr); }
 

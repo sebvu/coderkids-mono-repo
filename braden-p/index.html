@@ -76,6 +76,10 @@
           <linearGradient id="lavaG" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#ffb347" /><stop offset="1" stop-color="#ff5e2a" />
           </linearGradient>
+          <radialGradient id="glowG">
+            <stop offset="0" stop-color="#b98cff" stop-opacity=".38" />
+            <stop offset="1" stop-color="#b98cff" stop-opacity="0" />
+          </radialGradient>
         </defs>
         <rect width="1200" height="560" fill="url(#skyG)" />
         <g fill="#ffe9a8" opacity=".85">
@@ -85,29 +89,48 @@
           <rect x="900" y="66" width="6" height="6" /><rect x="1060" y="112" width="4" height="4" />
           <rect x="150" y="190" width="4" height="4" /><rect x="1010" y="196" width="5" height="5" />
         </g>
-        <rect x="742" y="86" width="76" height="76" fill="#ffeec2" opacity=".9" />
-        <rect x="758" y="102" width="12" height="12" fill="#e6cf9c" />
-        <rect x="790" y="130" width="14" height="14" fill="#e6cf9c" />
+        <rect x="768" y="164" width="48" height="48" fill="#fff3d4" opacity=".9" />
+        <rect x="774" y="170" width="12" height="12" fill="#e6cf9c" opacity=".8" />
+        <rect x="796" y="190" width="12" height="12" fill="#e6cf9c" opacity=".8" />
         <g fill="#241a33">
           <path d="M0 430h70v-46h60v-38h70v44h50v-70h66v62h70v40h64v-26h80v38h54v-58h72v54h70v-30h84v-52h74v70h70v-26h80v42h66v-38h74v46h82v90H0z" />
         </g>
         <g fill="#2f2246">
           <path d="M0 470h120v-22h130v16h150v-30h160v26h190v-18h210v22h240v96H0z" />
         </g>
-        <g fill="#170f24">
-          <path d="M812 372c-10-32 4-58 24-70 8-34 30-48 52-40 18-30 52-32 70-8 26-4 46 14 46 40 20 8 30 30 22 52l-18 34-60 20-96-2z" />
-          <path d="M884 292l10-30 14 26 12-34 16 32 14-26 12 34z" />
-          <path d="M822 392l-34 60 78-24 30 24 26-44z" />
-          <path d="M1018 344l52-26 44 8-56 26z" />
+        <g fill="#1a1029" transform="translate(-120 -180) scale(.8)">
+          <path d="M1060 300l52-14 16 10-20 14 12 12-30 8-28-8z" />
+          <path d="M1064 302l-14-26 20 16z" />
+          <path d="M1082 288l4-26 8 24z" />
+          <path d="M1040 330l18-28 16 12-4 22-20 12z" />
+          <path d="M902 396l18-40 40-16 40 4 30-8 16 20-14 28-28 16-54 2z" />
+          <path d="M985 350l-5-58 20-56 4 56 20-40-6 50 22-20-12 70z" />
+          <path d="M950 360l-32-60-46-46 28 52-38-14 26 48-36-8 28 54z" />
+          <path d="M906 392l-46 18-34-8-36 16-18-8 30-16 38-6 44-12z" />
+          <path d="M772 410l-24-10 14 20-16 8z" />
+          <path d="M944 400v24l-12 8h18l8-10v-22z" />
+          <path d="M1002 396l6 22 14 4 2-10-10-6v-12z" />
+          <path d="M1036 352l14-18 12-6-4 14-14 12z" />
         </g>
-        <g fill="#a878ff">
-          <rect x="912" y="306" width="14" height="10" /><rect x="944" y="306" width="14" height="10" />
-          <rect x="898" y="340" width="8" height="26" /><rect x="966" y="340" width="8" height="26" />
-          <rect x="841" y="306" width="10" height="10" /><rect x="1015" y="320" width="10" height="10" />
+        <g fill="none" stroke="#7b57a8" stroke-width="5" opacity=".7" transform="translate(-120 -180) scale(.8)">
+          <path d="M902 396l18-40 40-16 40 4 30-8 16 20-14 28" />
+          <path d="M985 350l-5-58 20-56 4 56" />
+          <path d="M1040 330l18-28 15-15" />
+          <path d="M906 392l-46 18-34-8-36 16" />
         </g>
-        <g fill="#ffd88a">
-          <rect x="916" y="308" width="6" height="6" /><rect x="948" y="308" width="6" height="6" />
+        <g fill="none" stroke="#b98cff" stroke-width="4" opacity=".45" transform="translate(-120 -180) scale(.8)">
+          <path d="M950 360l-32-60-46-46 28 52-38-14 26 48-36-8 28 54" />
         </g>
+        <g fill="#c79bff" transform="translate(-120 -180) scale(.8)">
+          <rect x="1090" y="300" width="9" height="7" />
+          <rect x="948" y="386" width="7" height="5" />
+          <rect x="1014" y="372" width="7" height="5" />
+          <rect x="884" y="348" width="6" height="5" />
+        </g>
+        <g fill="#ffe9a8" transform="translate(-120 -180) scale(.8)">
+          <rect x="1092" y="301" width="4" height="4" />
+        </g>
+        <ellipse cx="950" cy="330" rx="240" ry="170" fill="url(#glowG)" />
         <path d="M0 500h1200v60H0z" fill="url(#lavaG)" opacity=".55" />
         <g fill="#6b4327">
           <rect x="0" y="486" width="1200" height="22" />
@@ -397,7 +420,7 @@
           <div class="pad-buttons">
             <button class="btn tiny" id="eraserBtn" type="button" aria-pressed="false">Eraser</button>
             <button class="btn tiny" id="padResetBtn" type="button">↻ Reset</button>
-            <a class="btn tiny pad-save" id="padSave" download="my-dragon.png" href="./media/img/col-color.png">↓ Save my dragon</a>
+            <a class="btn tiny pad-save" id="padSave" download="my-dragon.png" href="./media/img/col-color.png">Save my dragon</a>
           </div>
           <p class="pad-note" id="padNote" aria-live="polite">Purple selected. Draw away.</p>
         </div>
@@ -589,7 +612,7 @@
       <p class="foot-line">Made for Braden P. · Coder Kids AI class</p>
     </div>
     <p class="foot-small">Built out of dirt, drums and one (1) flying banana. No homework was completed in the making of this site.</p>
-    <a class="btn ghost tiny" href="#top">↑ Back to the surface</a>
+    <a class="btn ghost tiny" href="#top">Back to the surface</a>
   </div>
 </footer>
 

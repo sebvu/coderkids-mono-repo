@@ -526,6 +526,8 @@
 
   resetChameleon();
 
+  window.bridgerDebug = { game, zgame, stepCatch, finishCatch, finishChameleon };
+
   /* ---------- certificate + quiz ---------- */
   const quiz = $("#quiz");
   const result = $("#quizResult");

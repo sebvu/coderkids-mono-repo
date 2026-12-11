@@ -135,11 +135,13 @@
     var total = votes.y + votes.n;
     if (!total) {
       pollResult.textContent = "No votes yet. The lobby is waiting.";
-      pollYes.style.width = "0%";
-      pollNo.style.width = "0%";
+      pollYes.style.width = pollNo.style.width = "0%";
+      pollYes.hidden = pollNo.hidden = true;
       return;
     }
     var py = Math.round((votes.y / total) * 100);
+    pollYes.hidden = py === 0;
+    pollNo.hidden = py === 100;
     pollYes.style.width = py + "%";
     pollNo.style.width = (100 - py) + "%";
     pollResult.textContent = total + " vote" + (total === 1 ? "" : "s") + " · y " + py + "% · n " + (100 - py) + "%";
@@ -345,7 +347,7 @@
   var pointer = { down: false, x: 0, y: 0 };
   var aimTile = { x: 0, y: 0 };
   var MAX_HP = 20;
-  var bossMax = 120;
+  var bossMax = 12;
 
   var ARENA = { x0: TILE, y0: TILE, x1: W - TILE, y1: H - TILE };
 
@@ -1345,6 +1347,10 @@
 
   resetGame();
   setMode("idle");
+  window.gameState = function () {
+    return { stage: stage, mode: mode, player: player, dragon: dragon, godzilla: godzilla };
+  };
+
   requestAnimationFrame(function (t) { last = t; frame(t); });
 
   document.addEventListener("visibilitychange", function () {

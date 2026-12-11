@@ -24,10 +24,10 @@
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var store = {
     get: function (key) {
-      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      try { return window.localStorage.getItem(key); } catch { return null; }
     },
     set: function (key, value) {
-      try { window.localStorage.setItem(key, value); } catch (e) {}
+      try { window.localStorage.setItem(key, value); } catch {}
     }
   };
 
@@ -40,11 +40,11 @@
     if (!audio) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
-        try { audio = new AC(); } catch (e) { audio = null; }
+        try { audio = new AC(); } catch { audio = null; }
       }
     }
     if (audio && audio.state === "suspended" && audio.resume) {
-      try { audio.resume(); } catch (e) {}
+      try { audio.resume(); } catch {}
     }
     return audio;
   }
@@ -71,7 +71,7 @@
       osc.start(start);
       osc.stop(start + dur + 0.03);
       return osc;
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -178,7 +178,7 @@
     function stopReading() {
       readToken += 1;
       if (window.speechSynthesis) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try { window.speechSynthesis.cancel(); } catch {}
       }
       speaking = false;
       readBtn.setAttribute("aria-pressed", "false");
@@ -190,7 +190,7 @@
         readBtn.textContent = "Reading is not available";
         return;
       }
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch {}
       var token = ++readToken;
       var utter = new window.SpeechSynthesisUtterance(chapterText());
       utter.rate = 0.94;
@@ -323,7 +323,7 @@
     var cup = 0;
     var track = 0;
     var wins = [];
-    try { wins = JSON.parse(store.get("oliver.cups") || "[]") || []; } catch (e) { wins = []; }
+    try { wins = JSON.parse(store.get("oliver.cups") || "[]") || []; } catch { wins = []; }
 
     var lap = 1;
     var LAPS = 3;
@@ -493,7 +493,6 @@
 
       var maxSpeed = t.speed * 1.9;
       var target = maxSpeed;
-      var grip = 1;
       if (drifting) { target = maxSpeed * 0.94; charge = Math.min(100, charge + dt * 2.4); }
       if (boost > 0) { target = maxSpeed * 1.55; boost -= dt; }
       player.speed += (target - player.speed) * 0.06 * dt;
@@ -507,7 +506,7 @@
       var mid = centerAt(d);
       var half = roadHalf(d);
       var off = Math.abs(player.x - mid) > half;
-      if (off) { player.speed *= 0.94; grip = 0.5; }
+      if (off) { player.speed *= 0.94; }
       player.x = clamp(player.x, 26, W - 26);
 
       travel += player.speed * dt;
@@ -582,7 +581,6 @@
       ctx.fillStyle = t.sky;
       ctx.fillRect(0, 0, W, H);
 
-      var horizon = 96;
       ctx.fillStyle = t.road;
       ctx.beginPath();
       ctx.moveTo(0, H);
@@ -711,7 +709,8 @@
       ctx.closePath();
       ctx.fill();
       ctx.beginPath();
-      ctx.roundRect ? ctx.roundRect(-11, -13, 22, 24, 8) : ctx.rect(-11, -13, 22, 24);
+      if (ctx.roundRect) ctx.roundRect(-11, -13, 22, 24, 8);
+      else ctx.rect(-11, -13, 22, 24);
       ctx.fill();
       ctx.fillStyle = "#232634";
       ctx.fillRect(-8, -5, 16, 3);
@@ -869,7 +868,7 @@
 
     function updateHud() {
       scoreEl.textContent = String(score);
-      livesEl.textContent = lives > 0 ? new Array(lives + 1).join("♥") : "—";
+      livesEl.textContent = lives > 0 ? "♥".repeat(lives) : "—";
       timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)));
     }
 
@@ -1164,7 +1163,7 @@
       if (!running) return;
       dragging = true;
       if (canvas.setPointerCapture && e.pointerId !== undefined) {
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
       }
       cart.x = clamp(point(e).x, cart.half + 12, W - cart.half - 12);
       e.preventDefault();
@@ -1349,7 +1348,7 @@
 
     function updateHud() {
       levelEl.textContent = level + " / 10";
-      livesEl.textContent = lives > 0 ? new Array(lives + 1).join("♥") : "—";
+      livesEl.textContent = lives > 0 ? "♥".repeat(lives) : "—";
     }
 
     function newZone() {
@@ -1617,7 +1616,7 @@
     canvas.addEventListener("pointerdown", function (e) {
       drawing = true;
       if (canvas.setPointerCapture && e.pointerId !== undefined) {
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
       }
       lastPoint = point(e);
       strokeTo(lastPoint);
@@ -1687,9 +1686,9 @@
       c.fillStyle = "#ffffff";
       c.fillRect(0, 0, W, H);
       if (lineArt && lineArt.complete && lineArt.naturalWidth) {
-        try { c.drawImage(lineArt, 0, 0, W, H); } catch (e) {}
+        try { c.drawImage(lineArt, 0, 0, W, H); } catch {}
       }
-      try { c.drawImage(canvas, 0, 0); } catch (e) {}
+      try { c.drawImage(canvas, 0, 0); } catch {}
       return out;
     }
 
@@ -1734,7 +1733,7 @@
       if (timer) window.clearTimeout(timer);
       timer = 0;
       nodes.forEach(function (node) {
-        try { node.stop(); } catch (e) {}
+        try { node.stop(); } catch {}
       });
       nodes = [];
       disc.classList.remove("playing");
@@ -1834,7 +1833,7 @@
     var h = $("#hero67");
     if (h) h.textContent = total67;
     var rail = $("#t67Rail");
-    if (rail) rail.textContent = new Array(28).join("6 7   ") + " 6 7";
+    if (rail) rail.textContent = "6 7   ".repeat(27) + " 6 7";
   }
 
   function bump67(n) {
@@ -2030,7 +2029,7 @@
         map = saved.map;
         placed67 = Number(saved.placed67) || 0;
       } else blank();
-    } catch (e) { blank(); }
+    } catch { blank(); }
 
     function save() {
       store.set("oliver.blocks", JSON.stringify({ map: map, placed67: placed67 }));
@@ -2195,7 +2194,7 @@
     var list = $("#gbList");
     if (!form || !list) return;
     var notes = [];
-    try { notes = JSON.parse(store.get("oliver.guestbook") || "[]") || []; } catch (e) { notes = []; }
+    try { notes = JSON.parse(store.get("oliver.guestbook") || "[]") || []; } catch { notes = []; }
 
     function render() {
       list.replaceChildren();
