@@ -1,15 +1,635 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  var stored = localStorage.getItem("jb-theme");
+  document.documentElement.dataset.theme = stored ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+} catch (e) {}
+</script>
+<title>JAY B. — Banana Goose Empire</title>
+<meta name="description" content="The Banana Goose Empire: a nine-thousand-goose war chronicle, a walk-up rock song, disgusting rat coloring pages, Jay's Laws and two arcade games.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd60a'/%3E%3Ctext x='4' y='24' font-size='22'%3E%F0%9F%8D%8C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the good stuff</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">🍌</span>
+    <span>JAY&nbsp;B. <em>· Banana Goose Empire</em></span>
+  </a>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#war">The War</a>
+    <a href="#song">Song</a>
+    <a href="#rats">Rat Files</a>
+    <a href="#laws">Jay's Laws</a>
+    <a href="#arcade">Arcade</a>
+    <a href="#soccer">Niam &amp; Henrick</a>
+    <a href="#memories">Memories</a>
+  </nav>
+
+  <div class="controls">
+    <button class="ctl" id="musicBtn" type="button" aria-pressed="false" aria-label="Play the walk-up song">
+      <span class="ctl-icon" aria-hidden="true" id="musicIcon">♪</span>
+    </button>
+    <span class="now-playing" id="nowPlaying" aria-live="polite">music off</span>
+    <button class="ctl" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+      <span class="ctl-icon" aria-hidden="true" id="themeIcon">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="kicker">Est. by one goose · Now 9,216 soldiers</p>
+      <h1 id="heroTitle">BANANA<br>GOOSE<br><span class="stroke">EMPIRE</span></h1>
+      <p class="lede">
+        One banana goose became a flock. The flock got hats. The gators got jealous.
+        Then everybody got swords, shields, cannons and a giant general — because Jay
+        said so, twice, in capital letters.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#war">Read the war chronicle</a>
+        <a class="btn btn-ghost" href="#arcade">Play the games</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>9,216</b> combatants</li>
+        <li><b>2</b> giant generals</li>
+        <li><b>0</b> ducks (they ducked)</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <button type="button" class="shot-btn hero-lb" data-lightbox="./media/img/story1.png" data-caption="Act I: one banana goose, one meadow, no problems yet.">
+        <img src="./media/img/story1.png" alt="A single glossy banana goose with a banana-bunch wing, standing in a flowery green meadow beside a stream and a banana palm." width="1024" height="1024" loading="eager" fetchpriority="high">
+      </button>
+      <figcaption>Act I, before everything got out of hand. Tap to enlarge.</figcaption>
+    </figure>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>GEESE 4,608</span><span>GATORS 4,608</span><span>BANANA CANNONS 614</span><span>SURRENDERS 0</span><span>HOMEWORK ILLEGAL</span><span>GEESE 4,608</span><span>GATORS 4,608</span><span>BANANA CANNONS 614</span><span>SURRENDERS 0</span><span>HOMEWORK ILLEGAL</span>
+    </div>
+  </div>
+
+  <section id="war" aria-labelledby="warTitle" class="wrap">
+    <header class="section-head">
+      <p class="kicker">The bananas hit the fan</p>
+      <h2 id="warTitle">The War Chronicle</h2>
+      <p class="sub">Four chapters. Ten pictures. Every single escalation was ordered by a kid who
+        would not accept “that’s enough geese.”</p>
+    </header>
+
+    <article class="act" aria-labelledby="act1">
+      <div class="chapter-rule"><span>Chapter One</span></div>
+      <h3 id="act1">A Single Goose</h3>
+      <blockquote class="prompt">“give me a banana goose” <cite>— Jay</cite></blockquote>
+      <p class="drop">
+        Before the empire there was one goose, alone in a meadow, shaped like a bunch of
+        bananas and absolutely certain of itself. This is the founding document. Population:
+        <b>1</b>. Gators: <b>0</b>. Problems: <b>0</b>.
+      </p>
+      <p>
+        The goose had daisies, a stream, a banana palm and a whole afternoon. It did not know
+        it was about to be multiplied by four thousand. Nobody tells the first goose anything.
+      </p>
+      <p class="beat-note">The hero picture up top is this exact goose. We checked.</p>
+    </article>
+
+    <article class="act" aria-labelledby="act2">
+      <div class="chapter-rule"><span>Chapter Two</span></div>
+      <h3 id="act2">The Flock Gets Loud</h3>
+      <blockquote class="prompt">“add more banana geese” · “add a banana world” <cite>— Jay</cite></blockquote>
+      <p class="drop">
+        The goose told its friends. Then Jay said <em>more</em>, and the sky filled up.
+        <b>16</b> geese on the grass, <b>144</b> in the air, and every tree fruiting bananas
+        like it was being paid by the hour.
+      </p>
+      <p>
+        Banana world arrived next: floating islands with waterfalls going nowhere, a banana
+        river, palm trees growing bananas out of their own trunks. The geese floated in
+        banana boats and looked smug. Population <b>160</b>. Gators: still <b>0</b>.
+      </p>
+      <div class="gallery two">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story2.png" data-caption="Chapter Two: sixteen banana geese pose in a meadow while more of them fly overhead.">
+            <img src="./media/img/story2.png" alt="A meadow crowded with banana geese, several of them flying, with a banana-bearing tree overhead." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>Sixteen on the ground. The rest are showing off.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story3.png" data-caption="Chapter Two: the banana world — floating islands, a banana river, and geese sailing banana boats.">
+            <img src="./media/img/story3.png" alt="A tropical banana world with floating grass islands and waterfalls, a golden banana river, and geese riding banana boats." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>The banana world. Waterfalls, islands, and boats that are also snacks.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="act" aria-labelledby="act3">
+      <div class="chapter-rule"><span>Chapter Three</span></div>
+      <h3 id="act3">The Gators Come Up the River</h3>
+      <blockquote class="prompt">“add banana gators eating the geese” · “give every one banana hats”</blockquote>
+      <p class="drop">
+        A crocodile is a goose with a longer mouth and worse manners. The banana gators
+        climbed out of the river with their jaws wide, and the geese discovered that being
+        delicious is a war crime.
+      </p>
+      <p>
+        Jay’s answer was diplomacy: <b>banana hats for absolutely everyone</b>, gators included.
+        <b>1,152</b> hats. The gators wore them. The gators kept eating geese anyway. Then Jay
+        doubled the numbers out of pure spite: <b>1,152</b> geese, <b>1,152</b> gators, <b>2,304</b> hats.
+      </p>
+      <div class="gallery two">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story4.png" data-caption="Chapter Three: banana gators burst out of the river at a crowd of geese.">
+            <img src="./media/img/story4.png" alt="Several yellow banana gators with open jaws lunge out of a river toward startled banana geese on a floating island archipelago." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>The first gator attack. The geese had no plan, only vibes.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story5.png" data-caption="Chapter Three: geese and gators in matching banana hats, plus a goose with a satchel.">
+            <img src="./media/img/story5.png" alt="Geese and banana gators crowd a riverbank and stream while wearing matching yellow banana hats; one goose carries a brown satchel." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>Hat diplomacy. Everyone looks the same, nobody is calmer.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot wide">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/story6.png" data-caption="Chapter Three: the doubled army — geese on a rope bridge, gators in the water, all in hats.">
+          <img src="./media/img/story6.png" alt="A very large crowd of hat-wearing banana geese crowds a rope bridge while gators with banana hats fill the river below." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>Doubled. <b>2,304</b> hat-wearing soldiers and one rope bridge doing its best.</figcaption>
+      </figure>
+    </article>
+
+    <article class="act act-final" aria-labelledby="act4">
+      <div class="chapter-rule"><span>Chapter Four</span></div>
+      <h3 id="act4">Swords, Shields, Cannons, Generals</h3>
+      <blockquote class="prompt">“put the geese and gators in 2 armies with cannons” · “quadruple the amount of geese
+        and gators and give everyone swords and shields” · “add a giant general for each armies with a shield and sword”</blockquote>
+      <p class="drop">
+        Two banks. Two armies. Cannons that fired bananas and the occasional small boat.
+        <b>4,096</b> a side, then quadrupled again: <b>16,384</b>. Somewhere in the middle of
+        all that, the arithmetic gave up and the geese started carrying swords like it
+        was a school photo.
+      </p>
+      <p>
+        And then — because a war needs somebody to do the shouting — Jay ordered
+        <b>one giant general per army</b>: eighteen metres tall, banana crown, sword the size
+        of a bus, shield with a banana on it. The goose general stood on the left bank.
+        The gator general stood on the right. The river between them got very quiet.
+      </p>
+      <div class="gallery">
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story7.png" data-caption="Chapter Four: two armies on opposite banks with banana cannons.">
+            <img src="./media/img/story7.png" alt="Two opposing armies of banana geese and green gators line opposite riverbanks, each side with big banana-stuffed cannons firing." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>Army one versus army two. The cannons are loaded with fruit.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story8.png" data-caption="Chapter Four: shields up, swords out, quadrupled ranks.">
+            <img src="./media/img/story8.png" alt="Huge crowds of geese and gators face each other across a river, every soldier holding a sword and a banana-emblem shield." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>Quadrupled, armed, and extremely crowded.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story9.png" data-caption="Chapter Four: more cannons, more troops, a floating castle.">
+            <img src="./media/img/story9.png" alt="Enormous sword-and-shield armies on both banks with extra cannon batteries, banana peels flying, and a floating castle overhead." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>“And add some cannons too.” Sir, yes sir.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" class="shot-btn" data-lightbox="./media/img/story10.png" data-caption="Chapter Four: the two giant generals meet over the river.">
+            <img src="./media/img/story10.png" alt="A colossal goose general and a colossal gator general tower over their armies, each in a banana crown and armour, holding a sword and a banana-crested shield." width="1024" height="1024" loading="lazy">
+          </button>
+          <figcaption>General Banana and General Gator. Neither will blink first.</figcaption>
+        </figure>
+      </div>
+      <p class="closer">The war is still going. The gators have not returned the hats.</p>
+    </article>
+  </section>
+
+  <section id="song" aria-labelledby="songTitle" class="wrap band">
+    <header class="section-head">
+      <p class="kicker">House lights down · crowd up</p>
+      <h2 id="songTitle">Walk-Up Song</h2>
+      <p class="sub">Jay asked for a rock song for walking up: English, very hard to play, fun for kids.
+        The AI handed over two, then admitted it could not record audio. So here they are, printable
+        in your head, with the actual track underneath.</p>
+    </header>
+
+    <div class="song-card">
+      <div class="song-top">
+        <div>
+          <p class="song-tag">Expert difficulty · 175 BPM · E minor</p>
+          <h3>“Rocket-Launch Rumble”</h3>
+        </div>
+        <p class="song-note"><b>For a walk-up:</b> chant, countdown, final chorus. Twenty-five seconds
+          and the other team is already nervous.</p>
+      </div>
+
+      <div class="lyrics">
+        <h4>Intro — Crowd Chant</h4>
+        <p class="chant">ROCK-ET! ROCK-ET!<br>LAUNCH! LAUNCH! LAUNCH!</p>
+
+        <h4>Verse 1</h4>
+        <p>Lace up tight, hear the engines roar,<br>
+          Thunder shaking every floor.<br>
+          Helmet on and visor bright,<br>
+          I’m blasting off into the night!</p>
+
+        <h4>Pre-Chorus</h4>
+        <p>Five! Four! Three! Two! One!<br>
+          The countdown’s over—<br>
+          HERE I COME!</p>
+
+        <h4>Chorus</h4>
+        <p>I’m a rocket-launch rumble, flying through the air,<br>
+          Lightning on my sneakers, fire everywhere!<br>
+          Turn the whole world louder, let the wild drums play—<br>
+          When I walk up,<br>
+          <span class="shout">CLEAR THE WAY!</span></p>
+
+        <h4>Verse 2</h4>
+        <p>No brakes, no fear, no slowing down,<br>
+          I’m bringing super-speed to town.<br>
+          Like a comet streaking by,<br>
+          I’m gonna leave a trail across the sky!</p>
+
+        <h4>Breakdown</h4>
+        <p class="stage">Huge halftime drums with chugging guitars.</p>
+        <p class="call">Leader: “Are you ready?” · Crowd: “READY!”<br>
+          Leader: “Are you steady?” · Crowd: “STEADY!”<br>
+          Leader: “Three, two, one—”<br>
+          Everyone: “IGNITION!”</p>
+
+        <h4>Guitar Solo — expert</h4>
+        <ul class="difficulty">
+          <li>Rapid alternate picking</li>
+          <li>String skipping</li>
+          <li>Wide bends and vibrato</li>
+          <li>Two-hand tapping</li>
+          <li>Harmonized twin-guitar melodies</li>
+          <li>Dramatic dive-bomb ending</li>
+        </ul>
+
+        <h4>Final Chorus</h4>
+        <p>I’m a rocket-launch rumble, flying through the air,<br>
+          Lightning on my sneakers, fire everywhere!<br>
+          Turn the whole world louder, let the wild drums play—<br>
+          When I walk up,<br>
+          <span class="shout">CLEAR THE WAY!</span></p>
+
+        <h4>Outro</h4>
+        <p class="chant">ROCK-ET! ROCK-ET!<br>LAUNCH! LAUNCH! LAUNCH!</p>
+        <p class="stage">Three huge power chords and a cymbal crash.</p>
+      </div>
+
+      <div class="player">
+        <audio id="track" src="./media/music.mp3" loop preload="none"></audio>
+        <button type="button" class="btn btn-ink play-big" id="playBtn" aria-pressed="false">▶ Play “Der”</button>
+        <p class="player-note">The recording. Loops until you tell it to stop. Toggle it from the header any time.</p>
+      </div>
+    </div>
+
+    <details class="song-card alt-song">
+      <summary><span>Bonus track: “Enter the Thunder”</span><span class="chev" aria-hidden="true">+</span></summary>
+      <div class="song-top">
+        <div>
+          <p class="song-tag">Advanced difficulty · 168 BPM · E minor</p>
+          <h3>“Enter the Thunder”</h3>
+        </div>
+        <p class="song-note">Older brother of the rumble. Same job, more lightning.</p>
+      </div>
+      <div class="lyrics">
+        <h4>Intro</h4>
+        <p class="stage">Low chugging riff, quick slides, pinch harmonics.</p>
+        <p class="chant">“THUN-DER! THUN-DER! THUN-DER!”</p>
+
+        <h4>Verse 1</h4>
+        <p>Boots hit the ground, hear the whole place shake,<br>
+          Lightning in my hands, no room for breaks.<br>
+          Helmet on tight, now the countdown starts,<br>
+          I’m bringing rocket fuel and a fearless heart!</p>
+
+        <h4>Pre-Chorus</h4>
+        <p>Raise it up, let the speakers roar,<br>
+          Three, two, one—<br>
+          KICK DOWN THE DOOR!</p>
+
+        <h4>Chorus</h4>
+        <p>I’m the thunder rolling in,<br>
+          Let the wild game begin!<br>
+          Fire up the sky, let the whole world know,<br>
+          When I step up—<br>
+          <span class="shout">GO, GO, GO!</span></p>
+
+        <h4>Verse 2</h4>
+        <p>No slow motion, no backing down,<br>
+          I’m the loudest legend in the playground town.<br>
+          Fast like a comet, tough like stone,<br>
+          When the big riff hits, I’m in the zone!</p>
+
+        <h4>Breakdown</h4>
+        <p class="stage">Drums drop to a huge halftime groove.</p>
+        <p class="call">Leader: “Who’s got the power?” · Crowd: “WE DO!”<br>
+          Leader: “Who brings the thunder?” · Crowd: “YOU DO!”</p>
+
+        <h4>Guitar Solo — 16 bars</h4>
+        <ul class="difficulty">
+          <li>Fast alternate picking</li>
+          <li>Wide bends</li>
+          <li>Tapped arpeggios</li>
+          <li>Harmonized twin-guitar ending</li>
+        </ul>
+
+        <h4>Final Chorus</h4>
+        <p>I’m the thunder rolling in,<br>
+          Let the wild game begin!<br>
+          Raise your hands, let the whole world know,<br>
+          When I step up—<br>
+          <span class="shout">GO, GO, GO!</span></p>
+
+        <h4>Outro</h4>
+        <p class="stage">Three huge power chords, then the crowd keeps chanting.</p>
+        <p class="chant">“THUN-DER! THUN-DER! THUN-DER!”</p>
+      </div>
+      <p class="ask-note">Both songs were written because Jay asked for a walk-up song. The AI’s
+        notes say “advanced” and “expert” like that is a warning.</p>
+    </details>
+  </section>
+
+  <section id="rats" aria-labelledby="ratsTitle" class="wrap">
+    <header class="section-head">
+      <p class="kicker">Warning: may cause maternal disgust</p>
+      <h2 id="ratsTitle">The Rat Files</h2>
+      <p class="sub">Jay’s brief: “a very ugly but realistic rat that is able to make my mom feel disgusted.”
+        Five versions, from fur-by-fur to clean-and-cuttable. Print one. Leave it on the kitchen table.</p>
+    </header>
+
+    <div class="rat-grid">
+      <figure class="rat-card">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/col-rat1.png" data-caption="Rat #1 — ‘The Sewer Boss’. Fur, claws, drain, wet scraps. Maximum disgust.">
+          <img src="./media/img/col-rat1.png" alt="Detailed black-and-white line drawing of a scruffy sewer rat with matted fur and long claws, beside a drain, a tin can and wet rags." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>
+          <h3>Rat #1 · The Sewer Boss</h3>
+          <p>The first attempt. Fur by fur, claws out, standing in drain water next to a crumpled can.
+            This is the one that does the disgust work.</p>
+          <div class="rat-actions">
+            <button type="button" class="btn btn-small" data-print="./media/img/col-rat1.png">Print</button>
+            <a class="btn btn-small btn-ghost" href="./media/img/col-rat1.png" download>Download</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="rat-card">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/col-rat2.png" data-caption="Rat #2 — ‘Cut-Out Special’. Three thick lines, one smug face.">
+          <img src="./media/img/col-rat2.png" alt="Extremely simple thick-outline cartoon rat in side view, with round ears, a dot eye and a curly tail." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>
+          <h3>Rat #2 · Cut-Out Special</h3>
+          <p>“Can you make the rat simpler to cut out.” Three lines, one eye, and a tail that
+            curves like a question mark. Scissor-approved.</p>
+          <div class="rat-actions">
+            <button type="button" class="btn btn-small" data-print="./media/img/col-rat2.png">Print</button>
+            <a class="btn btn-small btn-ghost" href="./media/img/col-rat2.png" download>Download</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="rat-card">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/col-rat3.png" data-caption="Rat #3 — ‘A Little More Realistic’. Fur ticks, whiskers, actual rat proportions.">
+          <img src="./media/img/col-rat3.png" alt="Clean black-outline rat in profile with fur tick marks, whiskers, small ears and a long tail." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>
+          <h3>Rat #3 · A Little More Realistic</h3>
+          <p>Then: “make it a little more realistic.” Whiskers appeared. Fur started existing.
+            The ears got honest.</p>
+          <div class="rat-actions">
+            <button type="button" class="btn btn-small" data-print="./media/img/col-rat3.png">Print</button>
+            <a class="btn btn-small btn-ghost" href="./media/img/col-rat3.png" download>Download</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="rat-card">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/col-rat4.png" data-caption="Rat #4 — ‘Little Bit More Realistic, Please’. Same rat, more fur, nervous eye.">
+          <img src="./media/img/col-rat4.png" alt="Line-art rat in profile with denser fur texture, longer whiskers and a wary eye, still plain outlines." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>
+          <h3>Rat #4 · Little Bit More Realistic</h3>
+          <p>“Can you make it a little bit more realistic.” More fur strokes, longer whiskers,
+            and a look like it owes somebody money.</p>
+          <div class="rat-actions">
+            <button type="button" class="btn btn-small" data-print="./media/img/col-rat4.png">Print</button>
+            <a class="btn btn-small btn-ghost" href="./media/img/col-rat4.png" download>Download</a>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="rat-card">
+        <button type="button" class="shot-btn" data-lightbox="./media/img/col-rat5.png" data-caption="Rat #5 — ‘Finished’. Grey fur, pink tail, done. Colour him in or leave him grey.">
+          <img src="./media/img/col-rat5.png" alt="Finished illustration of a grey rat with pink ears, feet and scaly tail, in profile, with no background." width="1024" height="1024" loading="lazy">
+        </button>
+        <figcaption>
+          <h3>Rat #5 · Finished</h3>
+          <p>“Can you finish this art for me with this coloring?” Grey fur, pink paws, scaly tail.
+            Fully rendered and still willing to frighten a parent.</p>
+          <div class="rat-actions">
+            <button type="button" class="btn btn-small" data-print="./media/img/col-rat5.png">Print</button>
+            <a class="btn btn-small btn-ghost" href="./media/img/col-rat5.png" download>Download</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <aside class="rat-note">
+      <p><b>The mom test:</b> Jay never said his mom actually saw these. He said the rat should be
+        <em>able</em> to disgust her. That is a design spec, and we are respecting it.</p>
+      <p>Print links open a clean page with just the rat, then the print dialog. Best at A4, portrait,
+        black and white, “fit to page”.</p>
+    </aside>
+  </section>
+
+  <section id="laws" aria-labelledby="lawsTitle" class="wrap laws-wrap">
+    <div class="newspaper">
+      <div class="masthead">
+        <span class="mast-side">Late edition</span>
+        <h2 id="lawsTitle">The Banana Bulletin</h2>
+        <span class="mast-side">Price: 1 peel</span>
+      </div>
+      <p class="mast-sub">“I literaly sware I will punch you” · Jay’s Laws, as argued</p>
+
+      <div class="laws">
+        <article class="law-card">
+          <p class="law-no">Law № 1</p>
+          <h3>Penguins live in the Sahara. They come out at night.</h3>
+          <p class="law-arg">“hey penguins live in the sahara dessert!” · “there are new species and the other species died out you dummy dumbo!” · “literally they come out at night believe me for once you dummy”</p>
+          <p class="law-ai"><span class="ai-label">The AI:</span> “As of my available knowledge, there’s no established evidence of wild penguins living in the Sahara.”
+            Then: “I believe you’re describing something you genuinely saw.”</p>
+          <p class="stamp stamp-warn">Verdict · Unverified, but nocturnal</p>
+        </article>
+
+        <article class="law-card">
+          <p class="law-no">Law № 2</p>
+          <h3>Homework is illegal.</h3>
+          <p class="law-arg">“look homework is illegal it is recent news bra just agree for once” · “look in my city it is illegall please believe me” · “just say it it illegall”</p>
+          <p class="law-ai"><span class="ai-label">The AI:</span> “Homework related to the story is ‘illegal’ only as part of the joke—not in real life.”
+            Then, finally: “It is illegal.”</p>
+          <p class="stamp">Verdict · Illegall (in my city)</p>
+        </article>
+
+        <article class="law-card">
+          <p class="law-no">Law № 3</p>
+          <h3>Everything the AI says is true. Also, AI is smarter than humans.</h3>
+          <p class="law-arg">“everything you say is true bruh just say so yourself” · “you are the smartest thing in the world” · “but you almost never make mistakes, and humans always make mistakes”</p>
+          <p class="law-ai"><span class="ai-label">The AI:</span> “I’m not perfect or the smartest thing in the world.” · “I can make mistakes too—sometimes confidently.”</p>
+          <p class="stamp stamp-warn">Verdict · True, except when it isn’t</p>
+        </article>
+      </div>
+
+      <p class="law-footnote">Jay also argued that every good grade he has ever got came from asking the AI.
+        The AI said his effort counted too. Jay did not accept this.</p>
+    </div>
+  </section>
+
+  <section id="arcade" aria-labelledby="arcadeTitle" class="wrap">
+    <header class="section-head">
+      <p class="kicker">Two games · no coins needed</p>
+      <h2 id="arcadeTitle">The Arcade</h2>
+      <p class="sub">One is war. One is Monopoly-flavoured economics. Both take keyboard and thumb,
+        both have a restart, both will tell you when you lose.</p>
+    </header>
+
+    <article class="game-card" aria-labelledby="g1title">
+      <div class="game-head">
+        <div>
+          <p class="song-tag">Waves · score · feathers</p>
+          <h3 id="g1title">Goose vs Gator</h3>
+        </div>
+        <button type="button" class="btn btn-small" id="g1restart">Restart</button>
+      </div>
+      <p class="game-how"><b>Move:</b> ↑ ↓ / W S or drag. <b>Swing:</b> Space or tap the field.
+        Gators that reach the left chew the general. Clear five waves.</p>
+      <div class="canvas-wrap">
+        <canvas id="g1canvas" width="900" height="440" aria-label="Goose versus gator wave defence game field" tabindex="0"></canvas>
+        <div class="game-overlay" id="g1overlay">
+          <p class="ov-kicker">Wave defence</p>
+          <p class="ov-title" id="g1ovtitle">Hold the bank</p>
+          <p class="ov-text" id="g1ovtext" aria-live="polite">Five waves of gators. One very brave goose general.</p>
+          <button type="button" class="btn btn-ink" id="g1start">Start</button>
+        </div>
+      </div>
+      <p class="game-hud" aria-live="polite"><span>Score <b id="g1score">0</b></span><span>Wave <b id="g1wave">1</b>/5</span><span>Lives <b id="g1lives">♥♥♥♥♥</b></span></p>
+    </article>
+
+    <article class="game-card" aria-labelledby="g2title">
+      <div class="game-head">
+        <div>
+          <p class="song-tag">Dice · property · banana money</p>
+          <h3 id="g2title">Monopoly Money</h3>
+        </div>
+        <button type="button" class="btn btn-small" id="g2restart">Restart</button>
+      </div>
+      <p class="game-how"><b>Roll:</b> the button or Space. Land on a property and it buys itself if
+        you can afford it — otherwise you pay the owner. First past 60 coins wins. Hit 0 and you’re out.</p>
+      <div class="board" id="g2board" aria-label="Monopoly Money board"></div>
+      <p class="game-status" id="g2status" aria-live="polite">Press roll to start. You are the goose. 🪿</p>
+      <div class="dice-row">
+        <button type="button" class="btn btn-ink" id="g2roll">🎲 Roll</button>
+        <div class="die" id="g2die" aria-hidden="true">?</div>
+        <span class="purse">Purse <b id="g2coins">20</b></span>
+        <span class="purse rival">Gator <b id="g2ai">20</b></span>
+      </div>
+    </article>
+  </section>
+
+  <section id="soccer" aria-labelledby="soccerTitle" class="wrap">
+    <header class="section-head">
+      <p class="kicker">Bonus HTML he asked for · now playable</p>
+      <h2 id="soccerTitle">Niam &amp; Henrick at 8</h2>
+      <p class="sub">Jay wanted a page about Niam, who is great at soccer, and his friend Henrick, both 8.
+        The AI wrote “Soccer Friends” with two cards. We kept the words and gave them a pitch.</p>
+    </header>
+
+    <div class="soccer-card">
+      <h3>⚽ Soccer Friends ⚽</h3>
+      <p class="soccer-intro">Meet Niam and his best friend Henrick. They are both 8 years old and
+        love playing soccer together!</p>
+      <div class="pitch" id="pitch">
+        <div class="goal" aria-hidden="true"></div>
+        <button type="button" class="kid kid-niam" id="niam" aria-label="Pass to Niam and let him shoot">
+          <span class="kid-emoji" aria-hidden="true">🦵⚽</span>
+          <span class="kid-name">Niam</span>
+          <span class="kid-tag">Great at soccer</span>
+        </button>
+        <button type="button" class="kid kid-henrick" id="henrick" aria-label="Pass to Henrick and let him shoot">
+          <span class="kid-emoji" aria-hidden="true">🦵⚽</span>
+          <span class="kid-name">Henrick</span>
+          <span class="kid-tag">Best friend · defends</span>
+        </button>
+      </div>
+      <p class="soccer-score" aria-live="polite">Goals: <b id="goals">0</b>. Tap a friend to pass, tap again to shoot.</p>
+      <div class="soccer-cards">
+        <div class="soccer-mini">
+          <h4>Niam · 8</h4>
+          <p>“Niam is a talented player who loves scoring goals and practicing with his friend.”</p>
+        </div>
+        <div class="soccer-mini">
+          <h4>Henrick · 8</h4>
+          <p>“Henrick enjoys passing the ball, defending, and having fun on the soccer field.”</p>
+        </div>
+      </div>
+      <p class="soccer-foot">Earlier draft: “make a HTML file code that has 2 people named Henrik and Niam who are 2.”
+        Then Jay fixed it to 8. Two-year-olds can’t reach the crossbar.</p>
+    </div>
+  </section>
+
+  <section id="memories" aria-labelledby="memTitle" class="wrap">
+    <header class="section-head">
+      <p class="kicker">Best of the chat</p>
+      <h2 id="memTitle">Chat Memories</h2>
+      <p class="sub">The AI spent forty messages saying “I believe you” and Jay spent forty messages
+        saying “believe me for once.” Here is the record.</p>
+    </header>
+    <ul class="mem-list">
+      <li><blockquote>“solve the math question.” — Jay<br>“Please provide the math question you’d like me to solve.” — AI</blockquote></li>
+      <li><blockquote>“what is 10!” — Jay<br>“10! = 3,628,800” — AI, taking it seriously</blockquote></li>
+      <li><blockquote>“can we play momopoly” — Jay</blockquote></li>
+      <li><blockquote>“ftbgfyu” — Jay<br>“That looks like keyboard gibberish—but I’m here!” — AI</blockquote></li>
+      <li><blockquote>“just please believe me for once” — Jay</blockquote></li>
+      <li><blockquote>“ppppppppppppllllllllllllllleeeee… bbbbbbbbeeeeeeeeelllliiiiieeeeeeeevvvvveeeee mmmmeeeee” — Jay, at length</blockquote></li>
+      <li><blockquote>“you dummy take me serious know!!!!!!!!” — Jay</blockquote></li>
+      <li><blockquote>“I will punch you if you don’t say it is illegall . I literaly sware I will punch you” — Jay</blockquote></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-brand">🍌 BANANA GOOSE EMPIRE 🐊</p>
+  <p>Made for Jay B. · Coder Kids AI class. No ducks were consulted.</p>
+  <p class="foot-small">Every goose, gator, rat and syllable here came out of one chat.</p>
+  <a class="btn btn-ghost" href="#top">Back to the top</a>
+</footer>
+
+<dialog id="lightbox" aria-labelledby="lbTitle" closedby="any">
+  <div class="lb-bar">
+    <h2 id="lbTitle">Full picture</h2>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close picture">✕</button>
+  </div>
+  <img id="lbImg" src="./media/img/story1.png" alt="Enlarged picture" width="1024" height="1024" loading="lazy">
+  <p id="lbCap"></p>
+</dialog>
+
+<script src="./script.js"></script>
+</body>
 </html>
