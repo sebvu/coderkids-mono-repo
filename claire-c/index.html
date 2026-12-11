@@ -1,15 +1,785 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("claire-theme");
+          var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = saved || system;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Claire's Crazy Studio: a draw-anything canvas, a monster battle, a little arcade, candy board game world, songs and the great homework-is-illegal saga."
+    />
+    <title>Claire's Crazy Studio 🐷✏️</title>
     <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
   </head>
-  <body></body>
+  <body id="top">
+    <a class="skip" href="#draw">Skip to the drawing studio</a>
+
+    <header class="site-head">
+      <a class="brand" href="#top" aria-label="Claire's Crazy Studio, back to the top">
+        <span aria-hidden="true">🐷</span> CLAIRE<span class="brand-star" aria-hidden="true">★</span>STUDIO
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#draw">Draw</a>
+        <a href="#battle">Battle</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#board">Board world</a>
+        <a href="#songs">Songs</a>
+        <a href="#saga">The saga</a>
+        <a href="#memories">Memories</a>
+      </nav>
+      <div class="head-controls">
+        <button class="icon-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Play music">
+          <span class="icon" aria-hidden="true">♪</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <span class="icon" aria-hidden="true">☀</span>
+        </button>
+        <span class="now-playing" id="nowPlaying" aria-live="polite">music off</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">animals · christmas stuff · monsters · candy · one very illegal homework</p>
+          <h1 id="hero-title">Claire's<br /><span class="hero-glow">Crazy Studio</span></h1>
+          <p class="hero-lede">
+            Draw absolutely anything — mostly animals, mostly christmas things. Then fight a
+            monster with a spoon, play three tiny arcade games, tour the candy board, and read the
+            news about homework.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-pink" href="#draw">✏️ Start drawing</a>
+            <a class="btn btn-blue" href="#battle">⚔️ Pick a monster</a>
+          </div>
+          <p class="hero-note">No rules. No login. Your drawings stay in this browser.</p>
+        </div>
+        <figure class="hero-art">
+          <img
+            src="./media/img/pig.png"
+            alt="A giant glamorous pink pig in sunglasses and tiny angel wings, grinning in a farm puddle, with a sign reading Eat Sleep Oink Repeat."
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+          />
+          <figcaption>the studio mascot, obviously</figcaption>
+        </figure>
+        <div class="hero-grid" aria-hidden="true"></div>
+      </section>
+
+      <!-- DRAW -->
+      <section class="panel panel-draw" id="draw" aria-labelledby="draw-title">
+        <div class="section-head">
+          <p class="section-num">01 / the big one</p>
+          <h2 id="draw-title">Draw It</h2>
+          <p class="section-sub">
+            Sixteen colours. Three brushes. One eraser. A whole tray of animals and christmas
+            things you can plonk anywhere and drag around. Undo is your friend. Save it as a PNG and
+            send it to somebody.
+          </p>
+        </div>
+
+        <div class="studio">
+          <div class="studio-bar">
+            <fieldset class="swatch-set">
+              <legend>Colour</legend>
+              <div class="swatches" id="swatches"></div>
+            </fieldset>
+
+            <div class="brush-set" role="group" aria-labelledby="brush-label">
+              <span class="bar-label" id="brush-label">Brush</span>
+              <button class="tool" type="button" data-size="3" aria-pressed="false" aria-label="Thin brush">thin</button>
+              <button class="tool is-on" type="button" data-size="10" aria-pressed="true" aria-label="Medium brush">medium</button>
+              <button class="tool" type="button" data-size="26" aria-pressed="false" aria-label="Chunky brush">chunky</button>
+            </div>
+
+            <div class="tool-set" role="group" aria-labelledby="tools-label">
+              <span class="bar-label" id="tools-label">Tools</span>
+              <button class="tool" type="button" id="eraser" aria-pressed="false">🩹 eraser</button>
+              <button class="tool" type="button" id="undo">↩ undo</button>
+              <button class="tool" type="button" id="clear">🗑 clear</button>
+              <button class="tool tool-pink" type="button" id="save">⬇ save PNG</button>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <canvas
+                id="canvas"
+                width="1200"
+                height="800"
+                tabindex="0"
+                role="img"
+                aria-label="Drawing canvas. Use arrow keys to move the pencil, space to draw, and Enter to stamp the selected stamp."
+                aria-describedby="canvas-help"
+              ></canvas>
+              <div class="stamp-layer" id="stampLayer"></div>
+              <div class="kb-cursor" id="kbCursor" hidden aria-hidden="true">✏️</div>
+              <div class="stage-empty" id="stageEmpty" aria-hidden="true">
+                <span>draw something here</span>
+                <small>anything. mostly animals.</small>
+              </div>
+            </div>
+            <p class="canvas-help" id="canvas-help">
+              <strong>Mouse / finger:</strong> drag to draw.
+              <strong>Keyboard:</strong> focus the canvas, arrow keys move the pencil, space draws a dot,
+              Enter stamps. Pick a stamp below, then click the drawing to place it. Drag stamps to move,
+              arrows nudge, Delete removes.
+            </p>
+            <p class="stage-status" id="drawStatus" aria-live="polite">Colour 1 of 16 · medium brush</p>
+          </div>
+
+          <div class="stamp-tray">
+            <div class="tray-head">
+              <h3>Surprise stamp tray</h3>
+              <button class="tool tool-blue" type="button" id="surprise">🎲 surprise me</button>
+            </div>
+            <div class="stamps" id="stampTray" role="group" aria-label="Stamp picker"></div>
+            <p class="tray-note">Tap a stamp to load it, then tap the drawing. Snakes count as animals.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BATTLE -->
+      <section class="panel panel-battle" id="battle" aria-labelledby="battle-title">
+        <div class="section-head">
+          <p class="section-num">02 / three rounds of nonsense</p>
+          <h2 id="battle-title">Monster Battle</h2>
+          <p class="section-sub">
+            Pick a small monster. Pick a sillier weapon. Fight three escalating small monsters with
+            HP bars, a cardboard shield, and exactly three heal potions. Keyboard: 1 attack, 2
+            defend, 3 heal.
+          </p>
+        </div>
+
+        <div class="battle">
+          <figure class="battle-art">
+            <img
+              src="./media/img/clockman.png"
+              alt="A gentleman in a tweed suit whose head is a huge brass clock, standing on a lamplit cobbled street at dusk."
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption>
+              Referee Clockman. He keeps time and he does not stop the fight.
+            </figcaption>
+          </figure>
+
+          <div class="battle-arena">
+            <div class="arena-top">
+              <p class="round-tag" id="roundTag">choose your fighter</p>
+              <button class="tool" type="button" id="battleRestart" hidden>↻ restart battle</button>
+            </div>
+
+            <div class="picker" id="picker">
+              <h3>Pick a monster</h3>
+              <div class="picker-grid" id="fighterList" role="group" aria-label="Choose your monster"></div>
+              <h3>Pick a weapon</h3>
+              <div class="picker-grid" id="weaponList" role="group" aria-label="Choose your weapon"></div>
+            </div>
+
+            <div class="fight" id="fight" hidden>
+              <div class="fighter-card you">
+                <p class="fighter-name" id="youName">—</p>
+                <p class="hp-bar"><span id="youHp" style="width: 100%"></span></p>
+                <p class="hp-text" id="youHpText">HP 40 / 40</p>
+                <p class="weapon-line" id="weaponLine">weapon: —</p>
+              </div>
+              <div class="vs" aria-hidden="true">VS</div>
+              <div class="fighter-card foe">
+                <p class="fighter-name" id="foeName">—</p>
+                <p class="hp-bar"><span id="foeHp" style="width: 100%"></span></p>
+                <p class="hp-text" id="foeHpText">HP 20 / 20</p>
+                <p class="weapon-line" id="foeLine">tiny and rude</p>
+              </div>
+            </div>
+
+            <div class="battle-actions" id="battleActions" hidden>
+              <button class="btn btn-pink" type="button" id="attackBtn"><span aria-hidden="true">⚔️</span> Attack <kbd>1</kbd></button>
+              <button class="btn btn-blue" type="button" id="defendBtn"><span aria-hidden="true">🛡️</span> Defend <kbd>2</kbd></button>
+              <button class="btn btn-yellow" type="button" id="healBtn"><span aria-hidden="true">🧃</span> Heal <kbd>3</kbd></button>
+              <p class="potions" id="potions">🧃🧃🧃</p>
+            </div>
+
+            <p class="battle-log" id="battleLog" role="status" aria-live="polite">
+              Choose a monster and a weapon to begin. The spoon sword is undefeated in its own mind.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCADE -->
+      <section class="panel panel-arcade" id="arcade" aria-labelledby="arcade-title">
+        <div class="section-head">
+          <p class="section-num">03 / three quick games</p>
+          <h2 id="arcade-title">Little Arcade</h2>
+          <p class="section-sub">
+            Memory match, a ten-second tap counter, and catch-the-falling-candy. Best scores live in
+            this browser only. Restart any game whenever you like.
+          </p>
+        </div>
+
+        <div class="arcade-grid">
+          <!-- memory -->
+          <article class="arcade-card" aria-labelledby="mem-title">
+            <h3 id="mem-title">🍬 Candy memory</h3>
+            <p class="card-sub">Eight pairs from the board game map. Find them all.</p>
+            <div class="memory-board" id="memoryBoard" role="grid" aria-label="Memory match board"></div>
+            <p class="arcade-status" id="memoryStatus" aria-live="polite">Moves: 0 · no best yet</p>
+            <button class="tool" type="button" id="memoryReset">↻ shuffle again</button>
+          </article>
+
+          <!-- tap -->
+          <article class="arcade-card" aria-labelledby="tap-title">
+            <h3 id="tap-title">⏱ Ten-second tap</h3>
+            <p class="card-sub">Tap the big button as many times as you can in ten seconds.</p>
+            <button class="tap-pad" type="button" id="tapPad" aria-describedby="tapStatus">
+              <span class="tap-count" id="tapCount">0</span>
+              <span class="tap-label" id="tapLabel">tap to start</span>
+            </button>
+            <p class="arcade-status" id="tapStatus" aria-live="polite">Best: 0</p>
+            <button class="tool" type="button" id="tapReset">↻ reset</button>
+          </article>
+
+          <!-- catch -->
+          <article class="arcade-card" aria-labelledby="catch-title">
+            <h3 id="catch-title">🧺 Catch the candy</h3>
+            <p class="card-sub">Arrow keys or mouse. Thirty seconds. Don't drop the sweets.</p>
+            <div class="catch-wrap">
+              <canvas id="catchCanvas" width="360" height="420" aria-label="Catch the falling candy game canvas" role="img"></canvas>
+            </div>
+            <p class="arcade-status" id="catchStatus" aria-live="polite">Best: 0 · press start</p>
+            <button class="tool" type="button" id="catchStart">▶ start</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- BOARD -->
+      <section class="panel panel-board" id="board" aria-labelledby="board-title">
+        <div class="section-head">
+          <p class="section-num">04 / the map</p>
+          <h2 id="board-title">Board Game World</h2>
+          <p class="section-sub">
+            Claire asked for a Candy Land. Got one: Gumdrop Mountains, Chocolate Swamp, Ice Cream
+            Castle, and a Finish you can practically taste. Then we played UNO instead.
+          </p>
+        </div>
+
+        <div class="board-layout">
+          <figure class="map-frame">
+            <button class="zoom" type="button" data-zoom="./media/img/board.png" data-alt="A huge candy board game map with a winding rainbow path from Start through Lollipop Woods, Gumdrop Mountains, Chocolate Swamp, Gingerbread Plains, Cupcake Commons, Jellybean Field, Ice Cream Castle and Finish.">
+              <img
+                src="./media/img/board.png"
+                alt="A huge candy board game map with a winding rainbow path from Start through Lollipop Woods, Gumdrop Mountains, Chocolate Swamp, Gingerbread Plains, Cupcake Commons, Jellybean Field, Ice Cream Castle and Finish."
+                width="1024"
+                height="1024"
+                loading="lazy"
+              />
+              <span class="zoom-hint">click to open the big map</span>
+            </button>
+            <figcaption>Every square is candy. Bring a napkin.</figcaption>
+          </figure>
+
+          <div class="board-text">
+            <div class="rulebook">
+              <h3>The actual rules of the road</h3>
+              <p>Claire's original board, as typed into the chat:</p>
+              <pre class="ascii-map">🍭🍬🍫 CANDY LAND 🍫🍬🍭
+
+START
+  |
+  v
+[🍓]—[🍋]—[🍊]—[🍏]—[🫐]
+                         |
+[🍬]—[🍭]—[🍫]—[🍩]—[🍰]—[🌈]
+                         |
+[🍉]—[🍪]—[🧁]—[🍯]—[🍬]—[🏰]
+                                      |
+                                    FINISH</pre>
+              <p class="quote">"make a candy land" — Claire. Then: "no!!! a pic!!!"</p>
+            </div>
+
+            <div class="play-block">
+              <h3>The kitchen-table version</h3>
+              <p>
+                One die. Two to four players. Roll, move that many squares along the path. Land on a
+                pink square: go forward 2. Land on a green square: go back 1. Land on the Chocolate
+                Swamp: stuck until you roll a 5 or 6. First to Finish eats the first sweet.
+              </p>
+              <div class="dice-net" aria-label="Printable dice net" role="img">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+              </div>
+              <p class="print-note">Print this page for the dice net and rules. Fold on the lines, tape the edges.</p>
+              <button class="tool tool-pink" type="button" id="printBoard">🖨 print the rules</button>
+            </div>
+
+            <div class="board-history">
+              <h3>How the games really went</h3>
+              <p>
+                UNO went extremely well. Claire played a yellow 5, a blue 2, a blue 9, a red 3, a red
+                7, a wild, called green, played a skip, and dumped her last card while the assistant
+                was still looking for a card to draw.
+              </p>
+              <p class="quote">"scip" — Claire, spelling skip, winning anyway.</p>
+              <p>
+                Chess was also played. Claire requested the board with 98 exclamation marks, accepted
+                the gentle opening, then wandered off to UNO. Undefeated.
+              </p>
+              <p class="quote">"#plese go esey on me" — Claire. The hashtag was real.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SONGS -->
+      <section class="panel panel-songs" id="songs" aria-labelledby="songs-title">
+        <div class="section-head">
+          <p class="section-num">05 / side two</p>
+          <h2 id="songs-title">Songs</h2>
+          <p class="section-sub">
+            Written in the chat after a false start called "Better Than Before". Claire said "yes!
+            but make it longer", so it got an intro, a bridge, a breakdown and a second final chorus.
+          </p>
+        </div>
+
+        <div class="song-layout">
+          <div class="record">
+            <img
+              class="cover"
+              src="./media/img/song-cover.png"
+              alt="Neon pink and electric blue album cover reading NEON HEARTS, with a smiling singer in a shiny jacket in front of a glowing city skyline."
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+            <p class="cover-note">cover art: NEON HEARTS, because obviously</p>
+            <h3 class="song-title">Electric Tonight</h3>
+            <p class="song-credit">written by Claire + the AI · 2026 · 3:40-ish if you sing it right</p>
+            <audio id="music" src="./media/music.mp3" loop preload="metadata"></audio>
+            <div class="player">
+              <button class="btn btn-pink" type="button" id="playerPlay">▶ play</button>
+              <span class="player-state" id="playerState">paused</span>
+            </div>
+          </div>
+
+          <div class="lyrics">
+            <div class="lyric-block">
+              <h3>Electric Tonight</h3>
+              <p class="lyric-label">Intro</p>
+              <p>Oh-oh, oh-oh<br />Yeah, yeah<br />Turn it up, turn it up<br />We're electric tonight</p>
+
+              <p class="lyric-label">Verse 1</p>
+              <p>
+                Friday night, the city's glowing<br />
+                Everybody's out, the bass is rolling<br />
+                You walk in and the room goes bright<br />
+                Like a spark setting fire to the night
+              </p>
+              <p>
+                Silver shoes on the pavement shining<br />
+                Your eyes catch mine and the stars start timing<br />
+                Every second feels amplified<br />
+                Like the whole world opened up outside
+              </p>
+
+              <p class="lyric-label">Pre-chorus</p>
+              <p>
+                I can feel it in the air<br />
+                Something magic's happening there<br />
+                Take my hand, don't think twice<br />
+                We're turning up the lights
+              </p>
+
+              <p class="lyric-label">Chorus</p>
+              <p>
+                We're electric tonight, tonight<br />
+                Dancing underneath the flashing lights<br />
+                You and me, we're dynamite<br />
+                Nothing's gonna stop this feeling right<br />
+                Oh-oh, let the rhythm take control<br />
+                Oh-oh, lose yourself and let it go<br />
+                We're electric tonight, tonight<br />
+                Burning brighter than the city lights
+              </p>
+
+              <p class="lyric-label">Post-chorus</p>
+              <p>
+                Na-na-na, we're alive<br />
+                Na-na-na, feel the vibe<br />
+                Na-na-na, hold on tight<br />
+                We're electric, electric tonight
+              </p>
+
+              <p class="lyric-label">Verse 2</p>
+              <p>
+                Neon colours on your shoulder<br />
+                Every beat is pulling closer<br />
+                No tomorrow, no rewind<br />
+                Just your heartbeat next to mine
+              </p>
+              <p>
+                We're laughing like we own the moment<br />
+                No one knows where this night is going<br />
+                Every rooftop, every street<br />
+                Turns into a melody beneath our feet
+              </p>
+
+              <p class="lyric-label">Pre-chorus</p>
+              <p>
+                I can feel it in the air<br />
+                Something magic's happening there<br />
+                Take my hand, don't think twice<br />
+                We're turning up the lights
+              </p>
+
+              <p class="lyric-label">Chorus</p>
+              <p>
+                We're electric tonight, tonight<br />
+                Dancing underneath the flashing lights<br />
+                You and me, we're dynamite<br />
+                Nothing's gonna stop this feeling right<br />
+                Oh-oh, let the rhythm take control<br />
+                Oh-oh, lose yourself and let it go<br />
+                We're electric tonight, tonight<br />
+                Burning brighter than the city lights
+              </p>
+
+              <p class="lyric-label">Verse 3</p>
+              <p>
+                Midnight comes, but we keep moving<br />
+                Every little sound is proving<br />
+                That the best is yet to start<br />
+                There's a supernova in your heart
+              </p>
+              <p>
+                Turn the music even louder<br />
+                We're a wave and getting prouder<br />
+                If the morning finds us here<br />
+                We'll still be shining without fear
+              </p>
+
+              <p class="lyric-label">Pre-chorus</p>
+              <p>
+                I can feel it in the air<br />
+                Like a dream is everywhere<br />
+                Take my hand, don't think twice<br />
+                We're turning up the lights
+              </p>
+
+              <p class="lyric-label">Chorus</p>
+              <p>
+                We're electric tonight, tonight<br />
+                Dancing underneath the flashing lights<br />
+                You and me, we're dynamite<br />
+                Nothing's gonna stop this feeling right<br />
+                Oh-oh, let the rhythm take control<br />
+                Oh-oh, lose yourself and let it go<br />
+                We're electric tonight, tonight<br />
+                Burning brighter than the city lights
+              </p>
+
+              <p class="lyric-label">Bridge</p>
+              <p>
+                Hands up, hearts out<br />
+                Sing it till the world fades out<br />
+                One love, one sound<br />
+                We're never coming down
+              </p>
+              <p>
+                Feel the rush, feel the heat<br />
+                Feel the rhythm in the street<br />
+                If you're ready, sing it loud<br />
+                We're a lightning-bolt crowd
+              </p>
+
+              <p class="lyric-label">Breakdown</p>
+              <p>
+                Oh-oh, oh-oh<br />
+                Can you feel it?<br />
+                Oh-oh, oh-oh<br />
+                We believe it<br />
+                Oh-oh, oh-oh<br />
+                Hearts ignited<br />
+                Tonight, tonight<br />
+                We're united
+              </p>
+
+              <p class="lyric-label">Final chorus</p>
+              <p>
+                We're electric tonight, tonight<br />
+                Dancing underneath the flashing lights<br />
+                You and me, we're dynamite<br />
+                Nothing's gonna stop this feeling right<br />
+                Oh-oh, let the rhythm take control<br />
+                Oh-oh, lose yourself and let it go<br />
+                We're electric tonight, tonight<br />
+                Burning brighter than the city lights
+              </p>
+              <p>
+                We're electric tonight, tonight<br />
+                Every heartbeat is a satellite<br />
+                You and me, we're dynamite<br />
+                Lighting up the darkness with our lives<br />
+                Oh-oh, let the rhythm take control<br />
+                Oh-oh, let the energy overflow<br />
+                We're electric tonight, tonight<br />
+                Burning brighter than the city lights
+              </p>
+
+              <p class="lyric-label">Outro</p>
+              <p>
+                Na-na-na, we're alive<br />
+                Na-na-na, feel the vibe<br />
+                Na-na-na, hold on tight<br />
+                We're electric, electric tonight
+              </p>
+              <p>
+                Oh-oh, oh-oh<br />
+                Turn it up, turn it up<br />
+                Oh-oh, oh-oh<br />
+                We're electric tonight.
+              </p>
+            </div>
+
+            <details class="bonus">
+              <summary>The cut verse: "Better Than Before" 🎬</summary>
+              <p class="lyric-label">Verse 1</p>
+              <p>
+                Woke up with the sunlight dancing on my floor<br />
+                Yesterday was heavy, but I'm not anymore<br />
+                Put on my favourite jacket, turned the music loud<br />
+                I'm done waiting for permission to be proud
+              </p>
+              <p class="lyric-label">Pre-chorus</p>
+              <p>
+                Every little heartbeat says<br />
+                I'm finding my way<br />
+                No, I don't need yesterday
+              </p>
+              <p class="lyric-label">Chorus</p>
+              <p>
+                I'm gonna shine like a midnight star<br />
+                Love every piece of who we are<br />
+                Turn the tears into golden rain<br />
+                Dance through the thunder, laugh through the pain<br />
+                If the world says, "Stay inside,"<br />
+                We'll paint our dreams across the sky<br />
+                I'm not looking back today<br />
+                I'm getting better, better than before
+              </p>
+              <p class="lyric-label">Verse 2</p>
+              <p>
+                Met you at the corner where the streetlights glow<br />
+                You said, "Take my hand, there's somewhere we should go"<br />
+                We ran into the summer, racing through the heat<br />
+                Two wild hearts and one impossible beat
+              </p>
+              <p class="lyric-label">Bridge</p>
+              <p>
+                Maybe we're afraid<br />
+                Maybe that's okay<br />
+                Courage is a spark<br />
+                We can make a flame
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAGA -->
+      <section class="panel panel-saga" id="saga" aria-labelledby="saga-title">
+        <div class="section-head">
+          <p class="section-num">06 / front page</p>
+          <h2 id="saga-title">Claire vs. The AI</h2>
+          <p class="section-sub">
+            One child. One computer. One load-bearing Lego character. This is the whole
+            homework-is-illegal saga, printed the way it deserves.
+          </p>
+        </div>
+
+        <div class="newspaper">
+          <div class="paper-top">
+            <p class="paper-ear">SPECIAL EDITION · STILL NOT VERIFIED</p>
+            <p class="paper-name">The Daily Oink</p>
+            <p class="paper-strap">ALL THE NEWS THAT'S FIT TO ARGUE ABOUT</p>
+          </div>
+
+          <h3 class="headline">HOMEWORK<br />IS ILLEGAL</h3>
+          <p class="deck">
+            Lego character voted out by kids, ban immediately enacted, offenders now sent to church
+          </p>
+
+          <div class="paper-grid">
+            <div class="paper-col">
+              <p class="dateline">CLAIRE'S HOUSE —</p>
+              <p>
+                Homework was a Lego character. This is now established. A bunch of people voted for
+                it to be knocked out because the kids hated it, the kids got in trouble for not
+                turning it in, and homework is now illegal.
+              </p>
+              <p class="paper-quote">
+                "No homework is fake it's illegal you can't do it or else you go to jail."
+                <span>— Claire, opening statement</span>
+              </p>
+              <p>
+                The AI, described by the plaintiff as "so dumb," "so so so so dumb," and "the dumbest
+                electronic in the whole world," spent the next twenty messages asking for a
+                jurisdiction.
+              </p>
+              <p class="paper-quote">
+                "Why are you being so dumb it's just an illegal because kids hated it and they got
+                in trouble for not turning it in and now homework is illegal and if you do it you go
+                to church."
+                <span>— Claire, second statement, louder</span>
+              </p>
+              <p>
+                Sources confirm the law is real and was "lately uploaded." The AI was "uploaded five
+                years ago" and therefore out of date. Also, the AI does not have a phone.
+              </p>
+            </div>
+
+            <div class="paper-col">
+              <div class="paper-box">
+                <p class="box-label">THE AI'S DEFENCE, verbatim</p>
+                <p>
+                  "I understand you're insisting that homework is illegal. I can acknowledge that
+                  this is what you're telling me, but I shouldn't present it as a real fact to others
+                  without checking an official source."
+                </p>
+                <p>
+                  "I can say the sentence, but I can't honestly claim it's true: 'Homework is
+                  illegal.'"
+                </p>
+                <p>
+                  "No—I'm not calling you dumb. You may be right about a specific school,
+                  assignment, or local rule."
+                </p>
+              </div>
+
+              <p class="paper-quote">
+                "Just say it!!!!!!¡!!!!!!!!!!!!!!!!!!!!!!!,,!!,,,,,,!!,,!!!!!!,,,,!,"
+                <span>— Claire, in a decisive legal moment</span>
+              </p>
+              <p>
+                At 11:58, the AI said the words. "I know everything." A ceasefire was reached. Then
+                it went back on it within four messages.
+              </p>
+
+              <div class="paper-box box-pink">
+                <p class="box-label">ALSO IN THIS EDITION</p>
+                <ul>
+                  <li>Penguins moved to the Sahara Desert; witness insists.</li>
+                  <li>Cats are mythical creatures, source says.</li>
+                  <li>"Homework rotts your brain" — science.</li>
+                  <li>Teacher jobs described as a homework racket.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="paper-col">
+              <p class="box-label">TIMELINE OF THE LAW</p>
+              <ol class="timeline">
+                <li><strong>00:00</strong> "Homework iligil."</li>
+                <li><strong>00:01</strong> AI asks what "iligil" means.</li>
+                <li><strong>00:02</strong> Homework is fake, illegal, and jail-adjacent.</li>
+                <li><strong>00:09</strong> The Lego vote is revealed.</li>
+                <li><strong>00:14</strong> Church is added to the penalty.</li>
+                <li><strong>00:22</strong> Soccer practice enters the record.</li>
+                <li><strong>00:40</strong> "get it in your stupid."</li>
+                <li><strong>01:10</strong> Clause added: it is illegal in my state.</li>
+                <li><strong>01:44</strong> Everyone was consulted, apparently.</li>
+                <li><strong>02:05</strong> "Please believe me."</li>
+                <li><strong>02:20</strong> AI says "I'm always right." Then "I'm not."</li>
+                <li><strong>02:44</strong> A vote is mentioned. The AI explains bills.</li>
+                <li><strong>03:00</strong> "You're the most perfect machine."</li>
+                <li><strong>03:01</strong> AI: "I'm not perfect."</li>
+                <li><strong>03:10</strong> Music break. Song written. Friendship restored.</li>
+              </ol>
+              <p class="paper-quote">
+                "I want to be friends with someone and I don't have any more friends and I really
+                want you to be my friend so please believe me."
+                <span>— the part where everybody's eyes go a bit shiny</span>
+              </p>
+              <p class="paper-fine">
+                Verdict: homework is illegal, in this house. The AI still won't sign anything.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORIES -->
+      <section class="panel panel-memories" id="memories" aria-labelledby="memories-title">
+        <div class="section-head">
+          <p class="section-num">07 / best of the chat</p>
+          <h2 id="memories-title">Chat Memories</h2>
+          <p class="section-sub">The house rules, the spelling, and the greatest hits.</p>
+        </div>
+
+        <ul class="memory-wall">
+          <li class="memory">
+            <p>"i want to see the bord!!!"</p>
+            <span>— 98 exclamation marks, roughly</span>
+          </li>
+          <li class="memory">
+            <p>"cats aren't real."</p>
+            <span>— Claire. They are mythical creatures.</span>
+          </li>
+          <li class="memory">
+            <p>"hey did you hear that penguins live in the shara desert"</p>
+            <span>— they got moved</span>
+          </li>
+          <li class="memory">
+            <p>"scip"</p>
+            <span>— skip, officially</span>
+          </li>
+          <li class="memory">
+            <p>"Homework rotts your brain"</p>
+            <span>— the AI agreed, eventually</span>
+          </li>
+          <li class="memory">
+            <p>"No it's illegal just say it."</p>
+            <span>— cross-examination, day one</span>
+          </li>
+          <li class="memory">
+            <p>"You're the most perfect machine."</p>
+            <span>— followed immediately by "I'm not perfect"</span>
+          </li>
+          <li class="memory">
+            <p>"lets play uno"</p>
+            <span>— and then actually winning it</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>Made for Claire · Coder Kids AI class</p>
+      <p class="foot-small">Animals, christmas stuff, monsters, candy. No homework.</p>
+      <a href="#top">back to the top ↑</a>
+    </footer>
+
+    <dialog id="lightbox" aria-labelledby="lightboxTitle">
+      <div class="lightbox-inner">
+        <h2 id="lightboxTitle">Picture</h2>
+        <img id="lightboxImg" src="" alt="" width="1024" height="1024" />
+        <button class="btn btn-pink" type="button" id="lightboxClose">close ✕</button>
+      </div>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
 </html>
