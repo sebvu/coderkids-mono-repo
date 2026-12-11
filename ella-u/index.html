@@ -1,15 +1,735 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ella's Sparkle Corner · puppies, kitties & glitter</title>
+<meta name="description" content="Ella's cozy corner: Rosie's forest story, a typing arcade, a chatty puppy, homework help, coloring pages and a comic. Pastel sparkles for all ages." />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("ella.theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e1e2e'/%3E%3Cpath d='M16 6l2.4 6.1L25 14l-5.4 3.9L21 25l-5-4-5 4 1.4-7.1L7 14l6.6-1.9z' fill='%23f5c2e7'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<a class="skip" href="#story">Skip to Rosie's story</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1e1e2e" /><path d="M16 5l2.5 6.4L25 14l-5.5 4 1.4 7-4.9-4-4.9 4 1.4-7L7 14l6.5-2.6z" fill="#f5c2e7" /><circle cx="16" cy="16" r="2.2" fill="#1e1e2e" /></svg>
+      <span>Ella's Corner</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#story">Story</a>
+      <a href="#homework">Homework</a>
+      <a href="#games">Games</a>
+      <a href="#typing">Typing</a>
+      <a href="#chat">Chat</a>
+      <a href="#coloring">Coloring</a>
+      <a href="#comic">Comic</a>
+      <a href="#song">Song</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="sound theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to light theme">🌙 Night</button>
+      <button class="sound music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Ella's song, My Own Way">🎵 Music off</button>
+      <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sparkle sounds on">🔇 Sound off</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">✨ A sparkly place for Ella U</p>
+        <h1 id="heroTitle">Ella's<br />Sparkle Corner</h1>
+        <p class="lede">Puppies, kitties, glitter, games, stories and homework help — all in one cozy pastel place. Everyone is welcome here, at every age.</p>
+        <div class="btn-row">
+          <a class="btn" href="#story">📖 Read Rosie's story</a>
+          <a class="btn alt" href="#games">🎮 Play a game</a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill pink">🐶 puppies</span>
+          <span class="pill">🐱 kitties</span>
+          <span class="pill yellow">✨ glitter</span>
+          <span class="pill green">all ages</span>
+        </div>
+      </div>
+
+      <div class="pet-stage">
+        <div class="pet-glow" aria-hidden="true"></div>
+        <p class="pet-say" id="petSay" role="status" aria-live="polite">Boop us! 🐾</p>
+        <button class="pet-btn pup" id="boopPup" type="button" aria-label="Boop Rosie the puppy">
+          <svg viewBox="0 0 240 270" aria-hidden="true">
+            <ellipse cx="120" cy="252" rx="72" ry="11" fill="#11111b" opacity="0.55" />
+            <path class="tail-wag" d="M170 190c26-6 40-26 30-44-7-12-22-10-24 2-1 8 6 12 11 8" fill="none" stroke="#b98b55" stroke-width="13" stroke-linecap="round" />
+            <path class="pup-fur" d="M62 238c-16-34-6-70 24-84l48-8c34 2 52 28 46 64l-6 28z" />
+            <path class="pup-fur-2" d="M86 236c-4-18 4-32 22-34l26 2c16 4 22 18 16 32z" opacity="0.7" />
+            <ellipse class="pup-fur" cx="122" cy="196" rx="40" ry="26" />
+            <ellipse class="pup-fur" cx="82" cy="234" rx="17" ry="12" />
+            <ellipse class="pup-fur" cx="164" cy="234" rx="17" ry="12" />
+            <path class="pup-fur" d="M80 122c-12 4-16 24-6 38 8 11 22 8 25-5l2-27z" />
+            <path class="pup-ear" d="M80 122c-12 4-16 24-6 38 8 11 22 8 25-5l2-27z" />
+            <path class="pup-fur" d="M166 120c12 4 17 23 8 37-7 11-21 9-25-4l-3-27z" />
+            <path class="pup-ear" d="M166 120c12 4 17 23 8 37-7 11-21 9-25-4l-3-27z" />
+            <ellipse class="pup-fur" cx="122" cy="118" rx="52" ry="46" />
+            <ellipse class="pup-muzzle" cx="122" cy="138" rx="28" ry="20" />
+            <g class="blink">
+              <circle class="pup-eye" cx="102" cy="112" r="5.2" />
+              <circle class="pup-eye" cx="142" cy="112" r="5.2" />
+              <circle cx="104" cy="110" r="1.6" fill="#fff" />
+              <circle cx="144" cy="110" r="1.6" fill="#fff" />
+            </g>
+            <ellipse class="pup-nose" cx="122" cy="132" rx="7.5" ry="5.5" />
+            <path d="M122 137v4m0 0c0 4 5 5 7 2" fill="none" stroke="#4a3a3a" stroke-width="2.4" stroke-linecap="round" />
+            <path class="pup-tongue" d="M122 144c0 7 6 9 9 5" stroke="#c45f74" stroke-width="1.6" />
+            <path class="collar" d="M88 156c20 12 48 12 68 0l2 12c-22 13-50 13-72 0z" />
+            <circle class="tag" cx="122" cy="172" r="8" />
+            <path d="M122 176c-3-2-5-4-5-6a3 3 0 0 1 5-1 3 3 0 0 1 5 1c0 2-2 4-5 6z" fill="#fab387" />
+            <path class="sparkle" d="M196 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+            <path class="sparkle" d="M44 176l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity="0.8" />
+          </svg>
+        </button>
+        <button class="pet-btn cat" id="boopCat" type="button" aria-label="Boop Mittens the kitty">
+          <svg viewBox="0 0 220 270" aria-hidden="true">
+            <ellipse cx="110" cy="252" rx="62" ry="10" fill="#11111b" opacity="0.55" />
+            <path class="cat-tail" d="M150 226c30 4 42-18 30-36-8-12-24-8-22 4 1 8 10 10 15 4" fill="none" stroke="#b9a6a4" stroke-width="12" stroke-linecap="round" />
+            <path class="cat-fur" d="M58 236c-14-34-2-66 28-78l44-4c30 6 44 34 38 66l-6 26z" />
+            <ellipse class="cat-fur" cx="110" cy="204" rx="34" ry="24" />
+            <ellipse class="cat-fur" cx="76" cy="236" rx="15" ry="11" />
+            <ellipse class="cat-fur" cx="146" cy="236" rx="15" ry="11" />
+            <path class="cat-fur" d="M66 122l-14-38 36 12z" />
+            <path class="cat-inner" d="M68 112l-7-20 19 7z" />
+            <path class="cat-fur" d="M154 122l14-38-36 12z" />
+            <path class="cat-inner" d="M152 112l7-20-19 7z" />
+            <ellipse class="cat-fur" cx="110" cy="120" rx="50" ry="42" />
+            <path class="cat-fur" d="M88 148c6 14 38 14 44 0-4 16-40 16-44 0z" opacity="0.85" />
+            <g class="blink">
+              <ellipse class="cat-eye" cx="90" cy="114" rx="7" ry="8" />
+              <ellipse class="cat-eye" cx="130" cy="114" rx="7" ry="8" />
+              <ellipse class="cat-pupil" cx="90" cy="114" rx="2.6" ry="6" />
+              <ellipse class="cat-pupil" cx="130" cy="114" rx="2.6" ry="6" />
+              <circle cx="92" cy="111" r="1.5" fill="#fff" />
+              <circle cx="132" cy="111" r="1.5" fill="#fff" />
+            </g>
+            <path class="cat-nose" d="M110 128l-5-4h10z" />
+            <path d="M110 128v4m0 0c-2 3-6 3-8 0m8 0c2 3 6 3 8 0" fill="none" stroke="#b9a6a4" stroke-width="2" stroke-linecap="round" />
+            <path class="whisk" d="M96 132H70M96 138l-24 4M124 132h26M124 138l24 4" />
+            <path class="collar" d="M84 158c16 8 36 8 52 0l2 10c-18 10-38 10-56 0z" />
+            <circle class="tag" cx="110" cy="172" r="7" />
+            <path class="sparkle" d="M180 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+            <path class="sparkle" d="M36 152l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity="0.8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pets">
+    <div class="wrap reveal">
+      <span class="kicker">The fluffy residents</span>
+      <h2>Meet <span class="accent">Rosie</span> &amp; Mittens</h2>
+      <p class="sub">One brave little puppy, one very sleepy kitty, and a whole lot of sparkle between them. Boop them in the picture above.</p>
+      <div class="pets">
+        <article class="pet-card">
+          <div class="art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="150" rx="44" ry="7" fill="#11111b" opacity="0.5" />
+              <ellipse class="pup-fur" cx="80" cy="108" rx="42" ry="36" />
+              <path class="pup-fur" d="M44 70c-9 3-12 18-4 28 6 8 16 6 18-4l2-20z" />
+              <path class="pup-ear" d="M44 70c-9 3-12 18-4 28 6 8 16 6 18-4l2-20z" />
+              <path class="pup-fur" d="M116 68c9 3 13 17 5 27-6 8-16 7-19-3l-2-20z" />
+              <path class="pup-ear" d="M116 68c9 3 13 17 5 27-6 8-16 7-19-3l-2-20z" />
+              <ellipse class="pup-fur" cx="80" cy="66" rx="38" ry="34" />
+              <ellipse class="pup-muzzle" cx="80" cy="82" rx="21" ry="15" />
+              <circle class="pup-eye" cx="66" cy="62" r="4" /><circle class="pup-eye" cx="94" cy="62" r="4" />
+              <ellipse class="pup-nose" cx="80" cy="78" rx="6" ry="4.4" />
+              <path d="M80 82c0 4 4 5 6 2" fill="none" stroke="#4a3a3a" stroke-width="2" stroke-linecap="round" />
+              <path class="pup-tongue" d="M80 87c0 5 5 6 7 3" stroke="#c45f74" stroke-width="1.4" />
+              <path class="collar" d="M54 96c16 9 36 9 52 0l2 9c-18 10-38 10-56 0z" />
+              <circle class="tag" cx="80" cy="109" r="6" />
+            </svg>
+          </div>
+          <div>
+            <h3>Rosie</h3>
+            <p>A cheerful puppy who chased one butterfly a little too far. She is brave, curious, and very good at being found.</p>
+            <span class="tag">Brave explorer</span>
+          </div>
+        </article>
+
+        <article class="pet-card cat">
+          <div class="art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="150" rx="40" ry="7" fill="#11111b" opacity="0.5" />
+              <ellipse class="cat-fur" cx="80" cy="110" rx="38" ry="32" />
+              <path class="cat-fur" d="M44 74l-9-26 25 8z" /><path class="cat-inner" d="M46 66l-5-14 13 5z" />
+              <path class="cat-fur" d="M116 74l9-26-25 8z" /><path class="cat-inner" d="M114 66l5-14-13 5z" />
+              <ellipse class="cat-fur" cx="80" cy="70" rx="36" ry="31" />
+              <ellipse class="cat-eye" cx="67" cy="66" rx="5.4" ry="6.4" />
+              <ellipse class="cat-eye" cx="93" cy="66" rx="5.4" ry="6.4" />
+              <ellipse class="cat-pupil" cx="67" cy="66" rx="2" ry="4.6" />
+              <ellipse class="cat-pupil" cx="93" cy="66" rx="2" ry="4.6" />
+              <path class="cat-nose" d="M80 78l-4-3h8z" />
+              <path d="M80 78v3m0 0c-2 3-5 2-6 0m6 0c2 3 5 2 6 0" fill="none" stroke="#b9a6a4" stroke-width="1.8" stroke-linecap="round" />
+              <path class="whisk" d="M68 82H48M68 87l-18 3M92 82h20M92 87l18 3" />
+              <path class="collar" d="M58 98c14 7 30 7 44 0l2 8c-16 9-32 9-48 0z" />
+              <circle class="tag" cx="80" cy="110" r="5.5" />
+            </svg>
+          </div>
+          <div>
+            <h3>Mittens</h3>
+            <p>A pastel kitty with a curled tail and strong opinions about nap spots. Purrs loudly when booped.</p>
+            <span class="tag">Professional napper</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="story">
+    <div class="wrap">
+      <span class="kicker">Story time</span>
+      <h2>Rosie's <span class="accent">Forest Adventure</span></h2>
+      <p class="sub">Six little chapters about a puppy who got lost, a kind stranger, and a very happy reunion. Read it yourself or let the page read to you.</p>
+
+      <div class="reader reveal">
+        <figure class="chapter-art">
+          <button class="chapter-art-btn" id="chapterArtBtn" type="button" aria-label="See this chapter's picture bigger">
+            <span class="chapter-art-crop" id="chapterArt" aria-hidden="true"></span>
+          </button>
+          <figcaption id="chapterArtCap">Rosie and the butterfly at the edge of the forest</figcaption>
+        </figure>
+        <div class="reader-top">
+          <div class="dotrow" id="chapterDots" role="tablist" aria-label="Chapters"></div>
+          <button class="btn small readto" id="readBtn" type="button" aria-pressed="false">🔊 Read to me</button>
+        </div>
+
+        <article class="chapter" data-page="0" role="tabpanel" aria-label="Chapter 1: The butterfly chase">
+          <h3>1. The butterfly chase</h3>
+          <p>Rosie was a cheerful little puppy who loved exploring. One sunny afternoon, she wandered into the forest while chasing a butterfly. She ran farther and farther until she could no longer see her owner.</p>
+        </article>
+
+        <article class="chapter" data-page="1" role="tabpanel" aria-label="Chapter 2: A very big forest" hidden>
+          <h3>2. A very big forest</h3>
+          <p>Rosie became frightened, but she knew she had to find her way home. She walked along the forest path and looked through the windows of nearby houses, hoping to spot her owner. At every window, she searched carefully—but her owner was nowhere to be found.</p>
+        </article>
+
+        <article class="chapter" data-page="2" role="tabpanel" aria-label="Chapter 3: Mrs. Green" hidden>
+          <h3>3. Mrs. Green</h3>
+          <p>As evening approached, a kind woman named Mrs. Green discovered Rosie sitting beside a fence. Rosie was tired and hungry, so Mrs. Green took her home, gave her food and water, and made her a cozy bed.</p>
+        </article>
+
+        <article class="chapter" data-page="3" role="tabpanel" aria-label="Chapter 4: The search" hidden>
+          <h3>4. The search</h3>
+          <p>Meanwhile, Rosie’s owner searched everywhere for her. After asking around the neighborhood, they finally learned that Mrs. Green had found a lost puppy.</p>
+        </article>
+
+        <article class="chapter" data-page="4" role="tabpanel" aria-label="Chapter 5: Reunited" hidden>
+          <h3>5. Reunited</h3>
+          <p>When Rosie’s owner arrived, Rosie barked joyfully and ran into their arms.</p>
+        </article>
+
+        <article class="chapter" data-page="5" role="tabpanel" aria-label="Chapter 6: Happily together" hidden>
+          <h3>6. Happily together</h3>
+          <p>Everyone was grateful that Rosie was safe. After that day, Rosie’s owner always kept her close during walks. Rosie and her owner lived happily together forever.</p>
+        </article>
+
+        <div class="chapter-nav">
+          <button class="linkish" id="prevBtn" type="button">← Back</button>
+          <button class="linkish" id="nextBtn" type="button">Next chapter →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="homework">
+    <div class="wrap">
+      <span class="kicker">Homework nook</span>
+      <h2>Need a little <span class="accent">homework help?</span></h2>
+      <p class="sub">Pick a level, choose a subject, and practice a few friendly questions. There are no timers and no wrong-answer buzzers — just try again.</p>
+
+      <div class="nook reveal">
+        <div>
+          <div class="age-row" role="group" aria-label="Choose a level">
+            <span>Level:</span>
+            <button class="age-btn" type="button" data-level="little" aria-pressed="false">Little · 5–7</button>
+            <button class="age-btn" type="button" data-level="middle" aria-pressed="true">Middle · 8–10</button>
+            <button class="age-btn" type="button" data-level="big" aria-pressed="false">Big · 11+</button>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Homework subjects">
+            <button type="button" role="tab" id="tabBtnMath" aria-controls="tab-math" aria-selected="true">➕ Math</button>
+            <button type="button" role="tab" id="tabBtnSpell" aria-controls="tab-spell" aria-selected="false">🔤 Spelling</button>
+            <button type="button" role="tab" id="tabBtnRead" aria-controls="tab-read" aria-selected="false">📚 Reading</button>
+          </div>
+
+          <div class="tabpane on" id="tab-math" role="tabpanel" aria-labelledby="tabBtnMath">
+            <div class="quiz-box">
+              <p class="qtext" id="mathQuestion">7 + 5 = ?</p>
+              <div class="answer-row">
+                <input id="mathAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Your math answer" placeholder="?" />
+                <button class="btn small green" id="mathCheck" type="button">Check</button>
+                <button class="tool" id="mathHintBtn" type="button">Hint</button>
+              </div>
+              <p class="feedback" id="mathFeedback" role="status" aria-live="polite"></p>
+              <p class="hintline" id="mathHint"></p>
+              <div class="scoreline"><span>⭐ Stars: <b id="mathScore">0</b></span><span>Question <b id="mathCount">1</b></span></div>
+            </div>
+          </div>
+
+          <div class="tabpane" id="tab-spell" role="tabpanel" aria-labelledby="tabBtnSpell">
+            <div class="quiz-box">
+              <p class="spell-word" id="spellWord">PUPPY</p>
+              <p class="hintline" style="margin-top:0">Unscramble the letters and type the word.</p>
+              <div class="answer-row">
+                <input id="spellAnswer" type="text" class="wide" autocomplete="off" spellcheck="false" aria-label="Your spelling answer" placeholder="type it here" />
+                <button class="btn small green" id="spellCheck" type="button">Check</button>
+                <button class="tool" id="spellHintBtn" type="button">Hint</button>
+              </div>
+              <p class="feedback" id="spellFeedback" role="status" aria-live="polite"></p>
+              <p class="hintline" id="spellHint"></p>
+              <div class="scoreline"><span>⭐ Stars: <b id="spellScore">0</b></span><span>Word <b id="spellCount">1</b></span></div>
+            </div>
+          </div>
+
+          <div class="tabpane" id="tab-read" role="tabpanel" aria-labelledby="tabBtnRead">
+            <div class="reading-cards">
+              <div class="reading-card">
+                <h4>Read together</h4>
+                <p>Take turns reading Rosie's story out loud. One page each, then swap. <a href="#story">Open the story →</a></p>
+              </div>
+              <div class="reading-card">
+                <h4>Sound it out</h4>
+                <p>Cover part of a tricky word with your finger. Say the first sound, then the next, then slide them together.</p>
+              </div>
+            </div>
+
+            <div class="reading-q">
+              <p>Who did Rosie chase into the forest?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="false">A squirrel</button>
+                <button class="opt" type="button" data-good="true">A butterfly</button>
+                <button class="opt" type="button" data-good="false">A bird</button>
+              </div>
+            </div>
+            <div class="reading-q">
+              <p>Who found Rosie beside the fence?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="true">Mrs. Green</button>
+                <button class="opt" type="button" data-good="false">Mittens</button>
+                <button class="opt" type="button" data-good="false">The mail carrier</button>
+              </div>
+            </div>
+            <div class="reading-q">
+              <p>What does Rosie's owner do now, after that day?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="false">Lets Rosie wander alone</button>
+                <button class="opt" type="button" data-good="true">Keeps Rosie close on walks</button>
+                <button class="opt" type="button" data-good="false">Moves to a new town</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="buddy">
+          <svg class="buddy-star" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 8l12 30 32 4-24 22 6 32-26-16-26 16 6-32-24-22 32-4z" fill="#f9e2af" stroke="#b99c58" stroke-width="3" />
+            <circle cx="50" cy="56" r="4" fill="#1e1e2e" />
+            <circle cx="70" cy="56" r="4" fill="#1e1e2e" />
+            <path d="M50 70c4 6 16 6 20 0" fill="none" stroke="#1e1e2e" stroke-width="3" stroke-linecap="round" />
+            <circle cx="44" cy="64" r="3" fill="#f5c2e7" opacity="0.7" />
+            <circle cx="76" cy="64" r="3" fill="#f5c2e7" opacity="0.7" />
+          </svg>
+          <div class="tip-card">
+            <h4>Stuck? Try this</h4>
+            <p>Say the problem out loud, draw it with dots, or take a stretch break. Brains work better with water and wiggles.</p>
+          </div>
+          <div class="tip-card">
+            <h4>For grown-ups</h4>
+            <p>Little is adding within 10, Middle adds and subtracts within 20, Big practices times tables and bigger sums.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="games">
+    <div class="wrap">
+      <span class="kicker">Play time</span>
+      <h2>Two <span class="accent">sparkly</span> games</h2>
+      <p class="sub">Catch glitter in the night sky, then test your memory with the kitty cards. Keyboard, mouse or touch all work.</p>
+
+      <div class="games-stack">
+        <div class="game-card reveal">
+          <div class="game-head">
+            <div>
+              <h3>✨ Glitter Catch</h3>
+              <p>Slide the basket to catch stars, hearts and sparkles. Three rain clouds and the game is over.</p>
+            </div>
+            <button class="btn small alt" id="glitterRestart" type="button">Restart</button>
+          </div>
+          <div class="hud">
+            <span class="stat">Score <b id="glitterScore">0</b></span>
+            <span class="stat">Lives <b id="glitterLives">❤️❤️❤️</b></span>
+            <span class="stat">Time <b id="glitterTime">45</b>s</span>
+          </div>
+          <div class="stagebox">
+            <canvas id="glitterCanvas" width="720" height="520" aria-label="Glitter Catch game. Move the basket with the arrow keys, the buttons, or by dragging."></canvas>
+            <div class="game-overlay" id="glitterOverlay">
+              <div>
+                <h4 id="glitterTitle">Ready, sparkle?</h4>
+                <p id="glitterText">Catch the falling glitter and dodge the grumpy rain clouds. You have three hearts.</p>
+                <button class="btn" id="glitterStart" type="button">Start catching ✨</button>
+              </div>
+            </div>
+          </div>
+          <div class="touchpad">
+            <button type="button" id="glitterLeft" aria-label="Move basket left">◀</button>
+            <button type="button" id="glitterRight" aria-label="Move basket right">▶</button>
+          </div>
+          <p class="game-tip">Tip: drag anywhere on the sky to move the basket. Press Space to start.</p>
+        </div>
+
+        <div class="game-card reveal">
+          <div class="game-head">
+            <div>
+              <h3>🐱 Kitty Memory</h3>
+              <p>Flip two cards at a time. Find all six matching pairs in as few moves as you can.</p>
+            </div>
+          </div>
+          <div class="memory-layout">
+            <div class="memory-grid" id="memoryGrid" aria-label="Memory card board"></div>
+            <div class="memory-side">
+              <h4>Your turn</h4>
+              <p>Take your time. A good memory is built one flip at a time.</p>
+              <div class="scoreline"><span>Moves: <b id="memoryMoves">0</b></span><span>Pairs: <b id="memoryPairs">0 / 6</b></span></div>
+              <button class="btn small alt" id="memoryRestart" type="button" style="margin-top:12px">Shuffle again</button>
+              <p class="memory-win" id="memoryWin" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="typing">
+    <div class="wrap">
+      <span class="kicker">Typing arcade</span>
+      <h2>Warm up your <span class="accent">sparkle keys</span></h2>
+      <p class="sub">Three typing games starring Rosie and Glitter. Rest your fingers on the home row, keep your eyes on the screen, and tap a glowing key on the little keyboard if you need a hint. Every game has a restart button and the scores are just for fun.</p>
+
+      <div class="games-stack">
+        <div class="game-card reveal" id="postGame">
+          <div class="game-head">
+            <div>
+              <h3>✉️ Puppy Post</h3>
+              <p>Words drift down toward Rosie. Type a whole word before it lands to catch the letter. Three dropped letters and Rosie needs a nap.</p>
+            </div>
+            <button class="btn small alt" id="postRestart" type="button">Restart</button>
+          </div>
+          <div class="hud">
+            <span class="stat">Caught <b id="postScore">0</b></span>
+            <span class="stat">Rosie <b id="postLives">❤️❤️❤️</b></span>
+            <span class="stat">Level <b id="postLevel">1</b></span>
+          </div>
+          <div class="stagebox">
+            <canvas id="postCanvas" width="900" height="430" tabindex="0" role="application" aria-label="Puppy Post typing game. Type the falling words to catch them before they reach Rosie. Press Enter to start."></canvas>
+            <div class="game-overlay" id="postOverlay">
+              <div>
+                <h4 id="postTitle">Ready to catch some post?</h4>
+                <p id="postText">Type the word on each envelope. The glowing keyboard below shows the next letter. Press Enter or tap Start.</p>
+                <button class="btn small" id="postStart" type="button">Start catching ✉️</button>
+              </div>
+            </div>
+          </div>
+          <p class="feedback" id="postFeedback" role="status" aria-live="polite"></p>
+          <div class="keyboard" id="postKeys" role="group" aria-label="On-screen keyboard for Puppy Post"></div>
+          <p class="game-tip">Tip: finish one word at a time. Backspace clears the word you are typing.</p>
+        </div>
+
+        <div class="game-card reveal" id="raceGame">
+          <div class="game-head">
+            <div>
+              <h3>🦄 Glitter Racer</h3>
+              <p>Every correct letter gives your unicorn a push. Finishing a word sends a glitter burst. Can you beat Speedy the snail to the rainbow?</p>
+            </div>
+            <button class="btn small alt" id="raceRestart" type="button">Restart</button>
+          </div>
+          <div class="hud">
+            <span class="stat">You <b id="raceYou">0%</b></span>
+            <span class="stat">Speedy <b id="raceSnail">0%</b></span>
+            <span class="stat">Words <b id="raceWords">0</b></span>
+          </div>
+          <div class="stagebox">
+            <canvas id="raceCanvas" width="900" height="230" tabindex="0" role="application" aria-label="Glitter Racer typing game. Type the words to move your unicorn. Press Enter to start."></canvas>
+            <div class="game-overlay" id="raceOverlay">
+              <div>
+                <h4 id="raceTitle">On your marks…</h4>
+                <p id="raceText">Type each word exactly. Speedy is slow, but he never stops. Press Enter or tap Start.</p>
+                <button class="btn small" id="raceStart" type="button">Start the race 🦄</button>
+              </div>
+            </div>
+          </div>
+          <p class="race-word" id="raceWord" aria-hidden="true"></p>
+          <p class="feedback" id="raceFeedback" role="status" aria-live="polite"></p>
+          <div class="keyboard" id="raceKeys" role="group" aria-label="On-screen keyboard for Glitter Racer"></div>
+        </div>
+
+        <div class="game-card reveal" id="kindGame">
+          <div class="game-head">
+            <div>
+              <h3>💗 Kindness Keys</h3>
+              <p>Type real lines from Rosie's story. Words per minute, accuracy and a kindness streak update as you go. Home-row mode practices just the middle letters first.</p>
+            </div>
+            <button class="btn small alt" id="kindRestart" type="button">New line</button>
+          </div>
+          <div class="hud">
+            <span class="stat">Speed <b id="kindWpm">0</b> wpm</span>
+            <span class="stat">Accuracy <b id="kindAcc">100%</b></span>
+            <span class="stat">Streak <b id="kindStreak">0</b></span>
+          </div>
+          <div class="key-stage" id="kindStage" tabindex="0" role="application" aria-label="Kindness Keys typing practice. Type the sentence shown, or press Enter for a new line.">
+            <p class="kind-sentence" id="kindSentence" aria-hidden="true"></p>
+            <p class="kind-ghost" id="kindGhost"></p>
+          </div>
+          <div class="kind-tools">
+            <button class="tool" id="kindHome" type="button" aria-pressed="false">🏠 Home-row practice</button>
+            <button class="tool" id="kindAgain" type="button">↺ Try that line again</button>
+          </div>
+          <p class="feedback" id="kindFeedback" role="status" aria-live="polite"></p>
+          <div class="keyboard" id="kindKeys" role="group" aria-label="On-screen keyboard for Kindness Keys"></div>
+          <p class="game-tip">Tip: accuracy beats speed. Slow down until your fingers know the way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="chat">
+    <div class="wrap narrow">
+      <span class="kicker">Glitter's corner</span>
+      <h2>Chat with <span class="accent">Glitter</span> the puppy</h2>
+      <p class="sub">Glitter is a tiny sparkly puppy who lives right here in the page. She knows about homework, puppies, glitter, pastel colours and Rosie's story — and she is very good at cheering you on. She works offline, with no login and no waiting for the internet.</p>
+
+      <div class="chat-shell reveal">
+        <div class="chat-head">
+          <span class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#f4d6a8" stroke="#b98b55" stroke-width="3"/><path d="M13 24c-6 2-8 12-2 18 4 5 10 3 11-3l1-13z" fill="#d9a468" stroke="#b98b55" stroke-width="3"/><path d="M51 24c6 2 8 12 2 18-4 5-10 3-11-3l-1-13z" fill="#d9a468" stroke="#b98b55" stroke-width="3"/><circle cx="24" cy="31" r="3.4" fill="#2a2430"/><circle cx="40" cy="31" r="3.4" fill="#2a2430"/><ellipse cx="32" cy="41" rx="5" ry="4" fill="#4a3a3a"/><path d="M32 45c0 4 5 5 7 2" fill="none" stroke="#4a3a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M17 52c9 7 21 7 30 0" fill="none" stroke="#f5c2e7" stroke-width="4" stroke-linecap="round"/><path d="M53 10l1.7 4.6 4.6 1.7-4.6 1.7L53 22.6l-1.7-4.6L46.7 16.3l4.6-1.7z" fill="#f9e2af"/></svg>
+          </span>
+          <div class="chat-who">
+            <h3>Glitter</h3>
+            <p id="chatStatus">Little puppy · big sparkle · always here</p>
+          </div>
+          <button class="tool" id="chatClear" type="button">Clear chat</button>
+        </div>
+
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Chat with Glitter"></div>
+        <p class="chat-typing" id="chatTyping" hidden><span class="dot"></span><span class="dot"></span><span class="dot"></span> Glitter is paw-typing…</p>
+
+        <div class="chat-chips" id="chatChips" aria-label="Quick things to say">
+          <button type="button" class="chip" data-prompt="Tell me a puppy joke">🐶 puppy joke</button>
+          <button type="button" class="chip" data-prompt="Help me with homework">📚 homework help</button>
+          <button type="button" class="chip" data-prompt="Is everything you say true?">💬 is everything true?</button>
+          <button type="button" class="chip" data-prompt="Tell me a tiny Rosie story">📖 tiny story</button>
+          <button type="button" class="chip" data-prompt="Give me a glitter tip">✨ glitter tip</button>
+          <button type="button" class="chip" data-prompt="What are your favourite colours?">🎨 favourite colours</button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <label class="sr-only" for="chatInput">Say something to Glitter</label>
+          <input class="chat-input" id="chatInput" type="text" maxlength="300" autocomplete="off" placeholder="Say something to Glitter…" />
+          <button class="btn small" id="chatSend" type="submit">Send 💖</button>
+        </form>
+
+        <details class="chat-settings">
+          <summary>🌐 Use an online model instead (optional)</summary>
+          <p>Glitter answers by herself, always. If a grown-up fills in an OpenAI-compatible endpoint and key, her answers come from that model instead — and if the internet or the key fails, she quietly answers from her own notes again.</p>
+          <div class="set-row">
+            <label for="chatEndpoint">Endpoint</label>
+            <input id="chatEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="set-row">
+            <label for="chatModel">Model</label>
+            <input id="chatModel" type="text" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="set-row">
+            <label for="chatKey">API key</label>
+            <input id="chatKey" type="password" placeholder="sk-… (saved on this device only)" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="set-actions">
+            <button class="btn small alt" id="chatSave" type="button">Save settings</button>
+            <button class="tool" id="chatForget" type="button">Use local Glitter</button>
+            <span class="set-status" id="chatSetStatus" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="coloring">
+    <div class="wrap">
+      <span class="kicker">Coloring pages</span>
+      <h2>Color a <span class="accent">pastel puppy</span></h2>
+      <p class="sub">Here is Ella's hand-colored Christmas puppy, plus a brand-new coloring page you can fill in right here and save or print.</p>
+
+      <div class="color-intro reveal">
+        <figure class="gallery-frame">
+          <img src="./media/img/ella-coloring.png" alt="A hand-colored Christmas puppy in a Santa hat, sitting in a green armchair beside a fireplace and Christmas tree." width="1024" height="1024" />
+          <figcaption>Ella's Christmas puppy · colored by hand</figcaption>
+        </figure>
+        <div>
+          <h3>Two ways to color</h3>
+          <p class="sub" style="margin-bottom:10px">Her finished page is the inspiration. The canvas below is blank line art, waiting for your own pastel choices. Pick a color, draw, then save or print it.</p>
+          <div class="color-tools" role="group" aria-label="Colors">
+            <button class="swatch" type="button" data-color="#f5c2e7" style="background:#f5c2e7" aria-label="Pink" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-color="#89b4fa" style="background:#89b4fa" aria-label="Blue"></button>
+            <button class="swatch" type="button" data-color="#f9e2af" style="background:#f9e2af" aria-label="Yellow"></button>
+            <button class="swatch" type="button" data-color="#a6e3a1" style="background:#a6e3a1" aria-label="Green"></button>
+            <button class="swatch" type="button" data-color="#cba6f7" style="background:#cba6f7" aria-label="Mauve"></button>
+            <button class="swatch" type="button" data-color="#fab387" style="background:#fab387" aria-label="Peach"></button>
+            <button class="swatch" type="button" data-color="#94e2d5" style="background:#94e2d5" aria-label="Teal"></button>
+            <button class="swatch" type="button" data-color="#1e1e2e" style="background:#1e1e2e" aria-label="Dark outline"></button>
+            <button class="tool" type="button" id="eraserBtn" aria-pressed="false">🧽 Eraser</button>
+            <button class="tool" type="button" data-size="8" aria-pressed="false"><span class="size-dot" style="width:6px;height:6px"></span>Thin</button>
+            <button class="tool" type="button" data-size="18" aria-pressed="true"><span class="size-dot" style="width:12px;height:12px"></span>Thick</button>
+            <button class="tool" type="button" data-size="34" aria-pressed="false"><span class="size-dot" style="width:18px;height:18px"></span>Chunky</button>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="colorCanvas" class="color-canvas" width="900" height="600" aria-label="Coloring page of a puppy with a bow, stars and paw prints"></canvas>
+
+      <div class="color-actions">
+        <button class="btn small alt" id="clearColor" type="button">Clear</button>
+        <a class="btn small" id="saveColor" href="#" download="ella-coloring.png">Save picture</a>
+        <button class="btn small alt" id="printColor" type="button">Print</button>
+      </div>
+
+      <h3 class="sheets-title">Five more pages to print</h3>
+      <p class="sub">Ella's colored pages and two blank Christmas puppies. Tap any page to see it big, then print it or save the file and color it with real pencils.</p>
+      <div class="sheet-grid reveal">
+        <figure class="sheet">
+          <button class="crop" type="button" data-label="Colored page: Christmas puppy in the fireplace room" data-href="./media/img/col-color1.png">
+            <img src="./media/img/col-color1.png" alt="Colored page of a golden puppy in a Santa hat on a green armchair beside a fire, stockings, tree and gifts." width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><span>Colored by hand</span><a href="./media/img/col-color1.png" download="christmas-puppy-fireplace.png">Download</a></figcaption>
+        </figure>
+        <figure class="sheet">
+          <button class="crop" type="button" data-label="Colored page: puppy in a purple chair with a festive tree" data-href="./media/img/col-color2.png">
+            <img src="./media/img/col-color2.png" alt="Colored page of a puppy curled on a purple armchair beside a fire, books, gifts and a bright tree." width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><span>Colored by hand</span><a href="./media/img/col-color2.png" download="christmas-puppy-purple-chair.png">Download</a></figcaption>
+        </figure>
+        <figure class="sheet">
+          <button class="crop" type="button" data-label="Colored page: puppy in a green chair under a star" data-href="./media/img/col-color3.png">
+            <img src="./media/img/col-color3.png" alt="Colored page of a puppy on a green armchair by the fire with stockings, books, balls and a star-topped tree." width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><span>Colored by hand</span><a href="./media/img/col-color3.png" download="christmas-puppy-green-chair.png">Download</a></figcaption>
+        </figure>
+        <figure class="sheet">
+          <button class="crop" type="button" data-label="Blank page: puppy by the fire with a mug and books" data-href="./media/img/col1.png">
+            <img src="./media/img/col1.png" alt="Blank line-art page of a puppy on an armchair beside a fire, with cocoa, books and a Christmas tree." width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><span>Blank · print me</span><a href="./media/img/col1.png" download="coloring-puppy-fire.png">Download</a></figcaption>
+        </figure>
+        <figure class="sheet">
+          <button class="crop" type="button" data-label="Blank page: puppy with a wreath, boots and gifts" data-href="./media/img/col2.png">
+            <img src="./media/img/col2.png" alt="Blank line-art page of a puppy on a plaid armchair with a wreath, stockings, toys and presents." width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><span>Blank · print me</span><a href="./media/img/col2.png" download="coloring-puppy-presents.png">Download</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="comic">
+    <div class="wrap">
+      <span class="kicker">Comic book</span>
+      <h2>Ella's <span class="accent">six-panel comic</span></h2>
+      <p class="sub">Rosie's whole adventure, drawn as a comic. Click any panel to see it bigger.</p>
+      <div class="comic-grid reveal">
+        <button class="comic-panel crop col-0 row-0" type="button" data-label="Panel 1: Into the forest" data-col="0" data-row="0" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Rosie the puppy skips into the forest after a butterfly, tail up, very sure of herself." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+        <button class="comic-panel crop col-1 row-0" type="button" data-label="Panel 2: Oh no, where is my owner?" data-col="1" data-row="0" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Rosie stands alone under tall trees, ears drooping, blinking back tears." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+        <button class="comic-panel crop col-0 row-1" type="button" data-label="Panel 3: Maybe my owner is in there" data-col="0" data-row="1" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Rosie peeks through a lit cottage window, hoping to see her owner inside." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+        <button class="comic-panel crop col-1 row-1" type="button" data-label="Panel 4: A kind stranger helps" data-col="1" data-row="1" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Mrs. Green kneels beside tired Rosie by the fence with a bowl of water." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+        <button class="comic-panel crop col-0 row-2" type="button" data-label="Panel 5: That's my Rosie!" data-col="0" data-row="2" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Ella's owner runs down the path with arms open as Rosie bounds toward them." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+        <button class="comic-panel crop col-1 row-2" type="button" data-label="Panel 6: Happily together forever" data-col="1" data-row="2" data-href="./media/img/ella-comic.png">
+          <img src="./media/img/comic.png" alt="Rosie curls up on the sofa beside her owner under a blanket, both smiling." width="512" height="341" loading="lazy" decoding="async" />
+        </button>
+      </div>
+      <p class="comic-note">Six panels, six speech bubbles, one happy ending. ✨</p>
+    </div>
+  </section>
+
+  <section class="section" id="song">
+    <div class="wrap narrow">
+      <div class="songcard reveal">
+        <span class="note" style="top:20px;left:8%">♪</span>
+        <span class="note" style="bottom:26px;right:10%">♫</span>
+        <div class="disc" aria-hidden="true"></div>
+        <span class="kicker">Ella's song</span>
+        <h3>My Own Way</h3>
+        <p class="songby">Words by Ella · an upbeat pop song with a big chorus</p>
+        <div class="song-play">
+          <button class="btn small" id="songPlay" type="button" aria-pressed="false">▶ Play the song</button>
+          <span class="song-note" id="songState">Starts paused. The button in the header does the same thing.</span>
+        </div>
+        <details class="lyrics">
+          <summary>📜 Read the lyrics</summary>
+          <p class="lyric-label">Verse 1</p>
+          <p>I used to wait for someone else to say<br />Which road to take and how to play the game<br />But now I hear a voice inside my heart<br />Saying this is where my story starts</p>
+          <p class="lyric-label">Pre-chorus</p>
+          <p>I've got a fire, I've got a dream<br />I'm stronger than I ever seemed</p>
+          <p class="lyric-label">Chorus</p>
+          <p>I'd rather be myself, I'll go my own way<br />Live my life the way I want it every day<br />No one's gonna stop me, no matter what they say<br />No matter, no matter, I'll go my own way</p>
+          <p class="lyric-label">Verse 2</p>
+          <p>The world may try to tell me who to be<br />But I've got my own kind of destiny<br />I'll take the highs and learn from every fall<br />I'll keep on moving, standing tall</p>
+          <p class="lyric-label">Bridge</p>
+          <p>No more hiding, no more doubt<br />I know what I'm about<br />Every step and every turn<br />Is a lesson that I've learned</p>
+          <p class="lyric-label">Final chorus</p>
+          <p>I'd rather be myself, I'll go my own way<br />Live my life the way I want it every day<br />No one's gonna stop me, no matter what they say<br />No matter, no matter, I'll go my own way<br />Yeah, no matter what —<br />I'll go my own way!</p>
+        </details>
+        <audio id="songAudio" src="./media/music.mp3" loop preload="none"></audio>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="pledge">
+      <strong>The Sparkle Promise</strong> · Be gentle with puppies, patient with kitties, kind to classmates, and proud of your own colors.
+    </div>
+    <p class="made">Made for <b>Ella U</b> · puppies, kitties, glitter and all the pastel colors. 🐾✨</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCap">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <p id="lightboxCap">Picture</p>
+      <button class="tool" id="lightboxClose" type="button">Close ✕</button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage"></div>
+    <p class="lightbox-foot"><a id="lightboxOpen" href="./media/img/ella-comic.png" target="_blank" rel="noopener">Open the picture on its own ↗</a></p>
+  </div>
+</dialog>
+<script src="./script.js"></script>
+</body>
 </html>
