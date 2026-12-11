@@ -1694,6 +1694,12 @@ dialog:modal {
   }
 }
 
+@media (max-width: 720px) {
+  .arcade-grid { grid-template-columns: 1fr; }
+  .memory-board { width: 100%; max-width: 100%; }
+  .panel { padding-inline: 0.9rem; }
+}
+
 @media (max-width: 420px) {
   .stamp-btn {
     width: 44px;
@@ -1788,4 +1794,4 @@ dialog:modal {
   .dice-net {
     display: grid;
   }
-}
+}html, body { overflow-x: clip; }

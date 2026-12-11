@@ -670,3 +670,4 @@ a.btn:focus-visible, button:focus-visible, summary:focus-visible, .comic-card:fo
 @media (prefers-reduced-motion: reduce) {
   .sticker-67 { transform: none; }
 }
+html, body { overflow-x: clip; }

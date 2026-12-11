@@ -1333,7 +1333,12 @@
     pointer.y = ((e.clientY - r.top) / r.height) * H;
     pointer.down = true;
     if (e.button === 2) { placeBlock(); return; }
-    if (Math.hypot(pointer.x - player.x, pointer.y - player.y) < 70) swing();
+    var fdx = pointer.x - player.x;
+    var fdy = pointer.y - player.y;
+    var fl = Math.hypot(fdx, fdy) || 1;
+    player.face.x = fdx / fl;
+    player.face.y = fdy / fl;
+    swing();
   });
   canvas.addEventListener("pointermove", function (e) {
     var r = canvas.getBoundingClientRect();

@@ -8,7 +8,7 @@
   var pick = function (a) { return a[rand(a.length)]; };
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch {} }
   };
   var reduce = false;
   try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
@@ -23,7 +23,7 @@
       var AC = window.AudioContext || window.webkitAudioContext;
       if (AC) { try { audio = new AC(); } catch (e) { audio = null; } }
     }
-    if (audio && audio.state === "suspended" && audio.resume) { try { audio.resume(); } catch (e) {} }
+    if (audio && audio.state === "suspended" && audio.resume) { try { audio.resume(); } catch {} }
     return audio;
   }
   function tone(freq, start, dur, type, vol) {
@@ -54,17 +54,20 @@
     if (ac) tone(freq, ac.currentTime + 0.005, dur || 0.1, type, vol || 0.045);
   }
   function updateSound() {
+    if (!soundBtn) return;
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
     soundBtn.innerHTML = (soundOn ? "🔊" : "🔇") + " <span>" + (soundOn ? "Sound on" : "Sound off") + "</span>";
   }
   updateSound();
-  soundBtn.addEventListener("click", function () {
-    soundOn = !soundOn;
-    updateSound();
-    store.set("audrey.sound", soundOn ? "on" : "off");
-    if (soundOn) { ensureAudio(); blip(740); }
-  });
+  if (soundBtn) {
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      updateSound();
+      store.set("audrey.sound", soundOn ? "on" : "off");
+      if (soundOn) { ensureAudio(); blip(740); }
+    });
+  }
 
   /* ---------- confetti ---------- */
   var colors = ["#e63946", "#f78c1f", "#ffc94d", "#79c98c", "#2a6f97", "#96d3f7", "#b8a6f0", "#ff8fb1"];
@@ -895,7 +898,7 @@
 
     function stop() {
       token += 1;
-      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
       speaking = false;
       readBtn.setAttribute("aria-pressed", "false");
       readBtn.textContent = "🔊 Read to me";
@@ -1103,8 +1106,8 @@
       var c = out.getContext("2d");
       c.fillStyle = "#fff";
       c.fillRect(0, 0, PW, PH);
-      if (lineArt && lineArt.complete && lineArt.naturalWidth) { try { c.drawImage(lineArt, 0, 0, PW, PH); } catch (e) {} }
-      try { c.drawImage(paint, 0, 0); } catch (e) {}
+      if (lineArt && lineArt.complete && lineArt.naturalWidth) { try { c.drawImage(lineArt, 0, 0, PW, PH); } catch {} }
+      try { c.drawImage(paint, 0, 0); } catch {}
       return out;
     }
     var saveLink = $("#saveColor");
@@ -1155,4 +1158,45 @@
       if (e.key === "Escape") shut();
     });
   })();
+})();
+
+/* ---------- theme + music toggles ---------- */
+(function toggles() {
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIcon = document.getElementById("themeIcon");
+  var root = document.documentElement;
+  function paintTheme() {
+    var dark = root.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    themeIcon.textContent = dark ? "☀️" : "🌙";
+  }
+  try {
+    var saved = localStorage.getItem("audrey.theme");
+    root.dataset.theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch { root.dataset.theme = "light"; }
+  paintTheme();
+  themeBtn.addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("audrey.theme", root.dataset.theme); } catch {}
+    paintTheme();
+  });
+
+  var musicBtn = document.getElementById("musicBtn");
+  var musicIcon = document.getElementById("musicIcon");
+  var musicWord = document.getElementById("musicWord");
+  var track = document.getElementById("music");
+  function paintMusic() {
+    var on = track.paused ? false : true;
+    musicBtn.setAttribute("aria-pressed", String(on));
+    musicBtn.setAttribute("aria-label", on ? "Pause Pumpkin Rock and Roll" : "Play Pumpkin Rock and Roll");
+    musicIcon.textContent = on ? "🔊" : "🔇";
+    musicWord.textContent = on ? "Music on" : "Music off";
+  }
+  paintMusic();
+  musicBtn.addEventListener("click", function () {
+    if (track.paused) { track.play().catch(function () {}); } else { track.pause(); }
+  });
+  track.addEventListener("play", paintMusic);
+  track.addEventListener("pause", paintMusic);
 })();

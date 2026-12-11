@@ -513,8 +513,10 @@ html[data-theme="dark"] {
   --paper: #2c1738;
   --ink: #f6e8f5;
   --muted: #c6aed4;
-  --plum: #4a1f5c;
-  --plum-deep: #e9c7f5;
+  --plum: #e9c7f5;
+  --plum-deep: #f3d9fb;
+  --coral-deep: #ffb1a1;
+  --teal-deep: #8fe3d9;
   --night: #1a0c22;
   --line: rgba(246,232,245,0.2);
   --shadow: 6px 6px 0 rgba(0,0,0,0.55);
@@ -594,3 +596,21 @@ html[data-theme="dark"] .slide-box { background: #2c1738; }
   .bubble.on { animation: none; }
   .actor.hide { transform: none; opacity: 1; }
 }
+
+/* dark theme surfaces that were hard-coded light */
+html[data-theme="dark"] .hero {
+  background: linear-gradient(180deg, #2a1236, #3a1747 58%, #452052);
+}
+html[data-theme="dark"] .hero::after {
+  background: repeating-linear-gradient(90deg, #221029 0 34px, transparent 34px 68px);
+}
+html[data-theme="dark"] .hero h1 { text-shadow: 4px 4px 0 rgba(0,0,0,0.45); }
+html[data-theme="dark"] .hero .lead { color: #ecd9e8; }
+html[data-theme="dark"] .hero-tags span,
+html[data-theme="dark"] .play-controls .btn { background: #2c1738; color: #ffe9c9; }
+html[data-theme="dark"] .section.alt { background: #2a1735; }
+html[data-theme="dark"] .section.cool { background: #1d2b3a; }
+html[data-theme="dark"] .section.dusk { background: #2b1c3f; }
+html[data-theme="dark"] .pet-card,
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .rulebook { background: var(--paper); }

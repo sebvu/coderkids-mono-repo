@@ -2747,3 +2747,43 @@
 
   ACTS.forEach(makeCard);
 })();
+/* ---------- theme + music toggles ---------- */
+(function toggles() {
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIcon = document.getElementById("themeIcon");
+  var themeLabel = document.getElementById("themeLabel");
+  var root = document.documentElement;
+  function paintTheme() {
+    var dark = root.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    themeIcon.textContent = dark ? "☀️" : "🌙";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+  }
+  try {
+    var saved = localStorage.getItem("sarah.theme");
+    root.dataset.theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch { root.dataset.theme = "light"; }
+  paintTheme();
+  themeBtn.addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("sarah.theme", root.dataset.theme); } catch {}
+    paintTheme();
+  });
+
+  var musicBtn = document.getElementById("musicBtn");
+  var musicLabel = document.getElementById("musicLabel");
+  var track = document.getElementById("music");
+  function paintMusic() {
+    var on = !track.paused;
+    musicBtn.setAttribute("aria-pressed", String(on));
+    musicBtn.setAttribute("aria-label", on ? "Pause Wings Over This Wide-Open Land" : "Play Wings Over This Wide-Open Land");
+    musicLabel.textContent = on ? "Music on" : "Music";
+  }
+  paintMusic();
+  musicBtn.addEventListener("click", function () {
+    if (track.paused) { track.play().catch(function () {}); } else { track.pause(); }
+  });
+  track.addEventListener("play", paintMusic);
+  track.addEventListener("pause", paintMusic);
+})();

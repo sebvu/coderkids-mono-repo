@@ -310,3 +310,62 @@
     .reader-foot .spacer { display: none; }
     .reader-foot .btn { flex: 1; white-space: nowrap; font-size: 0.68rem; }
   }
+
+
+/* ---------- dark theme ---------- */
+html[data-theme="dark"] {
+  --sky: #10243a;
+  --sky-2: #14304b;
+  --sky-3: #1a3d5e;
+  --deep: #8ecbf0;
+  --navy: #eaf4ff;
+  --ink: #eaf4ff;
+  --muted: #a9c3d8;
+  --pink: #ff9dc0;
+  --pink-deep: #ff7cab;
+  --lilac: #c3b2ff;
+  --butter: #ffe28a;
+  --sun: #ffc94d;
+  --cream: #0b1726;
+  --white: #102033;
+  --line: rgba(234, 244, 255, 0.2);
+  --shadow: 6px 6px 0 rgba(0, 0, 0, 0.75);
+  --shadow-sm: 3px 3px 0 rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255,143,177,0.12) 0 12%, transparent 12.4%),
+    radial-gradient(circle at 88% 26%, rgba(184,166,240,0.12) 0 10%, transparent 10.5%),
+    radial-gradient(circle at 28% 74%, rgba(142,203,240,0.12) 0 14%, transparent 14.5%);
+}
+html, body { overflow-x: clip; }
+
+
+/* ---------- dark-surface sweep ---------- */
+html[data-theme="dark"] .nav {
+  background: rgba(11, 23, 38, 0.94);
+}
+html[data-theme="dark"] .hero {
+  background:
+    radial-gradient(circle at 8% 22%, #17324a 0 16%, transparent 16.4%),
+    radial-gradient(circle at 78% 12%, #241b3d 0 13%, transparent 13.5%),
+    radial-gradient(circle at 92% 62%, #122c3d 0 18%, transparent 18.5%),
+    linear-gradient(180deg, #0e2132, #0b1726 62%, #10253a);
+}
+html[data-theme="dark"] .hero .lede { color: #d7e9f7; }
+html[data-theme="dark"] .section.alt { background: #0f2030; }
+html[data-theme="dark"] .section.warm { background: #201812; }
+html[data-theme="dark"] .section.tie,
+html[data-theme="dark"] .section.gym {
+  background: linear-gradient(135deg, #12283a, #0e1f2f 45%, #1d1733);
+}
+html[data-theme="dark"] :is(.chip, .pill, .btn.alt, .hero-sticker, .arcade, .over-card,
+  .reader, .song-card, .color-stage, .color-wrap, .card, .showcase, .modal-box,
+  .modal-close, .sizes button, .gcard, [class*="-card"], [class*="card-"]):not(.ticker) {
+  background: #122033;
+  color: var(--ink);
+}
+html[data-theme="dark"] .chip[aria-pressed="true"],
+html[data-theme="dark"] .btn { color: #08131f; }
+html[data-theme="dark"] .site-foot, html[data-theme="dark"] .foot { background: #0d1a29; }
