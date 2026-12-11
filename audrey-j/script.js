@@ -994,13 +994,8 @@
       tick();
       timers[which] = window.setInterval(tick, which === "november" ? 430 : 210);
     }
-    $("#playNovember").addEventListener("click", function () { startSong("november"); });
-    $("#playPumpkin").addEventListener("click", function () { startSong("pumpkin"); });
-    $("#openNovember").addEventListener("click", function () {
-      var d = $("#lyricsNovember");
-      d.open = true;
-      d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    });
+    var playPumpkin = $("#playPumpkin");
+    if (playPumpkin) playPumpkin.addEventListener("click", function () { startSong("pumpkin"); });
     $("#openPumpkin").addEventListener("click", function () {
       var d = $("#lyricsPumpkin");
       d.open = true;
