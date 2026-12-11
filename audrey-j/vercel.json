@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/audrey-j",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/audrey-j/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/audrey-j/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

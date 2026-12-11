@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/bryce-c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bryce-c/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bryce-c/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

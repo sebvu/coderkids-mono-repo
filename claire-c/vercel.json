@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/claire-c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/claire-c/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/claire-c/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

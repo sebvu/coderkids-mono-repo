@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/niam-s",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/niam-s/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/niam-s/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

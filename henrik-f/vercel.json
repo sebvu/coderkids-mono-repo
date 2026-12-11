@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/henrik-f",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/henrik-f/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/henrik-f/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

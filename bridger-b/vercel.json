@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/bridger-b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bridger-b/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bridger-b/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

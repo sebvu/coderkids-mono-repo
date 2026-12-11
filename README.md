@@ -12,9 +12,9 @@ this repository contains the vibe-coded websites of all of the kids i am teachin
 ## vercel
 
 the hub is the default app (`coderkids`) and every kid folder is its own project,
-routed under `/<slug>`. the hub is live at <https://coderkids-chi.vercel.app>; the
-group still needs one interactive step because the hobby plan caps a group at 2 projects
-and this one has 15, so creation asks to raise the limit.
+routed under `/<slug>`. the hub is live at <https://coderkids-chi.vercel.app>.
+the hobby plan caps a microfrontends group at 2 projects, so the group currently holds
+only the hub and `coderkids-anna-b`.
 
 deploy one site:
 
@@ -22,11 +22,15 @@ deploy one site:
 cd anna-b && vercel deploy --prod
 ```
 
-**one-time step still open:** the microfrontends group has to be created interactively,
-because creation touches billing and the cli refuses `--non-interactive`. run
-`vercel microfrontends create-group` in the repo root (all project options are in
-`package.json` `scripts.group`) and confirm. routing starts working once the group exists
-and the hub has redeployed.
+**one step is still open:** the group exists but the hobby plan allows 2 projects per
+group, so only the hub and `/anna-b/` are wired. every other card 404s on the hub domain
+until the limit is raised on the team, then:
+
+```sh
+./scripts/finish-group.sh
+```
+
+that adds the remaining 13 projects and deploys the full routing table.
 
 ## local
 

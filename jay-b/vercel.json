@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/jay-b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jay-b/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/jay-b/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

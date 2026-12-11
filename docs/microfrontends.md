@@ -29,15 +29,40 @@ default app (`coderkids`). Only the default app needs the file.
 ## Production
 
 - Hub (default app, works today): `https://coderkids-chi.vercel.app`
-- Each app also answers on its own `https://coderkids-<slug>.vercel.app`.
+- Each app also answers on its own project domain. Most are
+  `https://coderkids-<slug>.vercel.app`; where that name was taken Vercel assigned a
+  suffix: `coderkids-braden-p-jet`, `coderkids-claire-c-lilac`, `coderkids-bridger-b-virid`.
+  Every one of them also serves its prefixed path, e.g.
+  `https://coderkids-braden-p-jet.vercel.app/braden-p/`.
 - The group gets its own domain when it is created (`vercel microfrontends inspect-group --group coderkids` shows it). Paths like `/anna-b/` only resolve on the group domain; on the hub domain they 404 until then.
 
-## Why no asset prefix
+## How the prefix is served
 
-Every site is plain HTML/CSS/JS with relative references (`./style.css`, `./media/...`).
-A request for `/anna-b/` resolves its assets to `/anna-b/style.css`, which the
-`/anna-b/:path*` route sends to the same project. Nothing collides, so the default
-auto-generated asset prefix is left off.
+A microfrontend receives the original path, so `/anna-b/style.css` reaches Anna's
+project. Each kid folder carries a `vercel.json` that strips its own prefix:
+
+```json
+{ "rewrites": [
+  { "source": "/anna-b",        "destination": "/index.html" },
+  { "source": "/anna-b/",       "destination": "/index.html" },
+  { "source": "/anna-b/:path*", "destination": "/:path*" }
+] }
+```
+
+The folder is deployed as the project's own root, so its `index.html`, `style.css` and
+`media/` sit at `/`. Because the HTML uses relative references, `/anna-b/` resolves
+assets to `/anna-b/...`, the rewrite strips the prefix, and nothing collides. That is why
+no `assetPrefix` is configured.
+
+## Group membership limit
+
+The hobby team allows **2 projects per group**. The group currently holds the hub and
+`coderkids-anna-b` only, and `microfrontends.json` lists just those two — an app that is
+in the config but not in the group makes hub deploys fail.
+
+Once the limit is raised, run `scripts/finish-group.sh`. It swaps in
+`microfrontends.full.json` (all 15 apps), adds the other 13 projects and redeploys the
+hub. Keep the two files in sync when you add a kid.
 
 ## Deploying one site
 

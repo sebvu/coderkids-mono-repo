@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/lily-l",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lily-l/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lily-l/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

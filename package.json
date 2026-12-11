@@ -5,8 +5,9 @@
   "scripts": {
     "hub": "npx --yes serve -l 4100 .",
     "proxy": "npx --yes vercel@latest microfrontends proxy microfrontends.json --local-apps coderkids",
-    "group": "npx --yes vercel@latest microfrontends create-group --name coderkids --project coderkids --default-app coderkids --default-route=/ --project=coderkids-anna-b --project-default-route=coderkids-anna-b=/anna-b --project=coderkids-audrey-j --project-default-route=coderkids-audrey-j=/audrey-j --project=coderkids-braden-p --project-default-route=coderkids-braden-p=/braden-p --project=coderkids-bridger-b --project-default-route=coderkids-bridger-b=/bridger-b --project=coderkids-bryce-c --project-default-route=coderkids-bryce-c=/bryce-c --project=coderkids-claire-c --project-default-route=coderkids-claire-c=/claire-c --project=coderkids-ella-u --project-default-route=coderkids-ella-u=/ella-u --project=coderkids-henrik-f --project-default-route=coderkids-henrik-f=/henrik-f --project=coderkids-jay-b --project-default-route=coderkids-jay-b=/jay-b --project=coderkids-kaia-n --project-default-route=coderkids-kaia-n=/kaia-n --project=coderkids-lily-l --project-default-route=coderkids-lily-l=/lily-l --project=coderkids-niam-s --project-default-route=coderkids-niam-s=/niam-s --project=coderkids-oliver-s --project-default-route=coderkids-oliver-s=/oliver-s --project=coderkids-sarah-f --project-default-route=coderkids-sarah-f=/sarah-f",
-    "inspect": "npx --yes vercel@latest microfrontends inspect-group --group coderkids"
+    "group": "npx --yes vercel@latest microfrontends create-group --name coderkids --project coderkids --default-app coderkids --default-route=/ --project=coderkids-anna-b --project-default-route=coderkids-anna-b=/anna-b",
+    "inspect": "npx --yes vercel@latest microfrontends inspect-group --group coderkids",
+    "finish": "./scripts/finish-group.sh"
   },
   "devDependencies": {
     "@vercel/microfrontends": "latest",

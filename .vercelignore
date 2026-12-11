@@ -1,20 +1,10 @@
-# Each kid folder is deployed as its own Vercel project.
-anna-b
-audrey-j
-braden-p
-bridger-b
-bryce-c
-claire-c
-ella-u
-henrik-f
-jay-b
-kaia-n
-lily-l
-niam-s
-oliver-s
-sarah-f
+# Each kid folder IS deployed (as its own project), so do not ignore them.
 MUSIC
 shots
 .agents
+coderkids-sites
 .git
 node_modules
+**/node_modules
+**/.vercel
+package.json

@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/kaia-n",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kaia-n/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kaia-n/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

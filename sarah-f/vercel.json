@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/sarah-f",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sarah-f/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sarah-f/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

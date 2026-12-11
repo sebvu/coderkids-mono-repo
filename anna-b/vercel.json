@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/anna-b",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/anna-b/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/anna-b/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/oliver-s",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/oliver-s/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/oliver-s/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

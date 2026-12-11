@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/ella-u",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ella-u/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ella-u/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}

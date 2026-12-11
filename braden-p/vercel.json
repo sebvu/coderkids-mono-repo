@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/braden-p",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/braden-p/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/braden-p/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}
