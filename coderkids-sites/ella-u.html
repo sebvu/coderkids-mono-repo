@@ -1,0 +1,2343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ella's Sparkle Corner · puppies, kitties & glitter</title>
+<meta name="description" content="Ella's cozy corner: Rosie's forest story, homework help, glitter games, a coloring page and a comic. Pastel sparkles for all ages." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e1e2e'/%3E%3Cpath d='M16 6l2.4 6.1L25 14l-5.4 3.9L21 25l-5-4-5 4 1.4-7.1L7 14l6.6-1.9z' fill='%23f5c2e7'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --base: #1e1e2e;
+    --mantle: #181825;
+    --crust: #11111b;
+    --surface0: #313244;
+    --surface1: #45475a;
+    --surface2: #585b70;
+    --overlay0: #6c7086;
+    --overlay2: #9399b2;
+    --subtext0: #a6adc8;
+    --subtext1: #bac2de;
+    --text: #cdd6f4;
+    --pink: #f5c2e7;
+    --blue: #89b4fa;
+    --yellow: #f9e2af;
+    --green: #a6e3a1;
+    --lav: #b4befe;
+    --mauve: #cba6f7;
+    --peach: #fab387;
+    --teal: #94e2d5;
+    --rose: #f2cdcd;
+    --radius: 24px;
+    --shadow: 0 18px 40px rgba(17, 17, 27, 0.55);
+    --glow: 0 0 32px rgba(245, 194, 231, 0.16);
+    --font: ui-rounded, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(58rem 38rem at 8% -4%, rgba(245, 194, 231, 0.12), transparent 70%),
+      radial-gradient(52rem 36rem at 98% 12%, rgba(137, 180, 250, 0.12), transparent 70%),
+      radial-gradient(60rem 40rem at 50% 105%, rgba(166, 227, 161, 0.09), transparent 70%),
+      var(--base);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--pink); color: var(--crust); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+  .skip {
+    position: absolute; left: 12px; top: -90px; z-index: 120;
+    background: var(--yellow); color: var(--crust); padding: 10px 16px;
+    border-radius: 10px; font-weight: 800;
+  }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(1100px, 92vw); margin-inline: auto; }
+  .narrow { width: min(780px, 92vw); margin-inline: auto; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 80;
+    background: rgba(24, 24, 37, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245, 194, 231, 0.18);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+  .brand {
+    display: flex; align-items: center; gap: 8px; text-decoration: none;
+    font-weight: 900; letter-spacing: 0.01em; white-space: nowrap;
+    color: var(--pink);
+  }
+  .brand svg { width: 30px; height: 30px; }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a {
+    padding: 6px 10px; border-radius: 999px; text-decoration: none;
+    color: var(--subtext1); font-weight: 700; font-size: 0.9rem; white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--surface0); color: var(--pink); }
+  .sound {
+    border: 1px solid rgba(245, 194, 231, 0.35); background: var(--surface0);
+    color: var(--text); border-radius: 999px; padding: 6px 12px;
+    font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .sound[aria-pressed="true"] { background: var(--pink); color: var(--crust); border-color: var(--pink); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; padding: 64px 0 24px;
+    background:
+      radial-gradient(40rem 30rem at 74% 30%, rgba(180, 190, 254, 0.14), transparent 65%),
+      radial-gradient(30rem 24rem at 20% 70%, rgba(166, 227, 161, 0.10), transparent 65%);
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute; color: var(--yellow); font-size: 0.7rem;
+    opacity: 0.55; animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+  .hero-in {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+    padding: 5px 14px; border-radius: 999px; background: var(--surface0);
+    border: 1px solid rgba(245, 194, 231, 0.3);
+    font-size: 0.76rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--pink);
+  }
+  h1 {
+    margin: 0 0 14px; font-size: clamp(2.4rem, 5.8vw, 4.6rem);
+    line-height: 1.02; letter-spacing: -0.02em;
+    background: linear-gradient(100deg, var(--pink) 0%, var(--lav) 30%, var(--blue) 58%, var(--green) 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(245, 194, 231, 0.18));
+  }
+  .hero p.lede { max-width: 44ch; margin: 0 0 22px; font-size: clamp(1rem, 2.2vw, 1.15rem); color: var(--subtext1); font-weight: 600; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; border: 0;
+    background: var(--pink); color: var(--crust);
+    font: inherit; font-weight: 900; font-size: 0.98rem; text-decoration: none;
+    box-shadow: 0 4px 0 #c98db9, var(--glow);
+    cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); background: #f7d2ec; box-shadow: 0 6px 0 #c98db9, var(--glow); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #c98db9; }
+  .btn.alt {
+    background: var(--surface1); color: var(--text);
+    box-shadow: 0 4px 0 var(--crust), 0 0 20px rgba(137, 180, 250, 0.18);
+  }
+  .btn.alt:hover { background: var(--surface2); }
+  .btn.small { padding: 8px 15px; font-size: 0.86rem; box-shadow: 0 3px 0 #c98db9; }
+  .btn.green { background: var(--green); box-shadow: 0 4px 0 #6f9d6b, var(--glow); }
+  .btn.green:hover { background: #b9ecb4; }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .pill {
+    padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+    border: 1px solid rgba(137, 180, 250, 0.3); color: var(--subtext1); background: rgba(49, 50, 68, 0.6);
+  }
+  .pill.pink { border-color: rgba(245, 194, 231, 0.45); color: var(--pink); }
+  .pill.green { border-color: rgba(166, 227, 161, 0.4); color: var(--green); }
+  .pill.yellow { border-color: rgba(249, 226, 175, 0.4); color: var(--yellow); }
+
+  .pet-stage { position: relative; min-height: 430px; display: flex; align-items: flex-end; justify-content: center; }
+  .pet-glow {
+    position: absolute; width: min(420px, 88%); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 194, 231, 0.22), rgba(180, 190, 254, 0.08) 55%, transparent 72%);
+    bottom: 8%; filter: blur(2px);
+  }
+  .pet-btn {
+    position: relative; z-index: 2; border: 0; background: none; padding: 0; cursor: pointer;
+    filter: drop-shadow(0 16px 18px rgba(17, 17, 27, 0.5));
+    transition: transform 0.2s ease;
+  }
+  .pet-btn:hover { transform: translateY(-5px) rotate(-1deg); }
+  .pet-btn:active { transform: translateY(0) scale(0.98); }
+  .pet-btn.pup { width: 56%; margin-right: -7%; animation: float 5s ease-in-out infinite; }
+  .pet-btn.cat { width: 50%; margin-bottom: 18px; animation: float 4.4s 0.5s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .pet-say {
+    position: absolute; top: 4%; right: 2%; z-index: 4;
+    background: var(--surface0); border: 1px solid rgba(245, 194, 231, 0.4);
+    padding: 7px 14px; border-radius: 16px 16px 16px 4px;
+    font-weight: 800; font-size: 0.88rem; color: var(--pink);
+    opacity: 0; transform: translateY(6px); transition: 0.2s ease; pointer-events: none;
+  }
+  .pet-say.show { opacity: 1; transform: none; }
+  .heart-pop {
+    position: absolute; z-index: 5; font-size: 1.2rem; pointer-events: none;
+    animation: pop 1.1s ease-out forwards;
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: translateY(0) scale(0.6); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.15) rotate(12deg); }
+  }
+
+  /* ---------- shared sections ---------- */
+  .section { padding: 74px 0; position: relative; scroll-margin-top: 92px; }
+  .section.alt { background: rgba(24, 24, 37, 0.62); border-block: 1px solid rgba(180, 190, 254, 0.12); }
+  .kicker {
+    display: block; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--lav); margin-bottom: 6px;
+  }
+  h2 {
+    margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.1; color: var(--text); letter-spacing: -0.01em;
+  }
+  h2 .accent { color: var(--pink); }
+  h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--text); }
+  .sub { max-width: 640px; margin: 0 0 26px; color: var(--subtext0); font-size: 1.02rem; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- pets ---------- */
+  .pets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .pet-card {
+    background: linear-gradient(160deg, rgba(49, 50, 68, 0.9), rgba(24, 24, 37, 0.9));
+    border: 1px solid rgba(245, 194, 231, 0.18); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: center;
+  }
+  .pet-card.cat { border-color: rgba(180, 190, 254, 0.2); }
+  .pet-card .art { height: 130px; display: grid; place-items: center; }
+  .pet-card .art svg { height: 128px; width: auto; max-width: 100%; }
+  .pet-card p { margin: 4px 0 0; color: var(--subtext0); font-size: 0.94rem; }
+  .tag {
+    display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px;
+    background: rgba(245, 194, 231, 0.12); color: var(--pink);
+    font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .pet-card.cat .tag { background: rgba(180, 190, 254, 0.12); color: var(--lav); }
+
+  /* ---------- story ---------- */
+  .reader {
+    background: var(--surface0); border: 1px solid rgba(245, 194, 231, 0.16);
+    border-radius: 28px; box-shadow: var(--shadow); padding: clamp(18px, 4vw, 38px);
+  }
+  .reader-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .dotrow { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dotrow button {
+    width: 27px; height: 27px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--surface1); color: var(--subtext1); font: inherit;
+    font-size: 0.74rem; font-weight: 900; padding: 0;
+  }
+  .dotrow button[aria-current="true"] { background: var(--pink); color: var(--crust); }
+  .chapter { display: none; padding-top: 12px; }
+  .chapter.on { display: block; animation: pagein 0.35s ease; }
+  @keyframes pagein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .chapter h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-bottom: 10px; color: var(--pink); }
+  .chapter p { font-size: clamp(1rem, 2.3vw, 1.12rem); max-width: 66ch; color: var(--subtext1); }
+  .chapter p:first-of-type::first-letter {
+    float: left; font-size: 3em; line-height: 0.84; padding: 7px 9px 0 0;
+    color: var(--pink); font-weight: 900;
+  }
+  .chapter-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .linkish {
+    border: 0; background: none; font: inherit; font-weight: 800; color: var(--blue);
+    cursor: pointer; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .linkish[disabled] { opacity: 0.4; cursor: default; }
+  .readto { background: var(--lav); color: var(--crust); box-shadow: 0 3px 0 #7c86c9; }
+  .readto[aria-pressed="true"] { background: var(--yellow); box-shadow: 0 3px 0 #b9a15b; }
+/* ---------- homework nook ---------- */
+  .nook {
+    background: linear-gradient(160deg, rgba(49, 50, 68, 0.92), rgba(24, 24, 37, 0.96));
+    border: 1px solid rgba(180, 190, 254, 0.18); border-radius: 28px;
+    box-shadow: var(--shadow); padding: clamp(18px, 3.5vw, 32px);
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px;
+  }
+  .tabs { display: flex; gap: 4px; background: var(--mantle); border-radius: 999px; padding: 5px; width: fit-content; flex-wrap: wrap; margin-bottom: 16px; }
+  .tabs button {
+    border: 0; background: none; color: var(--subtext0); font: inherit; font-weight: 800;
+    font-size: 0.88rem; padding: 7px 15px; border-radius: 999px; cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { background: var(--pink); color: var(--crust); }
+  .tabpane { display: none; }
+  .tabpane.on { display: block; animation: pagein 0.25s ease; }
+  .age-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+  .age-row span { font-size: 0.82rem; font-weight: 800; color: var(--subtext0); }
+  .age-btn {
+    border: 1px solid var(--surface2); background: var(--surface0); color: var(--subtext1);
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+  .age-btn[aria-pressed="true"] { background: var(--green); color: var(--crust); border-color: var(--green); }
+  .quiz-box { background: var(--mantle); border: 1px solid var(--surface1); border-radius: 20px; padding: 18px; margin-top: 14px; }
+  .qtext { margin: 0 0 12px; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: 0.04em; color: var(--yellow); }
+  .answer-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .answer-row input {
+    width: 130px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--surface2);
+    background: var(--surface0); color: var(--text); font: inherit; font-size: 1.35rem;
+    font-weight: 900; text-align: center;
+  }
+  .answer-row input:focus { border-color: var(--pink); outline: none; }
+  .answer-row input.wide { width: 220px; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .feedback { min-height: 1.5em; margin: 10px 0 0; font-weight: 800; font-size: 0.94rem; }
+  .feedback.good { color: var(--green); }
+  .feedback.bad { color: var(--pink); }
+  .scoreline { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 800; color: var(--subtext0); margin-top: 6px; }
+  .scoreline b { color: var(--yellow); }
+  .hintline { color: var(--subtext0); font-size: 0.86rem; margin: 8px 0 0; min-height: 1.4em; }
+  .spell-word { margin: 0 0 4px; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: 0.28em; font-weight: 900; color: var(--yellow); text-transform: uppercase; }
+  .buddy { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .buddy-star { width: 96px; height: 96px; animation: float 5s ease-in-out infinite; }
+  .tip-card { background: var(--mantle); border: 1px solid var(--surface1); border-radius: 18px; padding: 14px 16px; }
+  .tip-card h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--lav); }
+  .tip-card p { margin: 0; font-size: 0.88rem; color: var(--subtext0); }
+  .reading-cards { display: grid; gap: 10px; }
+  .reading-card { background: var(--mantle); border: 1px solid var(--surface1); border-radius: 16px; padding: 12px 14px; }
+  .reading-card h4 { margin: 0 0 3px; color: var(--pink); font-size: 0.95rem; }
+  .reading-card p { margin: 0; font-size: 0.88rem; color: var(--subtext0); }
+  .reading-q { background: var(--mantle); border: 1px solid var(--surface1); border-radius: 16px; padding: 14px; margin-top: 10px; }
+  .reading-q p { margin: 0 0 8px; font-weight: 800; }
+  .options { display: flex; gap: 7px; flex-wrap: wrap; }
+  .opt {
+    border: 2px solid var(--surface2); background: var(--surface0); color: var(--text);
+    border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--pink); }
+  .opt.good { background: rgba(166, 227, 161, 0.16); border-color: var(--green); color: var(--green); }
+  .opt.bad { border-color: var(--pink); color: var(--pink); opacity: 0.7; }
+  .opt:disabled { cursor: default; }
+
+  /* ---------- games ---------- */
+  .games-stack { display: grid; gap: 22px; }
+  .game-card {
+    background: linear-gradient(170deg, rgba(49, 50, 68, 0.75), rgba(24, 24, 37, 0.9));
+    border: 1px solid rgba(137, 180, 250, 0.18); border-radius: 26px;
+    box-shadow: var(--shadow); padding: clamp(14px, 3vw, 24px);
+  }
+  .game-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .game-head h3 { font-size: 1.3rem; }
+  .game-head p { margin: 2px 0 0; color: var(--subtext0); font-size: 0.9rem; max-width: 52ch; }
+  .hud { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 800; font-size: 0.9rem; }
+  .hud .stat { background: var(--mantle); border: 1px solid var(--surface1); padding: 4px 12px; border-radius: 999px; color: var(--subtext1); }
+  .hud .stat b { color: var(--yellow); }
+  .stagebox { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--surface2); background: var(--crust); }
+  canvas { width: 100%; height: auto; display: block; touch-action: none; }
+  .game-overlay {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+    background: rgba(17, 17, 27, 0.82); padding: 20px; z-index: 5;
+  }
+  .game-overlay.hide { display: none; }
+  .game-overlay h4 { margin: 0 0 6px; font-size: 1.5rem; color: var(--pink); }
+  .game-overlay p { max-width: 38ch; margin: 0 auto 14px; color: var(--subtext1); font-weight: 600; font-size: 0.94rem; }
+  .touchpad { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+  .touchpad button {
+    width: 74px; height: 46px; border-radius: 12px; border: 1px solid var(--surface2);
+    background: var(--surface0); color: var(--text); font-size: 1.1rem; font-weight: 900; cursor: pointer;
+  }
+  .game-tip { margin: 8px 0 0; color: var(--subtext0); font-size: 0.84rem; }
+
+  /* ---------- memory ---------- */
+  .memory-layout { display: grid; grid-template-columns: 1fr 280px; gap: 18px; align-items: start; }
+  .memory-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+  .mcard { aspect-ratio: 1; perspective: 700px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .mcard-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.42s ease; transform-style: preserve-3d; }
+  .mcard.flip .mcard-inner { transform: rotateY(180deg); }
+  .mface {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    border-radius: 14px; backface-visibility: hidden; font-size: clamp(1.4rem, 4vw, 2rem);
+    border: 1px solid var(--surface2);
+  }
+  .mback { background: linear-gradient(135deg, var(--surface1), var(--surface0)); color: var(--pink); font-size: 1.1rem; }
+  .mback svg { width: 24px; height: 24px; }
+  .mfront { background: var(--mantle); transform: rotateY(180deg); }
+  .mcard.matched .mfront { border-color: var(--green); box-shadow: 0 0 18px rgba(166, 227, 161, 0.22); }
+  .mcard.matched { cursor: default; }
+  .memory-side { background: var(--mantle); border: 1px solid var(--surface1); border-radius: 18px; padding: 16px; }
+  .memory-side h4 { margin: 0 0 4px; color: var(--lav); }
+  .memory-side p { margin: 0 0 10px; color: var(--subtext0); font-size: 0.88rem; }
+  .memory-win { margin-top: 10px; font-weight: 800; color: var(--green); min-height: 1.5em; }
+
+  /* ---------- coloring ---------- */
+  .color-intro { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: center; margin-bottom: 20px; }
+  .gallery-frame {
+    background: var(--surface0); padding: 10px; border-radius: 20px;
+    border: 1px solid rgba(249, 226, 175, 0.3); box-shadow: var(--shadow);
+    rotate: -1.2deg;
+  }
+  .gallery-frame img { border-radius: 12px; }
+  .gallery-frame figcaption { padding: 8px 4px 2px; font-size: 0.82rem; color: var(--subtext0); font-weight: 700; }
+  .color-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .swatch {
+    width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--surface0);
+    box-shadow: 0 0 0 1px var(--surface2); cursor: pointer; padding: 0;
+  }
+  .swatch[aria-pressed="true"] { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .tool {
+    border: 1px solid var(--surface2); background: var(--surface0); color: var(--text);
+    border-radius: 11px; padding: 6px 12px; font: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+  }
+  .tool[aria-pressed="true"] { background: var(--lav); color: var(--crust); border-color: var(--lav); }
+  .size-dot { display: inline-block; background: currentColor; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .color-canvas { border-radius: 18px; border: 1px solid var(--surface2); background: #fffaf5; touch-action: none; box-shadow: var(--shadow); }
+  .color-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  /* ---------- comic ---------- */
+  .comic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .comic-panel {
+    position: relative; aspect-ratio: 3 / 2; padding: 0; cursor: zoom-in;
+    border: 3px solid var(--surface1); border-radius: 16px; overflow: hidden;
+    background-color: var(--mantle); background-image: url("assets/ella-comic.png");
+    background-size: 200% 300%; background-repeat: no-repeat;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .comic-panel:hover { transform: translateY(-3px) rotate(-0.4deg); border-color: var(--pink); }
+  .comic-panel::after {
+    content: "🔍"; position: absolute; right: 7px; bottom: 5px; font-size: 1rem;
+    background: rgba(17, 17, 27, 0.72); border-radius: 8px; padding: 1px 5px;
+  }
+  .comic-note { margin: 12px 0 0; font-size: 0.84rem; color: var(--subtext0); }
+
+  .modal {
+    position: fixed; inset: 0; z-index: 200; display: none; place-items: center;
+    background: rgba(17, 17, 27, 0.9); padding: 18px;
+  }
+  .modal.open { display: grid; }
+  .modal-inner { width: min(900px, 94vw); }
+  .comic-big {
+    width: 100%; aspect-ratio: 3 / 2; border-radius: 18px;
+    background-color: var(--mantle); background-image: url("assets/ella-comic.png");
+    background-size: 200% 300%; background-repeat: no-repeat;
+    border: 3px solid var(--surface1);
+  }
+  .modal-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .modal-bar p { margin: 0; font-weight: 800; color: var(--subtext1); }
+  .modal-close {
+    border: 0; background: var(--pink); color: var(--crust); border-radius: 999px;
+    padding: 6px 14px; font: inherit; font-weight: 900; cursor: pointer;
+  }
+
+  /* ---------- song ---------- */
+  .songcard {
+    position: relative; overflow: hidden; text-align: center; padding: 36px 20px;
+    background:
+      radial-gradient(24rem 18rem at 50% 0%, rgba(245, 194, 231, 0.18), transparent 70%),
+      var(--surface0);
+    border: 1px solid rgba(245, 194, 231, 0.2); border-radius: 28px; box-shadow: var(--shadow);
+  }
+  .disc {
+    width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 14px;
+    background: conic-gradient(var(--pink), var(--lav), var(--blue), var(--green), var(--yellow), var(--pink));
+    display: grid; place-items: center; animation: spin 14s linear infinite;
+    box-shadow: 0 0 30px rgba(245, 194, 231, 0.25);
+  }
+  .disc::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--base); border: 5px solid var(--surface0); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .songcard h3 { font-size: 1.5rem; color: var(--pink); margin-bottom: 4px; }
+  .songcard p { max-width: 46ch; margin: 0 auto; color: var(--subtext0); }
+  .note { position: absolute; font-size: 1.5rem; opacity: 0.4; }
+
+  /* ---------- footer ---------- */
+  .foot { background: var(--mantle); border-top: 1px solid rgba(180, 190, 254, 0.14); padding: 34px 0; }
+  .foot .made { margin: 0; color: var(--subtext0); font-size: 0.9rem; }
+  .foot .made b { color: var(--pink); }
+  .pledge {
+    margin-bottom: 16px; padding: 14px 18px; border-radius: 16px;
+    border: 1px dashed rgba(166, 227, 161, 0.35); background: rgba(166, 227, 161, 0.06);
+    max-width: 620px; color: var(--subtext1); font-size: 0.92rem;
+  }
+  .pledge strong { color: var(--green); }
+
+  /* ---------- pet art ---------- */
+  .pup-fur { fill: #f4d6a8; stroke: #b98b55; stroke-width: 3; }
+  .pup-fur-2 { fill: #e8bc85; stroke: #b98b55; stroke-width: 3; }
+  .pup-ear { fill: #d9a468; stroke: #b98b55; stroke-width: 3; }
+  .pup-muzzle { fill: #fbe9cd; }
+  .pup-eye { fill: #2a2430; }
+  .pup-nose { fill: #4a3a3a; }
+  .pup-tongue { fill: #f38ba8; }
+  .collar { fill: #89b4fa; stroke: #5f86c4; stroke-width: 2; }
+  .tag { fill: #f9e2af; stroke: #b99c58; stroke-width: 2; }
+  .cat-fur { fill: #f5e0dc; stroke: #b9a6a4; stroke-width: 3; }
+  .cat-ear { fill: #f2cdcd; stroke: #b9a6a4; stroke-width: 3; }
+  .cat-inner { fill: #f5c2e7; }
+  .cat-eye { fill: #a6e3a1; }
+  .cat-pupil { fill: #1e1e2e; }
+  .cat-nose { fill: #f5c2e7; }
+  .whisk { stroke: #b9a6a4; stroke-width: 1.6; stroke-linecap: round; }
+  .tail-wag { transform-origin: 78px 172px; animation: wag 1.4s ease-in-out infinite; }
+  @keyframes wag { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(13deg); } }
+  .cat-tail { transform-origin: 150px 190px; animation: wag 2s ease-in-out infinite; }
+  .sparkle { fill: #f9e2af; }
+  .blink { transform-origin: center; animation: blink 6s infinite; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: 1fr; text-align: center; }
+    .stars { display: none; }
+    .hero p.lede { margin-inline: auto; }
+    .btn-row, .hero-badges { justify-content: center; }
+    .pet-stage { min-height: 380px; max-width: 540px; margin: 0 auto; width: 100%; }
+    .nook { grid-template-columns: 1fr; }
+    .buddy { flex-direction: row; align-items: center; flex-wrap: wrap; }
+    .buddy-star { width: 74px; height: 74px; }
+    .color-intro { grid-template-columns: 1fr; }
+    .gallery-frame { max-width: 360px; margin-inline: auto; }
+    .memory-layout { grid-template-columns: 1fr; }
+    .memory-side { order: -1; }
+  }
+  @media (max-width: 700px) {
+    .nav-in { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 6px; }
+    .brand { grid-column: 1; grid-row: 1; justify-self: start; }
+    .sound { grid-column: 2; grid-row: 1; justify-self: end; }
+    .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+    .nav-links a { padding: 5px 8px; font-size: 0.82rem; }
+    .brand span { display: none; }
+    .section { padding: 52px 0; }
+    .hero { padding-top: 34px; }
+    .pets { grid-template-columns: 1fr; }
+    .comic-grid { grid-template-columns: 1fr; }
+    .memory-grid { grid-template-columns: repeat(4, 1fr); }
+    .pet-card { grid-template-columns: 104px 1fr; }
+    .pet-card .art { height: 104px; }
+    .pet-card .art svg { height: 102px; }
+    .reader-top { justify-content: center; }
+    .game-overlay { padding: 12px; }
+    .game-overlay h4 { font-size: 1.1rem; margin-bottom: 2px; }
+    .game-overlay p { font-size: 0.78rem; line-height: 1.45; margin-bottom: 8px; max-width: 34ch; }
+    .game-overlay .btn { padding: 8px 16px; font-size: 0.85rem; box-shadow: 0 3px 0 #c98db9; }
+  }
+  @media (max-width: 460px) {
+    .nav-links a { padding: 5px 6px; font-size: 0.76rem; }
+    .pet-stage { min-height: 285px; }
+    .pet-say { top: 0; right: 0; font-size: 0.8rem; }
+    .tabs { width: 100%; justify-content: center; }
+    .tabs button { flex: 1; padding: 7px 6px; font-size: 0.82rem; }
+    .memory-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .hud { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    .nav, .hero, #pets, #story, #homework, #games, #comic, #song, .foot, .modal,
+    #coloring .kicker, #coloring h2, #coloring .sub, .color-intro, .color-tools, .color-actions { display: none !important; }
+    body { background: #fff; color: #000; }
+    #coloring { padding: 0; }
+    .section { padding: 10px 0; }
+    .color-canvas { width: 100%; height: auto; border: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to Rosie's story</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1e1e2e" /><path d="M16 5l2.5 6.4L25 14l-5.5 4 1.4 7-4.9-4-4.9 4 1.4-7L7 14l6.5-2.6z" fill="#f5c2e7" /><circle cx="16" cy="16" r="2.2" fill="#1e1e2e" /></svg>
+      <span>Ella's Corner</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#story">Story</a>
+      <a href="#homework">Homework</a>
+      <a href="#games">Games</a>
+      <a href="#coloring">Coloring</a>
+      <a href="#comic">Comic</a>
+      <a href="#song">Song</a>
+    </nav>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sparkle sounds on">🔇 Sound off</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">✨ A sparkly place for Ella U</p>
+        <h1 id="heroTitle">Ella's<br />Sparkle Corner</h1>
+        <p class="lede">Puppies, kitties, glitter, games, stories and homework help — all in one cozy pastel place. Everyone is welcome here, at every age.</p>
+        <div class="btn-row">
+          <a class="btn" href="#story">📖 Read Rosie's story</a>
+          <a class="btn alt" href="#games">🎮 Play a game</a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill pink">🐶 puppies</span>
+          <span class="pill">🐱 kitties</span>
+          <span class="pill yellow">✨ glitter</span>
+          <span class="pill green">all ages</span>
+        </div>
+      </div>
+
+      <div class="pet-stage">
+        <div class="pet-glow" aria-hidden="true"></div>
+        <p class="pet-say" id="petSay" role="status" aria-live="polite">Boop us! 🐾</p>
+        <button class="pet-btn pup" id="boopPup" type="button" aria-label="Boop Rosie the puppy">
+          <svg viewBox="0 0 240 270" aria-hidden="true">
+            <ellipse cx="120" cy="252" rx="72" ry="11" fill="#11111b" opacity="0.55" />
+            <path class="tail-wag" d="M170 190c26-6 40-26 30-44-7-12-22-10-24 2-1 8 6 12 11 8" fill="none" stroke="#b98b55" stroke-width="13" stroke-linecap="round" />
+            <path class="pup-fur" d="M62 238c-16-34-6-70 24-84l48-8c34 2 52 28 46 64l-6 28z" />
+            <path class="pup-fur-2" d="M86 236c-4-18 4-32 22-34l26 2c16 4 22 18 16 32z" opacity="0.7" />
+            <ellipse class="pup-fur" cx="122" cy="196" rx="40" ry="26" />
+            <ellipse class="pup-fur" cx="82" cy="234" rx="17" ry="12" />
+            <ellipse class="pup-fur" cx="164" cy="234" rx="17" ry="12" />
+            <path class="pup-fur" d="M80 122c-12 4-16 24-6 38 8 11 22 8 25-5l2-27z" />
+            <path class="pup-ear" d="M80 122c-12 4-16 24-6 38 8 11 22 8 25-5l2-27z" />
+            <path class="pup-fur" d="M166 120c12 4 17 23 8 37-7 11-21 9-25-4l-3-27z" />
+            <path class="pup-ear" d="M166 120c12 4 17 23 8 37-7 11-21 9-25-4l-3-27z" />
+            <ellipse class="pup-fur" cx="122" cy="118" rx="52" ry="46" />
+            <ellipse class="pup-muzzle" cx="122" cy="138" rx="28" ry="20" />
+            <g class="blink">
+              <circle class="pup-eye" cx="102" cy="112" r="5.2" />
+              <circle class="pup-eye" cx="142" cy="112" r="5.2" />
+              <circle cx="104" cy="110" r="1.6" fill="#fff" />
+              <circle cx="144" cy="110" r="1.6" fill="#fff" />
+            </g>
+            <ellipse class="pup-nose" cx="122" cy="132" rx="7.5" ry="5.5" />
+            <path d="M122 137v4m0 0c0 4 5 5 7 2" fill="none" stroke="#4a3a3a" stroke-width="2.4" stroke-linecap="round" />
+            <path class="pup-tongue" d="M122 144c0 7 6 9 9 5" stroke="#c45f74" stroke-width="1.6" />
+            <path class="collar" d="M88 156c20 12 48 12 68 0l2 12c-22 13-50 13-72 0z" />
+            <circle class="tag" cx="122" cy="172" r="8" />
+            <path d="M122 176c-3-2-5-4-5-6a3 3 0 0 1 5-1 3 3 0 0 1 5 1c0 2-2 4-5 6z" fill="#fab387" />
+            <path class="sparkle" d="M196 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+            <path class="sparkle" d="M44 176l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity="0.8" />
+          </svg>
+        </button>
+        <button class="pet-btn cat" id="boopCat" type="button" aria-label="Boop Mittens the kitty">
+          <svg viewBox="0 0 220 270" aria-hidden="true">
+            <ellipse cx="110" cy="252" rx="62" ry="10" fill="#11111b" opacity="0.55" />
+            <path class="cat-tail" d="M150 226c30 4 42-18 30-36-8-12-24-8-22 4 1 8 10 10 15 4" fill="none" stroke="#b9a6a4" stroke-width="12" stroke-linecap="round" />
+            <path class="cat-fur" d="M58 236c-14-34-2-66 28-78l44-4c30 6 44 34 38 66l-6 26z" />
+            <ellipse class="cat-fur" cx="110" cy="204" rx="34" ry="24" />
+            <ellipse class="cat-fur" cx="76" cy="236" rx="15" ry="11" />
+            <ellipse class="cat-fur" cx="146" cy="236" rx="15" ry="11" />
+            <path class="cat-fur" d="M66 122l-14-38 36 12z" />
+            <path class="cat-inner" d="M68 112l-7-20 19 7z" />
+            <path class="cat-fur" d="M154 122l14-38-36 12z" />
+            <path class="cat-inner" d="M152 112l7-20-19 7z" />
+            <ellipse class="cat-fur" cx="110" cy="120" rx="50" ry="42" />
+            <path class="cat-fur" d="M88 148c6 14 38 14 44 0-4 16-40 16-44 0z" opacity="0.85" />
+            <g class="blink">
+              <ellipse class="cat-eye" cx="90" cy="114" rx="7" ry="8" />
+              <ellipse class="cat-eye" cx="130" cy="114" rx="7" ry="8" />
+              <ellipse class="cat-pupil" cx="90" cy="114" rx="2.6" ry="6" />
+              <ellipse class="cat-pupil" cx="130" cy="114" rx="2.6" ry="6" />
+              <circle cx="92" cy="111" r="1.5" fill="#fff" />
+              <circle cx="132" cy="111" r="1.5" fill="#fff" />
+            </g>
+            <path class="cat-nose" d="M110 128l-5-4h10z" />
+            <path d="M110 128v4m0 0c-2 3-6 3-8 0m8 0c2 3 6 3 8 0" fill="none" stroke="#b9a6a4" stroke-width="2" stroke-linecap="round" />
+            <path class="whisk" d="M96 132H70M96 138l-24 4M124 132h26M124 138l24 4" />
+            <path class="collar" d="M84 158c16 8 36 8 52 0l2 10c-18 10-38 10-56 0z" />
+            <circle class="tag" cx="110" cy="172" r="7" />
+            <path class="sparkle" d="M180 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+            <path class="sparkle" d="M36 152l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity="0.8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pets">
+    <div class="wrap reveal">
+      <span class="kicker">The fluffy residents</span>
+      <h2>Meet <span class="accent">Rosie</span> &amp; Mittens</h2>
+      <p class="sub">One brave little puppy, one very sleepy kitty, and a whole lot of sparkle between them. Boop them in the picture above.</p>
+      <div class="pets">
+        <article class="pet-card">
+          <div class="art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="150" rx="44" ry="7" fill="#11111b" opacity="0.5" />
+              <ellipse class="pup-fur" cx="80" cy="108" rx="42" ry="36" />
+              <path class="pup-fur" d="M44 70c-9 3-12 18-4 28 6 8 16 6 18-4l2-20z" />
+              <path class="pup-ear" d="M44 70c-9 3-12 18-4 28 6 8 16 6 18-4l2-20z" />
+              <path class="pup-fur" d="M116 68c9 3 13 17 5 27-6 8-16 7-19-3l-2-20z" />
+              <path class="pup-ear" d="M116 68c9 3 13 17 5 27-6 8-16 7-19-3l-2-20z" />
+              <ellipse class="pup-fur" cx="80" cy="66" rx="38" ry="34" />
+              <ellipse class="pup-muzzle" cx="80" cy="82" rx="21" ry="15" />
+              <circle class="pup-eye" cx="66" cy="62" r="4" /><circle class="pup-eye" cx="94" cy="62" r="4" />
+              <ellipse class="pup-nose" cx="80" cy="78" rx="6" ry="4.4" />
+              <path d="M80 82c0 4 4 5 6 2" fill="none" stroke="#4a3a3a" stroke-width="2" stroke-linecap="round" />
+              <path class="pup-tongue" d="M80 87c0 5 5 6 7 3" stroke="#c45f74" stroke-width="1.4" />
+              <path class="collar" d="M54 96c16 9 36 9 52 0l2 9c-18 10-38 10-56 0z" />
+              <circle class="tag" cx="80" cy="109" r="6" />
+            </svg>
+          </div>
+          <div>
+            <h3>Rosie</h3>
+            <p>A cheerful puppy who chased one butterfly a little too far. She is brave, curious, and very good at being found.</p>
+            <span class="tag">Brave explorer</span>
+          </div>
+        </article>
+
+        <article class="pet-card cat">
+          <div class="art">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <ellipse cx="80" cy="150" rx="40" ry="7" fill="#11111b" opacity="0.5" />
+              <ellipse class="cat-fur" cx="80" cy="110" rx="38" ry="32" />
+              <path class="cat-fur" d="M44 74l-9-26 25 8z" /><path class="cat-inner" d="M46 66l-5-14 13 5z" />
+              <path class="cat-fur" d="M116 74l9-26-25 8z" /><path class="cat-inner" d="M114 66l5-14-13 5z" />
+              <ellipse class="cat-fur" cx="80" cy="70" rx="36" ry="31" />
+              <ellipse class="cat-eye" cx="67" cy="66" rx="5.4" ry="6.4" />
+              <ellipse class="cat-eye" cx="93" cy="66" rx="5.4" ry="6.4" />
+              <ellipse class="cat-pupil" cx="67" cy="66" rx="2" ry="4.6" />
+              <ellipse class="cat-pupil" cx="93" cy="66" rx="2" ry="4.6" />
+              <path class="cat-nose" d="M80 78l-4-3h8z" />
+              <path d="M80 78v3m0 0c-2 3-5 2-6 0m6 0c2 3 5 2 6 0" fill="none" stroke="#b9a6a4" stroke-width="1.8" stroke-linecap="round" />
+              <path class="whisk" d="M68 82H48M68 87l-18 3M92 82h20M92 87l18 3" />
+              <path class="collar" d="M58 98c14 7 30 7 44 0l2 8c-16 9-32 9-48 0z" />
+              <circle class="tag" cx="80" cy="110" r="5.5" />
+            </svg>
+          </div>
+          <div>
+            <h3>Mittens</h3>
+            <p>A pastel kitty with a curled tail and strong opinions about nap spots. Purrs loudly when booped.</p>
+            <span class="tag">Professional napper</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="story">
+    <div class="wrap">
+      <span class="kicker">Story time</span>
+      <h2>Rosie's <span class="accent">Forest Adventure</span></h2>
+      <p class="sub">Six little chapters about a puppy who got lost, a kind stranger, and a very happy reunion. Read it yourself or let the page read to you.</p>
+
+      <div class="reader reveal">
+        <div class="reader-top">
+          <div class="dotrow" id="chapterDots" role="tablist" aria-label="Chapters"></div>
+          <button class="btn small readto" id="readBtn" type="button" aria-pressed="false">🔊 Read to me</button>
+        </div>
+
+        <article class="chapter" data-page="0" role="tabpanel" aria-label="Chapter 1: The butterfly chase">
+          <h3>1. The butterfly chase</h3>
+          <p>Rosie was a cheerful little puppy who loved exploring. One sunny afternoon, she wandered into the forest while chasing a butterfly. She ran farther and farther until she could no longer see her owner.</p>
+        </article>
+
+        <article class="chapter" data-page="1" role="tabpanel" aria-label="Chapter 2: A very big forest" hidden>
+          <h3>2. A very big forest</h3>
+          <p>Rosie became frightened, but she knew she had to find her way home. She walked along the forest path and looked through the windows of nearby houses, hoping to spot her owner. At every window, she searched carefully—but her owner was nowhere to be found.</p>
+        </article>
+
+        <article class="chapter" data-page="2" role="tabpanel" aria-label="Chapter 3: Mrs. Green" hidden>
+          <h3>3. Mrs. Green</h3>
+          <p>As evening approached, a kind woman named Mrs. Green discovered Rosie sitting beside a fence. Rosie was tired and hungry, so Mrs. Green took her home, gave her food and water, and made her a cozy bed.</p>
+        </article>
+
+        <article class="chapter" data-page="3" role="tabpanel" aria-label="Chapter 4: The search" hidden>
+          <h3>4. The search</h3>
+          <p>Meanwhile, Rosie’s owner searched everywhere for her. After asking around the neighborhood, they finally learned that Mrs. Green had found a lost puppy.</p>
+        </article>
+
+        <article class="chapter" data-page="4" role="tabpanel" aria-label="Chapter 5: Reunited" hidden>
+          <h3>5. Reunited</h3>
+          <p>When Rosie’s owner arrived, Rosie barked joyfully and ran into their arms.</p>
+        </article>
+
+        <article class="chapter" data-page="5" role="tabpanel" aria-label="Chapter 6: Happily together" hidden>
+          <h3>6. Happily together</h3>
+          <p>Everyone was grateful that Rosie was safe. After that day, Rosie’s owner always kept her close during walks. Rosie and her owner lived happily together forever.</p>
+        </article>
+
+        <div class="chapter-nav">
+          <button class="linkish" id="prevBtn" type="button">← Back</button>
+          <button class="linkish" id="nextBtn" type="button">Next chapter →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section" id="homework">
+    <div class="wrap">
+      <span class="kicker">Homework nook</span>
+      <h2>Need a little <span class="accent">homework help?</span></h2>
+      <p class="sub">Pick a level, choose a subject, and practice a few friendly questions. There are no timers and no wrong-answer buzzers — just try again.</p>
+
+      <div class="nook reveal">
+        <div>
+          <div class="age-row" role="group" aria-label="Choose a level">
+            <span>Level:</span>
+            <button class="age-btn" type="button" data-level="little" aria-pressed="false">Little · 5–7</button>
+            <button class="age-btn" type="button" data-level="middle" aria-pressed="true">Middle · 8–10</button>
+            <button class="age-btn" type="button" data-level="big" aria-pressed="false">Big · 11+</button>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Homework subjects">
+            <button type="button" role="tab" id="tabBtnMath" aria-controls="tab-math" aria-selected="true">➕ Math</button>
+            <button type="button" role="tab" id="tabBtnSpell" aria-controls="tab-spell" aria-selected="false">🔤 Spelling</button>
+            <button type="button" role="tab" id="tabBtnRead" aria-controls="tab-read" aria-selected="false">📚 Reading</button>
+          </div>
+
+          <div class="tabpane on" id="tab-math" role="tabpanel" aria-labelledby="tabBtnMath">
+            <div class="quiz-box">
+              <p class="qtext" id="mathQuestion">7 + 5 = ?</p>
+              <div class="answer-row">
+                <input id="mathAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Your math answer" placeholder="?" />
+                <button class="btn small green" id="mathCheck" type="button">Check</button>
+                <button class="tool" id="mathHintBtn" type="button">Hint</button>
+              </div>
+              <p class="feedback" id="mathFeedback" role="status" aria-live="polite"></p>
+              <p class="hintline" id="mathHint"></p>
+              <div class="scoreline"><span>⭐ Stars: <b id="mathScore">0</b></span><span>Question <b id="mathCount">1</b></span></div>
+            </div>
+          </div>
+
+          <div class="tabpane" id="tab-spell" role="tabpanel" aria-labelledby="tabBtnSpell">
+            <div class="quiz-box">
+              <p class="spell-word" id="spellWord">PUPPY</p>
+              <p class="hintline" style="margin-top:0">Unscramble the letters and type the word.</p>
+              <div class="answer-row">
+                <input id="spellAnswer" type="text" class="wide" autocomplete="off" spellcheck="false" aria-label="Your spelling answer" placeholder="type it here" />
+                <button class="btn small green" id="spellCheck" type="button">Check</button>
+                <button class="tool" id="spellHintBtn" type="button">Hint</button>
+              </div>
+              <p class="feedback" id="spellFeedback" role="status" aria-live="polite"></p>
+              <p class="hintline" id="spellHint"></p>
+              <div class="scoreline"><span>⭐ Stars: <b id="spellScore">0</b></span><span>Word <b id="spellCount">1</b></span></div>
+            </div>
+          </div>
+
+          <div class="tabpane" id="tab-read" role="tabpanel" aria-labelledby="tabBtnRead">
+            <div class="reading-cards">
+              <div class="reading-card">
+                <h4>Read together</h4>
+                <p>Take turns reading Rosie's story out loud. One page each, then swap. <a href="#story">Open the story →</a></p>
+              </div>
+              <div class="reading-card">
+                <h4>Sound it out</h4>
+                <p>Cover part of a tricky word with your finger. Say the first sound, then the next, then slide them together.</p>
+              </div>
+            </div>
+
+            <div class="reading-q">
+              <p>Who did Rosie chase into the forest?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="false">A squirrel</button>
+                <button class="opt" type="button" data-good="true">A butterfly</button>
+                <button class="opt" type="button" data-good="false">A bird</button>
+              </div>
+            </div>
+            <div class="reading-q">
+              <p>Who found Rosie beside the fence?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="true">Mrs. Green</button>
+                <button class="opt" type="button" data-good="false">Mittens</button>
+                <button class="opt" type="button" data-good="false">The mail carrier</button>
+              </div>
+            </div>
+            <div class="reading-q">
+              <p>What does Rosie's owner do now, after that day?</p>
+              <div class="options">
+                <button class="opt" type="button" data-good="false">Lets Rosie wander alone</button>
+                <button class="opt" type="button" data-good="true">Keeps Rosie close on walks</button>
+                <button class="opt" type="button" data-good="false">Moves to a new town</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="buddy">
+          <svg class="buddy-star" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 8l12 30 32 4-24 22 6 32-26-16-26 16 6-32-24-22 32-4z" fill="#f9e2af" stroke="#b99c58" stroke-width="3" />
+            <circle cx="50" cy="56" r="4" fill="#1e1e2e" />
+            <circle cx="70" cy="56" r="4" fill="#1e1e2e" />
+            <path d="M50 70c4 6 16 6 20 0" fill="none" stroke="#1e1e2e" stroke-width="3" stroke-linecap="round" />
+            <circle cx="44" cy="64" r="3" fill="#f5c2e7" opacity="0.7" />
+            <circle cx="76" cy="64" r="3" fill="#f5c2e7" opacity="0.7" />
+          </svg>
+          <div class="tip-card">
+            <h4>Stuck? Try this</h4>
+            <p>Say the problem out loud, draw it with dots, or take a stretch break. Brains work better with water and wiggles.</p>
+          </div>
+          <div class="tip-card">
+            <h4>For grown-ups</h4>
+            <p>Little is adding within 10, Middle adds and subtracts within 20, Big practices times tables and bigger sums.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="games">
+    <div class="wrap">
+      <span class="kicker">Play time</span>
+      <h2>Two <span class="accent">sparkly</span> games</h2>
+      <p class="sub">Catch glitter in the night sky, then test your memory with the kitty cards. Keyboard, mouse or touch all work.</p>
+
+      <div class="games-stack">
+        <div class="game-card reveal">
+          <div class="game-head">
+            <div>
+              <h3>✨ Glitter Catch</h3>
+              <p>Slide the basket to catch stars, hearts and sparkles. Three rain clouds and the game is over.</p>
+            </div>
+            <button class="btn small alt" id="glitterRestart" type="button">Restart</button>
+          </div>
+          <div class="hud">
+            <span class="stat">Score <b id="glitterScore">0</b></span>
+            <span class="stat">Lives <b id="glitterLives">❤️❤️❤️</b></span>
+            <span class="stat">Time <b id="glitterTime">45</b>s</span>
+          </div>
+          <div class="stagebox">
+            <canvas id="glitterCanvas" width="720" height="520" aria-label="Glitter Catch game. Move the basket with the arrow keys, the buttons, or by dragging."></canvas>
+            <div class="game-overlay" id="glitterOverlay">
+              <div>
+                <h4 id="glitterTitle">Ready, sparkle?</h4>
+                <p id="glitterText">Catch the falling glitter and dodge the grumpy rain clouds. You have three hearts.</p>
+                <button class="btn" id="glitterStart" type="button">Start catching ✨</button>
+              </div>
+            </div>
+          </div>
+          <div class="touchpad">
+            <button type="button" id="glitterLeft" aria-label="Move basket left">◀</button>
+            <button type="button" id="glitterRight" aria-label="Move basket right">▶</button>
+          </div>
+          <p class="game-tip">Tip: drag anywhere on the sky to move the basket. Press Space to start.</p>
+        </div>
+
+        <div class="game-card reveal">
+          <div class="game-head">
+            <div>
+              <h3>🐱 Kitty Memory</h3>
+              <p>Flip two cards at a time. Find all six matching pairs in as few moves as you can.</p>
+            </div>
+          </div>
+          <div class="memory-layout">
+            <div class="memory-grid" id="memoryGrid" aria-label="Memory card board"></div>
+            <div class="memory-side">
+              <h4>Your turn</h4>
+              <p>Take your time. A good memory is built one flip at a time.</p>
+              <div class="scoreline"><span>Moves: <b id="memoryMoves">0</b></span><span>Pairs: <b id="memoryPairs">0 / 6</b></span></div>
+              <button class="btn small alt" id="memoryRestart" type="button" style="margin-top:12px">Shuffle again</button>
+              <p class="memory-win" id="memoryWin" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="coloring">
+    <div class="wrap">
+      <span class="kicker">Coloring pages</span>
+      <h2>Color a <span class="accent">pastel puppy</span></h2>
+      <p class="sub">Here is Ella's hand-colored Christmas puppy, plus a brand-new coloring page you can fill in right here and save or print.</p>
+
+      <div class="color-intro reveal">
+        <figure class="gallery-frame">
+          <img src="assets/ella-coloring.png" alt="A hand-colored Christmas puppy in a Santa hat, sitting in a green armchair beside a fireplace and Christmas tree." width="1024" height="1024" />
+          <figcaption>Ella's Christmas puppy · colored by hand</figcaption>
+        </figure>
+        <div>
+          <h3>Two ways to color</h3>
+          <p class="sub" style="margin-bottom:10px">Her finished page is the inspiration. The canvas below is blank line art, waiting for your own pastel choices. Pick a color, draw, then save or print it.</p>
+          <div class="color-tools" role="group" aria-label="Colors">
+            <button class="swatch" type="button" data-color="#f5c2e7" style="background:#f5c2e7" aria-label="Pink" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-color="#89b4fa" style="background:#89b4fa" aria-label="Blue"></button>
+            <button class="swatch" type="button" data-color="#f9e2af" style="background:#f9e2af" aria-label="Yellow"></button>
+            <button class="swatch" type="button" data-color="#a6e3a1" style="background:#a6e3a1" aria-label="Green"></button>
+            <button class="swatch" type="button" data-color="#cba6f7" style="background:#cba6f7" aria-label="Mauve"></button>
+            <button class="swatch" type="button" data-color="#fab387" style="background:#fab387" aria-label="Peach"></button>
+            <button class="swatch" type="button" data-color="#94e2d5" style="background:#94e2d5" aria-label="Teal"></button>
+            <button class="swatch" type="button" data-color="#1e1e2e" style="background:#1e1e2e" aria-label="Dark outline"></button>
+            <button class="tool" type="button" id="eraserBtn" aria-pressed="false">🧽 Eraser</button>
+            <button class="tool" type="button" data-size="8" aria-pressed="false"><span class="size-dot" style="width:6px;height:6px"></span>Thin</button>
+            <button class="tool" type="button" data-size="18" aria-pressed="true"><span class="size-dot" style="width:12px;height:12px"></span>Thick</button>
+            <button class="tool" type="button" data-size="34" aria-pressed="false"><span class="size-dot" style="width:18px;height:18px"></span>Chunky</button>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="colorCanvas" class="color-canvas" width="900" height="600" aria-label="Coloring page of a puppy with a bow, stars and paw prints"></canvas>
+
+      <div class="color-actions">
+        <button class="btn small alt" id="clearColor" type="button">Clear</button>
+        <a class="btn small" id="saveColor" href="#" download="ella-coloring.png">Save picture</a>
+        <button class="btn small alt" id="printColor" type="button">Print</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="comic">
+    <div class="wrap">
+      <span class="kicker">Comic book</span>
+      <h2>Ella's <span class="accent">six-panel comic</span></h2>
+      <p class="sub">Rosie's whole adventure, drawn as a comic. Click any panel to see it bigger.</p>
+      <div class="comic-grid reveal">
+        <button class="comic-panel" type="button" style="background-position:0% 0%" data-x="0%" data-y="0%" data-label="Panel 1: Into the forest"></button>
+        <button class="comic-panel" type="button" style="background-position:100% 0%" data-x="100%" data-y="0%" data-label="Panel 2: Oh no, where is my owner?"></button>
+        <button class="comic-panel" type="button" style="background-position:0% 50%" data-x="0%" data-y="50%" data-label="Panel 3: Maybe my owner is in there"></button>
+        <button class="comic-panel" type="button" style="background-position:100% 50%" data-x="100%" data-y="50%" data-label="Panel 4: A kind stranger helps"></button>
+        <button class="comic-panel" type="button" style="background-position:0% 100%" data-x="0%" data-y="100%" data-label="Panel 5: That's my Rosie!"></button>
+        <button class="comic-panel" type="button" style="background-position:100% 100%" data-x="100%" data-y="100%" data-label="Panel 6: Happily together forever"></button>
+      </div>
+      <p class="comic-note">Six panels, six speech bubbles, one happy ending. ✨</p>
+    </div>
+  </section>
+
+  <section class="section" id="song">
+    <div class="wrap narrow">
+      <div class="songcard reveal">
+        <span class="note" style="top:20px;left:8%">♪</span>
+        <span class="note" style="bottom:26px;right:10%">♫</span>
+        <div class="disc" aria-hidden="true"></div>
+        <h3>Ella's song</h3>
+        <p>A song is on its way to this sparkly corner. When Ella writes it, its words and a play button will live right here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="pledge">
+      <strong>The Sparkle Promise</strong> · Be gentle with puppies, patient with kitties, kind to classmates, and proud of your own colors.
+    </div>
+    <p class="made">Made for <b>Ella U</b> · puppies, kitties, glitter and all the pastel colors. 🐾✨</p>
+  </div>
+</footer>
+
+<div class="modal" id="comicModal" role="dialog" aria-modal="true" aria-labelledby="comicModalLabel" aria-hidden="true">
+  <div class="modal-inner">
+    <div class="modal-bar">
+      <p id="comicModalLabel">Comic panel</p>
+      <button class="modal-close" id="comicClose" type="button">Close ✕</button>
+    </div>
+    <div class="comic-big" id="comicBig" role="img" aria-label="Enlarged comic panel"></div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var rand = function (n) { return Math.floor(Math.random() * n); };
+  var pick = function (arr) { return arr[rand(arr.length)]; };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var store = {
+    get: function (key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    },
+    set: function (key, value) {
+      try { window.localStorage.setItem(key, value); } catch (e) {}
+    }
+  };
+
+  /* ---------------- sparkly sounds ---------------- */
+  var audio = null;
+  var soundOn = store.get("ella.sound") === "on";
+  var soundBtn = $("#soundBtn");
+
+  function ensureAudio() {
+    if (!audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audio = new AC();
+    }
+    if (audio && audio.state === "suspended" && audio.resume) audio.resume();
+    return audio;
+  }
+
+  function chirp(freq, dur, type, vol) {
+    if (!soundOn) return;
+    var ac = ensureAudio();
+    if (!ac) return;
+    try {
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, ac.currentTime);
+      gain.gain.setValueAtTime(vol || 0.06, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (dur || 0.12));
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start();
+      osc.stop(ac.currentTime + (dur || 0.12));
+    } catch (e) {}
+  }
+
+  function twinkle() {
+    chirp(880, 0.1, "sine", 0.05);
+    window.setTimeout(function () { chirp(1174.66, 0.14, "sine", 0.045); }, 90);
+  }
+
+  function updateSoundButton() {
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundBtn.textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+    soundBtn.setAttribute("aria-label", soundOn ? "Turn sparkle sounds off" : "Turn sparkle sounds on");
+  }
+
+  updateSoundButton();
+  soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    updateSoundButton();
+    store.set("ella.sound", soundOn ? "on" : "off");
+    if (soundOn) {
+      ensureAudio();
+      twinkle();
+    }
+  });
+
+  /* ---------------- hero stars ---------------- */
+  (function makeStars() {
+    var box = $("#stars");
+    if (!box) return;
+    var glyphs = ["✨", "💫", "⭐", "·"];
+    for (var i = 0; i < 24; i++) {
+      var star = document.createElement("span");
+      star.className = "star";
+      star.textContent = glyphs[i % glyphs.length];
+      star.setAttribute("aria-hidden", "true");
+      star.style.left = (55 + Math.random() * 42).toFixed(2) + "%";
+      star.style.top = (3 + Math.random() * 88).toFixed(2) + "%";
+      star.style.fontSize = (0.5 + Math.random() * 0.8).toFixed(2) + "rem";
+      star.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+      box.appendChild(star);
+    }
+  })();
+
+  /* ---------------- boop the pets ---------------- */
+  (function petBoops() {
+    var stage = $(".pet-stage");
+    var say = $("#petSay");
+    if (!stage || !say) return;
+    var timer = 0;
+    var pupLines = [
+      "Woof! You found me!",
+      "Rosie wags her whole tail. 🐾",
+      "I chased a butterfly once…",
+      "Best friends forever!"
+    ];
+    var catLines = [
+      "Mrrp? Five more minutes…",
+      "Mittens purrs like a tiny engine. ✨",
+      "Boop accepted.",
+      "You may pet the kitty."
+    ];
+
+    function boop(kind, ev) {
+      say.textContent = pick(kind === "pup" ? pupLines : catLines);
+      say.classList.add("show");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { say.classList.remove("show"); }, 2400);
+      chirp(kind === "pup" ? 523.25 : 659.25, 0.12, "triangle", 0.05);
+      var rect = stage.getBoundingClientRect();
+      var heart = document.createElement("span");
+      heart.className = "heart-pop";
+      heart.textContent = pick(["💖", "✨", "💕", "⭐", "🌸"]);
+      var x = ev && ev.clientX ? ev.clientX - rect.left : rect.width / 2;
+      var y = ev && ev.clientY ? ev.clientY - rect.top : rect.height * 0.42;
+      heart.style.left = Math.max(8, Math.min(rect.width - 30, x - 10)) + "px";
+      heart.style.top = Math.max(8, y - 10) + "px";
+      stage.appendChild(heart);
+      window.setTimeout(function () {
+        if (heart.parentNode) heart.parentNode.removeChild(heart);
+      }, 1200);
+    }
+
+    $("#boopPup").addEventListener("click", function (e) { boop("pup", e); });
+    $("#boopCat").addEventListener("click", function (e) { boop("cat", e); });
+  })();
+
+  /* ---------------- reveal on scroll ---------------- */
+  (function reveals() {
+    var items = $$(".reveal");
+    if (!items.length) return;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add("in"); });
+    }
+  })();
+
+  /* ---------------- Rosie's story reader ---------------- */
+  (function storyTime() {
+    var chapters = $$(".chapter");
+    var dots = $("#chapterDots");
+    var prevBtn = $("#prevBtn");
+    var nextBtn = $("#nextBtn");
+    var readBtn = $("#readBtn");
+    var page = 0;
+    var saved = parseInt(store.get("ella.page"), 10);
+    if (!isNaN(saved) && saved >= 0 && saved < chapters.length) page = saved;
+    var speaking = false;
+    var readToken = 0;
+
+    function chapterText() {
+      return chapters[page].textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function stopReading() {
+      readToken += 1;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      speaking = false;
+      readBtn.setAttribute("aria-pressed", "false");
+      readBtn.textContent = "🔊 Read to me";
+    }
+
+    function startReading() {
+      if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
+        readBtn.textContent = "Reading not available";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var token = ++readToken;
+      var utter = new window.SpeechSynthesisUtterance(chapterText());
+      utter.rate = 0.94;
+      utter.pitch = 1.1;
+      utter.lang = "en-US";
+      utter.onend = function () {
+        if (token !== readToken) return;
+        speaking = false;
+        readBtn.setAttribute("aria-pressed", "false");
+        readBtn.textContent = "🔊 Read to me";
+      };
+      utter.onerror = utter.onend;
+      speaking = true;
+      readBtn.setAttribute("aria-pressed", "true");
+      readBtn.textContent = "⏹ Stop reading";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showPage(index) {
+      page = Math.max(0, Math.min(chapters.length - 1, index));
+      chapters.forEach(function (chapter, i) {
+        var on = i === page;
+        chapter.classList.toggle("on", on);
+        if (on) chapter.removeAttribute("hidden");
+        else chapter.setAttribute("hidden", "");
+      });
+      $$("#chapterDots button").forEach(function (dot, i) {
+        dot.setAttribute("aria-current", i === page ? "true" : "false");
+      });
+      prevBtn.disabled = page === 0;
+      nextBtn.textContent = page === chapters.length - 1 ? "Start again ↺" : "Next chapter →";
+      store.set("ella.page", String(page));
+      stopReading();
+    }
+
+    chapters.forEach(function (chapter, i) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("role", "tab");
+      dot.textContent = String(i + 1);
+      dot.setAttribute("aria-label", "Chapter " + (i + 1));
+      dot.addEventListener("click", function () { showPage(i); });
+      dots.appendChild(dot);
+    });
+
+    prevBtn.addEventListener("click", function () { if (page > 0) showPage(page - 1); });
+    nextBtn.addEventListener("click", function () {
+      showPage(page === chapters.length - 1 ? 0 : page + 1);
+    });
+    readBtn.addEventListener("click", function () {
+      if (speaking) stopReading();
+      else startReading();
+    });
+    window.addEventListener("pagehide", stopReading);
+
+    showPage(page);
+  })();
+
+  /* ---------------- homework nook ---------------- */
+  (function homework() {
+    var levelButtons = $$(".age-btn");
+    var level = "middle";
+    var mathQ = $("#mathQuestion");
+    var mathInput = $("#mathAnswer");
+    var mathFeedback = $("#mathFeedback");
+    var mathHint = $("#mathHint");
+    var mathScoreEl = $("#mathScore");
+    var mathCountEl = $("#mathCount");
+    var spellWord = $("#spellWord");
+    var spellInput = $("#spellAnswer");
+    var spellFeedback = $("#spellFeedback");
+    var spellHint = $("#spellHint");
+    var spellScoreEl = $("#spellScore");
+    var spellCountEl = $("#spellCount");
+    var mathState = { a: 0, b: 0, op: "+", answer: 0, score: 0, count: 1, tries: 0, lock: false };
+    var spellState = { word: "", score: 0, count: 1, tries: 0, lock: false };
+    var WORDS = {
+      little: ["CAT", "DOG", "SUN", "HAT", "BEE", "FROG", "STAR"],
+      middle: ["PUPPY", "KITTY", "GLITTER", "FOREST", "SPARKLE", "PASTEL", "CUDDLE"],
+      big: ["BUTTERFLY", "RAINBOW", "ADVENTURE", "COURAGE", "FRIENDSHIP", "WONDERFUL", "BRILLIANT"]
+    };
+
+    function newMath() {
+      mathState.tries = 0;
+      mathState.lock = false;
+      var a, b, op, answer;
+      if (level === "little") {
+        a = 1 + rand(8);
+        b = 1 + rand(10 - a);
+        op = "+";
+        answer = a + b;
+      } else if (level === "big" && Math.random() < 0.7) {
+        a = 2 + rand(11);
+        b = 2 + rand(11);
+        op = "×";
+        answer = a * b;
+      } else if (Math.random() < 0.5) {
+        a = level === "big" ? 12 + rand(50) : 2 + rand(15);
+        b = level === "big" ? 10 + rand(40) : 2 + rand(19 - a);
+        op = "+";
+        answer = a + b;
+      } else {
+        a = level === "big" ? 30 + rand(50) : 5 + rand(16);
+        b = level === "big" ? 10 + rand(a - 10) : 1 + rand(a - 1);
+        op = "−";
+        answer = a - b;
+      }
+      mathState.a = a;
+      mathState.b = b;
+      mathState.op = op;
+      mathState.answer = answer;
+      mathQ.textContent = a + " " + op + " " + b + " = ?";
+      mathQ.setAttribute("data-answer", String(answer));
+      mathInput.value = "";
+      mathFeedback.textContent = "";
+      mathFeedback.className = "feedback";
+      mathHint.textContent = "";
+      mathCountEl.textContent = String(mathState.count);
+    }
+
+    function checkMath() {
+      if (mathState.lock) return;
+      var value = mathInput.value.trim();
+      if (!value) {
+        mathFeedback.textContent = "Type your answer first. You can do it!";
+        mathFeedback.className = "feedback bad";
+        return;
+      }
+      if (parseInt(value, 10) === mathState.answer) {
+        mathState.lock = true;
+        mathState.score += 1;
+        mathScoreEl.textContent = String(mathState.score);
+        mathFeedback.textContent = pick(["Yes! ⭐", "Sparkly! ✨", "You got it! 💖", "Perfect! 🌟"]);
+        mathFeedback.className = "feedback good";
+        twinkle();
+        mathInput.blur();
+        window.setTimeout(function () {
+          mathState.count += 1;
+          newMath();
+          mathInput.focus();
+        }, 1000);
+      } else {
+        mathState.tries += 1;
+        mathFeedback.textContent = mathState.tries > 1
+          ? "Not quite — try drawing dots or tap Hint."
+          : "Almost! Try once more. 💭";
+        mathFeedback.className = "feedback bad";
+        chirp(280, 0.12, "triangle", 0.04);
+      }
+    }
+
+    function scramble(word) {
+      var letters = word.split("");
+      var out = word;
+      var guard = 0;
+      while (out === word && guard < 12) {
+        for (var i = letters.length - 1; i > 0; i--) {
+          var j = rand(i + 1);
+          var tmp = letters[i];
+          letters[i] = letters[j];
+          letters[j] = tmp;
+        }
+        out = letters.join("");
+        guard++;
+      }
+      return out.split("").join(" ");
+    }
+
+    function newSpell() {
+      spellState.tries = 0;
+      spellState.lock = false;
+      var list = WORDS[level];
+      var word = pick(list);
+      if (word === spellState.word && list.length > 1) {
+        word = list[(list.indexOf(word) + 1) % list.length];
+      }
+      spellState.word = word;
+      spellWord.textContent = scramble(word);
+      spellWord.setAttribute("data-answer", word);
+      spellInput.value = "";
+      spellFeedback.textContent = "";
+      spellFeedback.className = "feedback";
+      spellHint.textContent = "";
+      spellCountEl.textContent = String(spellState.count);
+    }
+
+    function checkSpell() {
+      if (spellState.lock) return;
+      var answer = spellInput.value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+      if (!answer) {
+        spellFeedback.textContent = "Type the word you think it is.";
+        spellFeedback.className = "feedback bad";
+        return;
+      }
+      if (answer === spellState.word) {
+        spellState.lock = true;
+        spellState.score += 1;
+        spellScoreEl.textContent = String(spellState.score);
+        spellFeedback.textContent = "Spelled perfectly! ⭐";
+        spellFeedback.className = "feedback good";
+        twinkle();
+        spellInput.blur();
+        window.setTimeout(function () {
+          spellState.count += 1;
+          newSpell();
+          spellInput.focus();
+        }, 1000);
+      } else {
+        spellState.tries += 1;
+        spellFeedback.textContent = spellState.tries > 1
+          ? "So close! Tap Hint for the first letter."
+          : "Not that one yet — check each letter. 💭";
+        spellFeedback.className = "feedback bad";
+        chirp(280, 0.12, "triangle", 0.04);
+      }
+    }
+
+    levelButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        level = button.getAttribute("data-level");
+        levelButtons.forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+        newMath();
+        newSpell();
+        chirp(620, 0.07, "sine", 0.03);
+      });
+    });
+
+    $$(".tabs button").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        $$(".tabs button").forEach(function (other) {
+          other.setAttribute("aria-selected", other === tab ? "true" : "false");
+        });
+        $$(".tabpane").forEach(function (pane) {
+          pane.classList.toggle("on", pane.id === tab.getAttribute("aria-controls"));
+        });
+        chirp(660, 0.06, "sine", 0.03);
+      });
+    });
+
+    $("#mathCheck").addEventListener("click", checkMath);
+    $("#mathHintBtn").addEventListener("click", function () {
+      if (mathState.op === "×") {
+        mathHint.textContent = "Think of " + mathState.a + " groups with " + mathState.b + " in each group.";
+      } else if (mathState.op === "+") {
+        mathHint.textContent = "Start at " + mathState.a + " and count on " + mathState.b + " more.";
+      } else {
+        mathHint.textContent = "Count up from " + mathState.b + " to " + mathState.a + ".";
+      }
+    });
+    $("#spellCheck").addEventListener("click", checkSpell);
+    $("#spellHintBtn").addEventListener("click", function () {
+      spellHint.textContent = "It starts with " + spellState.word.charAt(0) + " and has " + spellState.word.length + " letters.";
+    });
+    mathInput.addEventListener("keydown", function (e) { if (e.key === "Enter") checkMath(); });
+    spellInput.addEventListener("keydown", function (e) { if (e.key === "Enter") checkSpell(); });
+
+    $$(".reading-q").forEach(function (question) {
+      var options = $$(".opt", question);
+      options.forEach(function (option) {
+        option.addEventListener("click", function () {
+          if (option.disabled) return;
+          if (option.getAttribute("data-good") === "true") {
+            option.classList.add("good");
+            options.forEach(function (other) {
+              other.disabled = true;
+              other.setAttribute("aria-disabled", "true");
+              if (other.getAttribute("data-good") === "true" && other !== option) other.classList.add("good");
+            });
+            twinkle();
+          } else {
+            option.classList.add("bad");
+            chirp(280, 0.12, "triangle", 0.04);
+          }
+        });
+      });
+    });
+
+    newMath();
+    newSpell();
+  })();
+
+  /* ---------------- Glitter Catch ---------------- */
+  (function glitterCatch() {
+    var canvas = $("#glitterCanvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width;
+    var H = canvas.height;
+    var overlay = $("#glitterOverlay");
+    var startBtn = $("#glitterStart");
+    var restartBtn = $("#glitterRestart");
+    var title = $("#glitterTitle");
+    var text = $("#glitterText");
+    var scoreEl = $("#glitterScore");
+    var livesEl = $("#glitterLives");
+    var timeEl = $("#glitterTime");
+    var basket = { x: W / 2, y: H - 46, w: 104, half: 52 };
+    var items = [];
+    var score = 0;
+    var lives = 3;
+    var timeLeft = 45;
+    var running = false;
+    var raf = 0;
+    var last = 0;
+    var spawnT = 0;
+    var dir = 0;
+    var keys = { left: false, right: false };
+    var dragging = false;
+    var KINDS = [
+      { type: "star", points: 1, color: "#f9e2af" },
+      { type: "heart", points: 2, color: "#f5c2e7" },
+      { type: "flower", points: 2, color: "#a6e3a1" },
+      { type: "sparkle", points: 3, color: "#b4befe" }
+    ];
+    var skyDots = [];
+
+    for (var d = 0; d < 48; d++) {
+      skyDots.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.62,
+        r: 0.6 + Math.random() * 1.5,
+        a: 0.25 + Math.random() * 0.55
+      });
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function updateHud() {
+      scoreEl.textContent = String(score);
+      livesEl.textContent = lives > 0 ? new Array(lives + 1).join("❤️") : "💔";
+      timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)));
+    }
+
+    function resetGame() {
+      items = [];
+      score = 0;
+      lives = 3;
+      timeLeft = 45;
+      spawnT = 0.4;
+      dir = 0;
+      basket.x = W / 2;
+      updateHud();
+    }
+
+    function startGame() {
+      resetGame();
+      overlay.classList.add("hide");
+      running = true;
+      last = performance.now();
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+      twinkle();
+    }
+
+    function stopGame(reason) {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      dir = 0;
+      dragging = false;
+      if (reason === "clouds") {
+        title.textContent = "The clouds got you ☔";
+        text.textContent = "You caught " + score + " sparkle" + (score === 1 ? "" : "s") + ". Shake off the rain and try again — you are getting better!";
+        chirp(220, 0.2, "triangle", 0.05);
+      } else {
+        title.textContent = "Time's up — you sparkled! ✨";
+        text.textContent = "You caught " + score + " sparkle" + (score === 1 ? "" : "s") + ". What a shiny sky! Play again for an even bigger score.";
+        twinkle();
+      }
+      startBtn.textContent = "Play again ✨";
+      overlay.classList.remove("hide");
+      updateHud();
+    }
+
+    function starShape(c, x, y, r, rotation) {
+      c.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var radius = i % 2 === 0 ? r : r * 0.44;
+        var angle = (Math.PI / 5) * i - Math.PI / 2 + (rotation || 0);
+        var px = x + Math.cos(angle) * radius;
+        var py = y + Math.sin(angle) * radius;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+    }
+
+    function heartShape(c, x, y, s) {
+      c.beginPath();
+      c.moveTo(x, y + s * 0.85);
+      c.bezierCurveTo(x - s * 1.2, y + s * 0.05, x - s * 0.95, y - s * 0.9, x, y - s * 0.35);
+      c.bezierCurveTo(x + s * 0.95, y - s * 0.9, x + s * 1.2, y + s * 0.05, x, y + s * 0.85);
+      c.closePath();
+    }
+
+    function sparkleShape(c, x, y, r) {
+      c.beginPath();
+      c.moveTo(x, y - r);
+      c.quadraticCurveTo(x + r * 0.22, y - r * 0.22, x + r, y);
+      c.quadraticCurveTo(x + r * 0.22, y + r * 0.22, x, y + r);
+      c.quadraticCurveTo(x - r * 0.22, y + r * 0.22, x - r, y);
+      c.quadraticCurveTo(x - r * 0.22, y - r * 0.22, x, y - r);
+      c.closePath();
+    }
+
+    function drawItem(item) {
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      if (item.cloud) {
+        ctx.fillStyle = "#585b70";
+        ctx.beginPath();
+        ctx.arc(-18, 2, 16, 0, Math.PI * 2);
+        ctx.arc(0, -8, 21, 0, Math.PI * 2);
+        ctx.arc(20, 3, 15, 0, Math.PI * 2);
+        ctx.rect(-30, 0, 62, 18);
+        ctx.fill();
+        ctx.fillStyle = "#6c7086";
+        ctx.beginPath();
+        ctx.arc(-14, -4, 12, 0, Math.PI * 2);
+        ctx.arc(8, -10, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#181825";
+        ctx.beginPath();
+        ctx.arc(-7, 2, 2.4, 0, Math.PI * 2);
+        ctx.arc(8, 2, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#181825";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0.5, 8, 5, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+        ctx.fillStyle = "#89b4fa";
+        ctx.beginPath();
+        ctx.ellipse(-12, 20, 2, 4, 0.2, 0, Math.PI * 2);
+        ctx.ellipse(3, 22, 2, 4, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (item.type === "star") {
+        ctx.fillStyle = item.color;
+        ctx.strokeStyle = "#b99c58";
+        ctx.lineWidth = 2;
+        starShape(ctx, 0, 0, 18, item.spin);
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.type === "heart") {
+        ctx.fillStyle = item.color;
+        ctx.strokeStyle = "#c98db9";
+        ctx.lineWidth = 2;
+        heartShape(ctx, 0, 0, 16);
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.type === "flower") {
+        ctx.fillStyle = item.color;
+        for (var p = 0; p < 5; p++) {
+          var angle = (Math.PI * 2 / 5) * p;
+          ctx.beginPath();
+          ctx.arc(Math.cos(angle) * 11, Math.sin(angle) * 11, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#f9e2af";
+        ctx.beginPath();
+        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = item.color;
+        ctx.strokeStyle = "#7c86c9";
+        ctx.lineWidth = 2;
+        sparkleShape(ctx, 0, 0, 18);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBasket() {
+      var x = basket.x;
+      var y = basket.y;
+      ctx.fillStyle = "#f5c2e7";
+      ctx.strokeStyle = "#c98db9";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x - 52, y - 20);
+      ctx.lineTo(x + 52, y - 20);
+      ctx.lineTo(x + 39, y + 20);
+      ctx.lineTo(x - 39, y + 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(126, 72, 110, 0.55)";
+      ctx.lineWidth = 2;
+      for (var i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(x + i * 13, y - 18);
+        ctx.lineTo(x + i * 10, y + 18);
+        ctx.stroke();
+      }
+      for (var row = -1; row <= 1; row++) {
+        ctx.beginPath();
+        ctx.moveTo(x - 48, y + row * 11);
+        ctx.lineTo(x + 48, y + row * 11);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#b4befe";
+      ctx.strokeStyle = "#7c86c9";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x - 56, y - 30, 112, 14, 7);
+      else ctx.rect(x - 56, y - 30, 112, 14);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#f9e2af";
+      ctx.beginPath();
+      ctx.arc(x, y - 23, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawScene() {
+      var sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#181825");
+      sky.addColorStop(0.55, "#2b2b46");
+      sky.addColorStop(1, "#434266");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "#f9e2af";
+      ctx.beginPath();
+      ctx.arc(W - 82, 68, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#2b2b46";
+      ctx.beginPath();
+      ctx.arc(W - 68, 58, 25, 0, Math.PI * 2);
+      ctx.fill();
+
+      skyDots.forEach(function (dot) {
+        ctx.globalAlpha = dot.a;
+        ctx.fillStyle = "#cdd6f4";
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = "#313244";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, H - 82);
+      ctx.quadraticCurveTo(W * 0.3, H - 142, W * 0.62, H - 84);
+      ctx.quadraticCurveTo(W * 0.82, H - 48, W, H - 104);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#45475a";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, H - 32);
+      ctx.quadraticCurveTo(W * 0.4, H - 74, W, H - 36);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      items.forEach(drawItem);
+      drawBasket();
+    }
+
+    function spawnItem() {
+      var cloudChance = 0.2 + (45 - timeLeft) * 0.004;
+      if (Math.random() < cloudChance) {
+        items.push({
+          cloud: true,
+          x: 46 + Math.random() * (W - 92),
+          y: -34,
+          vy: 130 + Math.random() * 80,
+          phase: Math.random() * Math.PI * 2
+        });
+      } else {
+        var kind = pick(KINDS);
+        items.push({
+          cloud: false,
+          type: kind.type,
+          color: kind.color,
+          points: kind.points,
+          x: 46 + Math.random() * (W - 92),
+          y: -30,
+          vy: 115 + Math.random() * 130 + (45 - timeLeft) * 1.2,
+          phase: Math.random() * Math.PI * 2,
+          spin: Math.random() * Math.PI
+        });
+      }
+    }
+
+    function update(dt) {
+      timeLeft -= dt;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        updateHud();
+        stopGame("time");
+        return;
+      }
+      updateHud();
+      var basketSpeed = 540;
+      if (keys.left) basket.x -= basketSpeed * dt;
+      if (keys.right) basket.x += basketSpeed * dt;
+      if (dir) basket.x += dir * basketSpeed * dt;
+      basket.x = clamp(basket.x, basket.half + 6, W - basket.half - 6);
+
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        spawnItem();
+        spawnT = Math.max(0.32, 0.98 - (45 - timeLeft) * 0.011);
+      }
+
+      for (var i = items.length - 1; i >= 0; i--) {
+        var item = items[i];
+        item.y += item.vy * dt;
+        item.x += Math.sin(item.y * 0.02 + item.phase) * 14 * dt;
+        var inBasket = item.y > basket.y - 46 && item.y < basket.y + 24 && Math.abs(item.x - basket.x) < basket.half + 10;
+        if (inBasket) {
+          items.splice(i, 1);
+          if (item.cloud) {
+            lives -= 1;
+            updateHud();
+            chirp(180, 0.2, "sawtooth", 0.05);
+            if (lives <= 0) {
+              stopGame("clouds");
+              return;
+            }
+          } else {
+            score += item.points;
+            updateHud();
+            chirp(760 + item.points * 120, 0.08, "sine", 0.05);
+          }
+          continue;
+        }
+        if (item.y > H + 34) items.splice(i, 1);
+      }
+    }
+
+    function loop(now) {
+      if (!running) return;
+      var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      update(dt);
+      drawScene();
+      if (running) raf = requestAnimationFrame(loop);
+    }
+
+    function canvasPoint(e) {
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (rect.width ? W / rect.width : 1),
+        y: (e.clientY - rect.top) * (rect.height ? H / rect.height : 1)
+      };
+    }
+
+    startBtn.addEventListener("click", startGame);
+    restartBtn.addEventListener("click", startGame);
+
+    canvas.addEventListener("pointerdown", function (e) {
+      if (!running) return;
+      dragging = true;
+      if (canvas.setPointerCapture && e.pointerId !== undefined) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      basket.x = clamp(canvasPoint(e).x, basket.half + 6, W - basket.half - 6);
+      e.preventDefault();
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!running || !dragging) return;
+      basket.x = clamp(canvasPoint(e).x, basket.half + 6, W - basket.half - 6);
+      e.preventDefault();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (evt) {
+      canvas.addEventListener(evt, function () { dragging = false; });
+    });
+
+    function holdButton(el, value) {
+      if (!el) return;
+      el.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        dir = value;
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (evt) {
+        el.addEventListener(evt, function () { dir = 0; });
+      });
+    }
+    holdButton($("#glitterLeft"), -1);
+    holdButton($("#glitterRight"), 1);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+      if (e.code === "Space" && !running) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(tag)) return;
+        if (overlay.classList.contains("hide")) return;
+        var rect = canvas.getBoundingClientRect();
+        var visible = rect.bottom > 0 && rect.top < (window.innerHeight || 800);
+        if (!visible) return;
+        e.preventDefault();
+        startGame();
+      }
+    });
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+    });
+
+    resetGame();
+    drawScene();
+  })();
+
+  /* ---------------- Kitty Memory ---------------- */
+  (function kittyMemory() {
+    var grid = $("#memoryGrid");
+    if (!grid) return;
+    var movesEl = $("#memoryMoves");
+    var pairsEl = $("#memoryPairs");
+    var winEl = $("#memoryWin");
+    var restart = $("#memoryRestart");
+    var KINDS = [
+      { glyph: "🐱", name: "kitty" },
+      { glyph: "🐶", name: "puppy" },
+      { glyph: "✨", name: "sparkle" },
+      { glyph: "🌸", name: "blossom" },
+      { glyph: "💖", name: "heart" },
+      { glyph: "⭐", name: "star" }
+    ];
+    var first = null;
+    var lock = false;
+    var moves = 0;
+    var pairs = 0;
+
+    function buildBoard() {
+      first = null;
+      lock = false;
+      moves = 0;
+      pairs = 0;
+      movesEl.textContent = "0";
+      pairsEl.textContent = "0 / 6";
+      winEl.textContent = "";
+      grid.innerHTML = "";
+      var deck = [];
+      KINDS.forEach(function (kind) {
+        deck.push(kind);
+        deck.push(kind);
+      });
+      for (var i = deck.length - 1; i > 0; i--) {
+        var j = rand(i + 1);
+        var tmp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = tmp;
+      }
+      deck.forEach(function (kind) {
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "mcard";
+        card.setAttribute("data-kind", kind.name);
+        card.setAttribute("aria-label", "Hidden card");
+        card.innerHTML = '<span class="mcard-inner"><span class="mface mback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="currentColor"/></svg></span><span class="mface mfront">' + kind.glyph + '</span></span>';
+        card.addEventListener("click", function () { flipCard(card, kind); });
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard(card, kind) {
+      if (lock || card.classList.contains("flip") || card.classList.contains("matched")) return;
+      card.classList.add("flip");
+      card.setAttribute("aria-label", kind.name);
+      chirp(620, 0.07, "sine", 0.04);
+      if (!first) {
+        first = { card: card, kind: kind };
+        return;
+      }
+      moves += 1;
+      movesEl.textContent = String(moves);
+      if (first.kind.name === kind.name) {
+        first.card.classList.add("matched");
+        card.classList.add("matched");
+        first.card.setAttribute("aria-label", kind.name + " — matched");
+        card.setAttribute("aria-label", kind.name + " — matched");
+        pairs += 1;
+        pairsEl.textContent = pairs + " / 6";
+        first = null;
+        twinkle();
+        if (pairs === 6) winEl.textContent = "All matched! You have a sparkly memory. ✨";
+      } else {
+        lock = true;
+        var previous = first.card;
+        first = null;
+        window.setTimeout(function () {
+          previous.classList.remove("flip");
+          card.classList.remove("flip");
+          previous.setAttribute("aria-label", "Hidden card");
+          card.setAttribute("aria-label", "Hidden card");
+          lock = false;
+        }, 750);
+      }
+    }
+
+    restart.addEventListener("click", function () {
+      buildBoard();
+      chirp(600, 0.08, "sine", 0.03);
+    });
+    buildBoard();
+  })();
+
+  /* ---------------- coloring canvas ---------------- */
+  (function coloringPage() {
+    var canvas = $("#colorCanvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var W = canvas.width;
+    var H = canvas.height;
+    var PAPER = "#fffaf5";
+    var lineCanvas = document.createElement("canvas");
+    lineCanvas.width = W;
+    lineCanvas.height = H;
+    var lineCtx = lineCanvas.getContext("2d");
+    var paintCanvas = document.createElement("canvas");
+    paintCanvas.width = W;
+    paintCanvas.height = H;
+    var paintCtx = paintCanvas.getContext("2d");
+    var color = "#f5c2e7";
+    var brush = 18;
+    var erasing = false;
+    var drawing = false;
+    var lastPoint = null;
+    var eraserBtn = $("#eraserBtn");
+
+    function starPath(c, x, y, r, rotation) {
+      c.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var radius = i % 2 === 0 ? r : r * 0.44;
+        var angle = (Math.PI / 5) * i - Math.PI / 2 + (rotation || 0);
+        var px = x + Math.cos(angle) * radius;
+        var py = y + Math.sin(angle) * radius;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+    }
+
+    function pawPath(c, x, y, scale) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale, scale);
+      c.beginPath();
+      c.ellipse(0, 10, 23, 18, 0, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath(); c.ellipse(-27, -13, 8.5, 12, -0.55, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.ellipse(-9, -26, 8.5, 12, -0.18, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.ellipse(11, -25, 8.5, 12, 0.18, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.ellipse(28, -11, 8.5, 12, 0.55, 0, Math.PI * 2); c.stroke();
+      c.restore();
+    }
+
+    function drawLineArt() {
+      var c = lineCtx;
+      c.clearRect(0, 0, W, H);
+      c.strokeStyle = "#6b5a7a";
+      c.lineWidth = 4.4;
+      c.lineCap = "round";
+      c.lineJoin = "round";
+
+      c.beginPath();
+      c.moveTo(130, 548);
+      c.quadraticCurveTo(450, 508, 780, 548);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(575, 475);
+      c.bezierCurveTo(670, 480, 712, 404, 668, 370);
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(330, 468);
+      c.bezierCurveTo(312, 382, 380, 338, 450, 338);
+      c.bezierCurveTo(520, 338, 588, 382, 570, 468);
+      c.bezierCurveTo(560, 540, 520, 558, 450, 558);
+      c.bezierCurveTo(380, 558, 340, 540, 330, 468);
+      c.closePath();
+      c.stroke();
+
+      c.save();
+      c.setLineDash([9, 11]);
+      c.beginPath();
+      c.ellipse(450, 470, 77, 82, 0, 0.15, Math.PI - 0.15);
+      c.stroke();
+      c.restore();
+
+      c.beginPath(); c.ellipse(389, 540, 36, 23, 0, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.ellipse(511, 540, 36, 23, 0, 0, Math.PI * 2); c.stroke();
+      c.beginPath();
+      c.moveTo(379, 548); c.lineTo(379, 556);
+      c.moveTo(399, 549); c.lineTo(399, 558);
+      c.moveTo(499, 549); c.lineTo(499, 558);
+      c.moveTo(519, 548); c.lineTo(519, 556);
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(352, 172);
+      c.bezierCurveTo(282, 160, 250, 286, 316, 338);
+      c.bezierCurveTo(348, 362, 380, 326, 374, 285);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(548, 172);
+      c.bezierCurveTo(618, 160, 650, 286, 584, 338);
+      c.bezierCurveTo(552, 362, 520, 326, 526, 285);
+      c.stroke();
+
+      c.beginPath();
+      c.arc(450, 238, 124, 0, Math.PI * 2);
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(450, 108);
+      c.bezierCurveTo(420, 78, 382, 88, 405, 116);
+      c.bezierCurveTo(380, 140, 418, 148, 450, 122);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(450, 108);
+      c.bezierCurveTo(480, 78, 518, 88, 495, 116);
+      c.bezierCurveTo(520, 140, 482, 148, 450, 122);
+      c.stroke();
+      c.beginPath();
+      c.arc(450, 115, 10, 0, Math.PI * 2);
+      c.stroke();
+
+      c.beginPath();
+      c.ellipse(450, 292, 66, 47, 0, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(425, 270);
+      c.quadraticCurveTo(450, 254, 475, 270);
+      c.quadraticCurveTo(464, 292, 450, 295);
+      c.quadraticCurveTo(436, 292, 425, 270);
+      c.closePath();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(450, 295); c.lineTo(450, 314);
+      c.moveTo(450, 314); c.quadraticCurveTo(434, 331, 417, 318);
+      c.moveTo(450, 314); c.quadraticCurveTo(466, 331, 483, 318);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(441, 330);
+      c.quadraticCurveTo(450, 346, 459, 330);
+      c.stroke();
+
+      c.beginPath(); c.arc(402, 222, 15, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(498, 222, 15, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(407, 217, 4.4, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(503, 217, 4.4, 0, Math.PI * 2); c.stroke();
+      c.beginPath();
+      c.moveTo(386, 196); c.quadraticCurveTo(402, 186, 418, 196);
+      c.moveTo(482, 196); c.quadraticCurveTo(498, 186, 514, 196);
+      c.stroke();
+      c.beginPath(); c.arc(372, 268, 11, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.arc(528, 268, 11, 0, Math.PI * 2); c.stroke();
+
+      c.beginPath();
+      c.moveTo(362, 348);
+      c.bezierCurveTo(410, 382, 490, 382, 538, 348);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(368, 370);
+      c.bezierCurveTo(412, 402, 488, 402, 532, 370);
+      c.stroke();
+
+      c.beginPath();
+      c.moveTo(450, 470);
+      c.bezierCurveTo(424, 451, 414, 435, 428, 424);
+      c.bezierCurveTo(440, 415, 450, 426, 450, 433);
+      c.bezierCurveTo(450, 426, 460, 415, 472, 424);
+      c.bezierCurveTo(486, 435, 476, 451, 450, 470);
+      c.closePath();
+      c.stroke();
+
+      starPath(c, 150, 130, 30, 0.2); c.stroke();
+      starPath(c, 748, 160, 24, 0.4); c.stroke();
+      starPath(c, 790, 470, 18, 0.1); c.stroke();
+      starPath(c, 96, 315, 15, 0.3); c.stroke();
+      pawPath(c, 140, 470, 1.1);
+      pawPath(c, 760, 320, 0.85);
+      pawPath(c, 690, 520, 0.7);
+    }
+
+    function paintBase() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = PAPER;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(paintCanvas, 0, 0);
+      ctx.drawImage(lineCanvas, 0, 0);
+    }
+
+    function point(e) {
+      var rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (rect.width ? W / rect.width : 1),
+        y: (e.clientY - rect.top) * (rect.height ? H / rect.height : 1)
+      };
+    }
+
+    function strokeTo(p) {
+      if (!lastPoint) lastPoint = p;
+      paintCtx.save();
+      paintCtx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+      paintCtx.strokeStyle = color;
+      paintCtx.fillStyle = color;
+      paintCtx.lineWidth = erasing ? brush * 2.2 : brush;
+      paintCtx.lineCap = "round";
+      paintCtx.lineJoin = "round";
+      if (lastPoint.x === p.x && lastPoint.y === p.y) {
+        paintCtx.beginPath();
+        paintCtx.arc(p.x, p.y, (erasing ? brush * 2.2 : brush) / 2, 0, Math.PI * 2);
+        paintCtx.fill();
+      } else {
+        paintCtx.beginPath();
+        paintCtx.moveTo(lastPoint.x, lastPoint.y);
+        paintCtx.lineTo(p.x, p.y);
+        paintCtx.stroke();
+      }
+      paintCtx.restore();
+      lastPoint = p;
+      paintBase();
+    }
+
+    canvas.addEventListener("pointerdown", function (e) {
+      drawing = true;
+      if (canvas.setPointerCapture && e.pointerId !== undefined) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      lastPoint = point(e);
+      strokeTo(lastPoint);
+      e.preventDefault();
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!drawing) return;
+      strokeTo(point(e));
+      e.preventDefault();
+    });
+    function endStroke() {
+      drawing = false;
+      lastPoint = null;
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+    canvas.addEventListener("pointerleave", function (e) {
+      if (drawing && e.buttons === 0) endStroke();
+    });
+
+    function chooseColor(swatch) {
+      color = swatch.getAttribute("data-color");
+      erasing = false;
+      eraserBtn.setAttribute("aria-pressed", "false");
+      $$(".swatch").forEach(function (other) {
+        other.setAttribute("aria-pressed", other === swatch ? "true" : "false");
+      });
+      chirp(700, 0.05, "sine", 0.03);
+    }
+    $$(".swatch").forEach(function (swatch) {
+      swatch.addEventListener("click", function () { chooseColor(swatch); });
+    });
+
+    $$("[data-size]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        brush = parseInt(button.getAttribute("data-size"), 10);
+        $$("[data-size]").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        });
+      });
+    });
+
+    eraserBtn.addEventListener("click", function () {
+      erasing = !erasing;
+      eraserBtn.setAttribute("aria-pressed", erasing ? "true" : "false");
+      if (erasing) {
+        $$(".swatch").forEach(function (swatch) { swatch.setAttribute("aria-pressed", "false"); });
+      } else {
+        $$(".swatch").forEach(function (swatch) {
+          swatch.setAttribute("aria-pressed", swatch.getAttribute("data-color") === color ? "true" : "false");
+        });
+      }
+    });
+
+    $("#clearColor").addEventListener("click", function () {
+      paintCtx.clearRect(0, 0, W, H);
+      paintBase();
+      chirp(500, 0.08, "sine", 0.03);
+    });
+
+    var saveLink = $("#saveColor");
+    saveLink.addEventListener("click", function () {
+      paintBase();
+      saveLink.href = canvas.toDataURL("image/png");
+    });
+
+    $("#printColor").addEventListener("click", function () { window.print(); });
+
+    drawLineArt();
+    paintBase();
+  })();
+
+  /* ---------------- comic lightbox ---------------- */
+  (function comicBook() {
+    var panels = $$(".comic-panel");
+    if (!panels.length) return;
+    var modal = $("#comicModal");
+    var big = $("#comicBig");
+    var label = $("#comicModalLabel");
+    var closeBtn = $("#comicClose");
+    var lastFocus = null;
+
+    panels.forEach(function (panel) {
+      var title = panel.getAttribute("data-label") || "Comic panel";
+      panel.setAttribute("aria-label", title + " — open larger");
+      panel.addEventListener("click", function () {
+        lastFocus = document.activeElement;
+        big.style.backgroundPosition = panel.getAttribute("data-x") + " " + panel.getAttribute("data-y");
+        label.textContent = title;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        closeBtn.focus();
+        chirp(740, 0.08, "sine", 0.04);
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
