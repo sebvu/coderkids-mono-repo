@@ -1,9 +1,0 @@
-<!doctype html><meta charset=utf-8><link rel=stylesheet href=style.css>
-<body><section class=section><div class=wrap><div class=designs>
-<figure id=f><img id=i src=./media/img/mock-mango.png width=1024 height=1024 loading=lazy decoding=async><figcaption id=c>cap</figcaption></figure>
-</div></div></section>
-<pre id=out style="color:#fff;font:16px monospace;background:#000;position:fixed;top:0;left:0;z-index:99"></pre>
-<script>
-addEventListener('load',()=>{const r=e=>{const x=e.getBoundingClientRect();return [Math.round(x.top),Math.round(x.height)]};
-out.textContent=JSON.stringify({fig:r(f),img:r(i),cap:r(c),loaded:i.complete, nat:i.naturalWidth, cs:getComputedStyle(i).display, figDisp:getComputedStyle(f).display});});
-</script>

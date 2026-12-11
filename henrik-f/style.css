@@ -602,9 +602,13 @@ dialog img { width: 100%; max-height: 72vh; object-fit: contain; border: 3px sol
 }
 
 @media (max-width: 640px) {
-  .site-header nav { order: 3; flex-basis: 100%; }
-  .site-header nav ul { justify-content: flex-start; }
-  .site-header nav a { padding: .2rem .45rem; font-size: .72rem; }
+  .site-header { position: static; gap: .35rem .6rem; }
+  .site-header nav { order: 3; flex-basis: 100%; min-width: 0; }
+  .site-header nav ul { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .site-header nav ul::-webkit-scrollbar { display: none; }
+  .site-header nav a { padding: .2rem .45rem; font-size: .72rem; white-space: nowrap; }
+  h1 { font-size: clamp(1.9rem, 8.5vw, 2.8rem); }
+  .hero h1 { text-shadow: 3px 3px 0 var(--surface), 6px 6px 0 rgba(0,0,0,.22); }
   .now-playing { display: none; }
   .chapter-num { font-size: 1.5rem; }
   .touch-pad { justify-content: center; }

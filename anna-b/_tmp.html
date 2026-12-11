@@ -19,7 +19,7 @@
 <meta name="description" content="Anna B's forest story, a murder mystery movie, two songs about light and trees, a mango game, her spa pictures and her printable Halloween colouring sheets." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316301f'/%3E%3Cpath d='M16 25c-6-4-8-8-5-11 2-2 5-1 5 2 0-3 3-4 5-2 3 3 1 7-5 11z' fill='%23f2b94b'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./style.css" />
-<style>.hero{min-height:0!important}.nav{position:static!important}.reveal{opacity:1!important}main>section:not(#mango){display:none!important}</style></head>
+<style>.hero{min-height:0!important}.nav{position:static!important}.reveal{opacity:1!important}</style></head>
 <body>
 <a class="skip" href="#story">Skip to the story</a>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -58,7 +58,7 @@
     </div>
   </div>
 </header>
-<audio id="music" src="./media/music.mp3" loop preload="none"></audio>
+<audio id="music" src="./media/music.mp3" loop preload="metadata"></audio>
 
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
@@ -469,11 +469,11 @@
           <p class="sub">Both pictures came from two lines Anna typed. The first one she called <em>banana blaster island</em>.</p>
           <div class="designs">
             <figure>
-              <img src="./media/img/mock-banana.png" alt="Anna's island mockup: banana-shaped geese and alligators with a glitter cannon." width="1024" height="1024" loading="lazy" decoding="async" />
+              <img src="./media/img/mock-banana.png" alt="Anna's island mockup: banana-shaped geese and alligators with a glitter cannon." width="1024" height="1024" loading="eager" decoding="async" />
               <figcaption>“banana blaster island with banana geese and banana gators”<em>her first island</em></figcaption>
             </figure>
             <figure>
-              <img src="./media/img/mock-mango.png" alt="Anna's second island mockup, the one the mango game is built from." width="1024" height="1024" loading="lazy" decoding="async" />
+              <img src="./media/img/mock-mango.png" alt="Anna's second island mockup, the one the mango game is built from." width="1024" height="1024" loading="eager" decoding="async" />
               <figcaption>“capybaras + dragons + GLITAR + MANGOS”<em>the one we built</em></figcaption>
             </figure>
           </div>
@@ -490,7 +490,7 @@
 
       <div class="spa reveal">
         <div class="spa-frame" id="spaFrame">
-          <img src="./media/img/2026-11-20-15-46-54.png" alt="A Maine Coon cat and a golden retriever in white spa robes with towels on their heads, surrounded by candles and paw balm." width="1024" height="1024" loading="lazy" decoding="async" />
+          <img src="./media/img/2026-11-20-15-46-54.png" alt="A Maine Coon cat and a golden retriever in white spa robes with towels on their heads, surrounded by candles and paw balm." width="1024" height="1024" loading="eager" decoding="async" />
           <span class="caption">Paw &amp; Relax · by Anna</span>
         </div>
 
@@ -510,7 +510,7 @@
           </div>
 
           <figure class="spa-card">
-            <img src="./media/img/anna-b2.png" alt="The same cat and dog relaxing with cucumber slices over their eyes at the pet spa." width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="./media/img/anna-b2.png" alt="The same cat and dog relaxing with cucumber slices over their eyes at the pet spa." width="1024" height="1024" loading="eager" decoding="async" />
             <figcaption><p>Afterspa cucumbers. Very professional.</p></figcaption>
           </figure>
         </div>
@@ -638,8 +638,8 @@
         <h3>The story, drawn</h3>
         <p>Two illustrations from the same story as this page.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/story1.png" data-caption="R0-Z the robot kneeling to bandage a puppy's paw while Pip the vole holds the cloth"><img src="./media/img/story1.png" alt="R0-Z the robot kneeling to bandage a puppy's paw while Pip the vole holds the cloth" width="1024" height="1024" loading="lazy" decoding="async" /><span>Chapter one, the hurt paw</span></button>
-            <button class="shot" type="button" data-full="./media/img/story2.png" data-caption="R0-Z carrying a lantern across a broken storm bridge, leading a puppy and Pip to safety"><img src="./media/img/story2.png" alt="R0-Z carrying a lantern across a broken storm bridge, leading a puppy and Pip to safety" width="1024" height="1024" loading="lazy" decoding="async" /><span>The storm bridge</span></button>
+            <button class="shot" type="button" data-full="./media/img/story1.png" data-caption="R0-Z the robot kneeling to bandage a puppy's paw while Pip the vole holds the cloth"><img src="./media/img/story1.png" alt="R0-Z the robot kneeling to bandage a puppy's paw while Pip the vole holds the cloth" width="1024" height="1024" loading="eager" decoding="async" /><span>Chapter one, the hurt paw</span></button>
+            <button class="shot" type="button" data-full="./media/img/story2.png" data-caption="R0-Z carrying a lantern across a broken storm bridge, leading a puppy and Pip to safety"><img src="./media/img/story2.png" alt="R0-Z carrying a lantern across a broken storm bridge, leading a puppy and Pip to safety" width="1024" height="1024" loading="eager" decoding="async" /><span>The storm bridge</span></button>
         </div>
       </div>
 
@@ -647,14 +647,14 @@
         <h3>The cat house</h3>
         <p>The cats of the forest, having a normal day.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/mem-cat1.png" data-caption="A wide-eyed cat throwing blue glitter in a cottage kitchen"><img src="./media/img/mem-cat1.png" alt="A wide-eyed cat throwing blue glitter in a cottage kitchen" width="1024" height="1024" loading="lazy" decoding="async" /><span>Glitter cat</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-cat2.png" data-caption="A smug cat spread out on a couch beside a mug that says do what I want"><img src="./media/img/mem-cat2.png" alt="A smug cat spread out on a couch beside a mug that says do what I want" width="1024" height="1024" loading="lazy" decoding="async" /><span>Do what I want</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-cat3.png" data-caption="A tabby cat lounging on a couch with a cup of tea"><img src="./media/img/mem-cat3.png" alt="A tabby cat lounging on a couch with a cup of tea" width="1024" height="1024" loading="lazy" decoding="async" /><span>Tea and nothing to do</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-cat4.png" data-caption="A tabby cat sprawled on its back, paws up, on a purple cushion"><img src="./media/img/mem-cat4.png" alt="A tabby cat sprawled on its back, paws up, on a purple cushion" width="1024" height="1024" loading="lazy" decoding="async" /><span>Paws up</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-cat5.png" data-caption="A very fluffy cat holding its back paws on a velvet pillow"><img src="./media/img/mem-cat5.png" alt="A very fluffy cat holding its back paws on a velvet pillow" width="1024" height="1024" loading="lazy" decoding="async" /><span>Fluff</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-catdog.png" data-caption="A kitten and a golden puppy curled together on a blanket"><img src="./media/img/mem-catdog.png" alt="A kitten and a golden puppy curled together on a blanket" width="1024" height="1024" loading="lazy" decoding="async" /><span>Cat and dog</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-catdog2.png" data-caption="The same kitten and golden puppy sitting close, the puppy grinning"><img src="./media/img/mem-catdog2.png" alt="The same kitten and golden puppy sitting close, the puppy grinning" width="1024" height="1024" loading="lazy" decoding="async" /><span>Best friends</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-capy.png" data-caption="A panda, a baby dragon and a golden puppy squashed happily on a couch"><img src="./media/img/mem-capy.png" alt="A panda, a baby dragon and a golden puppy squashed happily on a couch" width="1024" height="1024" loading="lazy" decoding="async" /><span>The whole gang</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-cat1.png" data-caption="A wide-eyed cat throwing blue glitter in a cottage kitchen"><img src="./media/img/mem-cat1.png" alt="A wide-eyed cat throwing blue glitter in a cottage kitchen" width="1024" height="1024" loading="eager" decoding="async" /><span>Glitter cat</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-cat2.png" data-caption="A smug cat spread out on a couch beside a mug that says do what I want"><img src="./media/img/mem-cat2.png" alt="A smug cat spread out on a couch beside a mug that says do what I want" width="1024" height="1024" loading="eager" decoding="async" /><span>Do what I want</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-cat3.png" data-caption="A tabby cat lounging on a couch with a cup of tea"><img src="./media/img/mem-cat3.png" alt="A tabby cat lounging on a couch with a cup of tea" width="1024" height="1024" loading="eager" decoding="async" /><span>Tea and nothing to do</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-cat4.png" data-caption="A tabby cat sprawled on its back, paws up, on a purple cushion"><img src="./media/img/mem-cat4.png" alt="A tabby cat sprawled on its back, paws up, on a purple cushion" width="1024" height="1024" loading="eager" decoding="async" /><span>Paws up</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-cat5.png" data-caption="A very fluffy cat holding its back paws on a velvet pillow"><img src="./media/img/mem-cat5.png" alt="A very fluffy cat holding its back paws on a velvet pillow" width="1024" height="1024" loading="eager" decoding="async" /><span>Fluff</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-catdog.png" data-caption="A kitten and a golden puppy curled together on a blanket"><img src="./media/img/mem-catdog.png" alt="A kitten and a golden puppy curled together on a blanket" width="1024" height="1024" loading="eager" decoding="async" /><span>Cat and dog</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-catdog2.png" data-caption="The same kitten and golden puppy sitting close, the puppy grinning"><img src="./media/img/mem-catdog2.png" alt="The same kitten and golden puppy sitting close, the puppy grinning" width="1024" height="1024" loading="eager" decoding="async" /><span>Best friends</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-capy.png" data-caption="A panda, a baby dragon and a golden puppy squashed happily on a couch"><img src="./media/img/mem-capy.png" alt="A panda, a baby dragon and a golden puppy squashed happily on a couch" width="1024" height="1024" loading="eager" decoding="async" /><span>The whole gang</span></button>
         </div>
       </div>
 
@@ -662,14 +662,14 @@
         <h3>Panda and the little dragon</h3>
         <p>A panda keeps finding a small green dragon in the house. Nobody minds.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/mem-panda1.png" data-caption="A panda holding a baby dragon in a green armchair under lanterns"><img src="./media/img/mem-panda1.png" alt="A panda holding a baby dragon in a green armchair under lanterns" width="1024" height="1024" loading="lazy" decoding="async" /><span>Found</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-panda2.png" data-caption="The panda and the dragon hugging beside a heart-shaped balloon"><img src="./media/img/mem-panda2.png" alt="The panda and the dragon hugging beside a heart-shaped balloon" width="1024" height="1024" loading="lazy" decoding="async" /><span>Heart</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-panda3.png" data-caption="Panda, dragon and a bowl of dumplings on a pink couch"><img src="./media/img/mem-panda3.png" alt="Panda, dragon and a bowl of dumplings on a pink couch" width="1024" height="1024" loading="lazy" decoding="async" /><span>Dumplings first</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-dragon1.png" data-caption="Panda, dragon and a puppy sharing tea in a crowded kitchen"><img src="./media/img/mem-dragon1.png" alt="Panda, dragon and a puppy sharing tea in a crowded kitchen" width="1024" height="1024" loading="lazy" decoding="async" /><span>Tea for three</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-dragon2.png" data-caption="Panda, dragon and puppy at a birthday party with balloons"><img src="./media/img/mem-dragon2.png" alt="Panda, dragon and puppy at a birthday party with balloons" width="1024" height="1024" loading="lazy" decoding="async" /><span>Party</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-dragon3.png" data-caption="The panda hugging the dragon cub under a blanket, quietly"><img src="./media/img/mem-dragon3.png" alt="The panda hugging the dragon cub under a blanket, quietly" width="1024" height="1024" loading="lazy" decoding="async" /><span>Quiet</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-dragon4.png" data-caption="Panda, dragon and puppy in party hats beside a cake"><img src="./media/img/mem-dragon4.png" alt="Panda, dragon and puppy in party hats beside a cake" width="1024" height="1024" loading="lazy" decoding="async" /><span>Party hats</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-dragon5.png" data-caption="The three of them squashed together on a pink couch, laughing"><img src="./media/img/mem-dragon5.png" alt="The three of them squashed together on a pink couch, laughing" width="1024" height="1024" loading="lazy" decoding="async" /><span>Three in a row</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-panda1.png" data-caption="A panda holding a baby dragon in a green armchair under lanterns"><img src="./media/img/mem-panda1.png" alt="A panda holding a baby dragon in a green armchair under lanterns" width="1024" height="1024" loading="eager" decoding="async" /><span>Found</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-panda2.png" data-caption="The panda and the dragon hugging beside a heart-shaped balloon"><img src="./media/img/mem-panda2.png" alt="The panda and the dragon hugging beside a heart-shaped balloon" width="1024" height="1024" loading="eager" decoding="async" /><span>Heart</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-panda3.png" data-caption="Panda, dragon and a bowl of dumplings on a pink couch"><img src="./media/img/mem-panda3.png" alt="Panda, dragon and a bowl of dumplings on a pink couch" width="1024" height="1024" loading="eager" decoding="async" /><span>Dumplings first</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-dragon1.png" data-caption="Panda, dragon and a puppy sharing tea in a crowded kitchen"><img src="./media/img/mem-dragon1.png" alt="Panda, dragon and a puppy sharing tea in a crowded kitchen" width="1024" height="1024" loading="eager" decoding="async" /><span>Tea for three</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-dragon2.png" data-caption="Panda, dragon and puppy at a birthday party with balloons"><img src="./media/img/mem-dragon2.png" alt="Panda, dragon and puppy at a birthday party with balloons" width="1024" height="1024" loading="eager" decoding="async" /><span>Party</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-dragon3.png" data-caption="The panda hugging the dragon cub under a blanket, quietly"><img src="./media/img/mem-dragon3.png" alt="The panda hugging the dragon cub under a blanket, quietly" width="1024" height="1024" loading="eager" decoding="async" /><span>Quiet</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-dragon4.png" data-caption="Panda, dragon and puppy in party hats beside a cake"><img src="./media/img/mem-dragon4.png" alt="Panda, dragon and puppy in party hats beside a cake" width="1024" height="1024" loading="eager" decoding="async" /><span>Party hats</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-dragon5.png" data-caption="The three of them squashed together on a pink couch, laughing"><img src="./media/img/mem-dragon5.png" alt="The three of them squashed together on a pink couch, laughing" width="1024" height="1024" loading="eager" decoding="async" /><span>Three in a row</span></button>
         </div>
       </div>
 
@@ -677,11 +677,11 @@
         <h3>Winner at the cat show</h3>
         <p>Anna sent the same fluffy cat to a cat show. It came home with everything.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/mem-show1.png" data-caption="A judge in a tuxedo presenting a grey fluffy cat in a ring"><img src="./media/img/mem-show1.png" alt="A judge in a tuxedo presenting a grey fluffy cat in a ring" width="1024" height="1024" loading="lazy" decoding="async" /><span>The judge</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-show2.png" data-caption="The cat sitting beside a blue first-place trophy reading best in show"><img src="./media/img/mem-show2.png" alt="The cat sitting beside a blue first-place trophy reading best in show" width="1024" height="1024" loading="lazy" decoding="async" /><span>Best in show</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-show3.png" data-caption="The cat and a golden retriever wearing blue rosettes"><img src="./media/img/mem-show3.png" alt="The cat and a golden retriever wearing blue rosettes" width="1024" height="1024" loading="lazy" decoding="async" /><span>Two champions</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-show4.png" data-caption="Cat and dog on a couch with blue rosettes and framed certificates"><img src="./media/img/mem-show4.png" alt="Cat and dog on a couch with blue rosettes and framed certificates" width="1024" height="1024" loading="lazy" decoding="async" /><span>Ribbons for both</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-show5.png" data-caption="The same pair with a blue and a red rosette and two trophies"><img src="./media/img/mem-show5.png" alt="The same pair with a blue and a red rosette and two trophies" width="1024" height="1024" loading="lazy" decoding="async" /><span>Clean sweep</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-show1.png" data-caption="A judge in a tuxedo presenting a grey fluffy cat in a ring"><img src="./media/img/mem-show1.png" alt="A judge in a tuxedo presenting a grey fluffy cat in a ring" width="1024" height="1024" loading="eager" decoding="async" /><span>The judge</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-show2.png" data-caption="The cat sitting beside a blue first-place trophy reading best in show"><img src="./media/img/mem-show2.png" alt="The cat sitting beside a blue first-place trophy reading best in show" width="1024" height="1024" loading="eager" decoding="async" /><span>Best in show</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-show3.png" data-caption="The cat and a golden retriever wearing blue rosettes"><img src="./media/img/mem-show3.png" alt="The cat and a golden retriever wearing blue rosettes" width="1024" height="1024" loading="eager" decoding="async" /><span>Two champions</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-show4.png" data-caption="Cat and dog on a couch with blue rosettes and framed certificates"><img src="./media/img/mem-show4.png" alt="Cat and dog on a couch with blue rosettes and framed certificates" width="1024" height="1024" loading="eager" decoding="async" /><span>Ribbons for both</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-show5.png" data-caption="The same pair with a blue and a red rosette and two trophies"><img src="./media/img/mem-show5.png" alt="The same pair with a blue and a red rosette and two trophies" width="1024" height="1024" loading="eager" decoding="async" /><span>Clean sweep</span></button>
         </div>
       </div>
 
@@ -689,10 +689,10 @@
         <h3>Spa day</h3>
         <p>The spa pictures from further up the page, full size.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/mem-sr1.png" data-caption="A fluffy cat and a golden retriever sitting together on a cream couch"><img src="./media/img/mem-sr1.png" alt="A fluffy cat and a golden retriever sitting together on a cream couch" width="1024" height="1024" loading="lazy" decoding="async" /><span>Sitting pretty</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-sr2.png" data-caption="The dog in a towel turban while the cat wears a spa towel"><img src="./media/img/mem-sr2.png" alt="The dog in a towel turban while the cat wears a spa towel" width="1024" height="1024" loading="lazy" decoding="async" /><span>Turbo towel</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-sr3.png" data-caption="Both animals in white spa robes, cucumber on the dog's eye"><img src="./media/img/mem-sr3.png" alt="Both animals in white spa robes, cucumber on the dog's eye" width="1024" height="1024" loading="lazy" decoding="async" /><span>Cucumber</span></button>
-            <button class="shot" type="button" data-full="./media/img/mem-sr4.png" data-caption="Both in robes with cucumber slices on their eyes among candles"><img src="./media/img/mem-sr4.png" alt="Both in robes with cucumber slices on their eyes among candles" width="1024" height="1024" loading="lazy" decoding="async" /><span>Fully booked</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-sr1.png" data-caption="A fluffy cat and a golden retriever sitting together on a cream couch"><img src="./media/img/mem-sr1.png" alt="A fluffy cat and a golden retriever sitting together on a cream couch" width="1024" height="1024" loading="eager" decoding="async" /><span>Sitting pretty</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-sr2.png" data-caption="The dog in a towel turban while the cat wears a spa towel"><img src="./media/img/mem-sr2.png" alt="The dog in a towel turban while the cat wears a spa towel" width="1024" height="1024" loading="eager" decoding="async" /><span>Turbo towel</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-sr3.png" data-caption="Both animals in white spa robes, cucumber on the dog's eye"><img src="./media/img/mem-sr3.png" alt="Both animals in white spa robes, cucumber on the dog's eye" width="1024" height="1024" loading="eager" decoding="async" /><span>Cucumber</span></button>
+            <button class="shot" type="button" data-full="./media/img/mem-sr4.png" data-caption="Both in robes with cucumber slices on their eyes among candles"><img src="./media/img/mem-sr4.png" alt="Both in robes with cucumber slices on their eyes among candles" width="1024" height="1024" loading="eager" decoding="async" /><span>Fully booked</span></button>
         </div>
       </div>
 
@@ -700,8 +700,8 @@
         <h3>Her design</h3>
         <p>Her two island drawings, the ones the mango game grew out of.</p>
         <div class="grid">
-            <button class="shot" type="button" data-full="./media/img/mock-banana.png" data-caption="Anna's banana island drawing with banana geese, banana gators and a glitter cannon"><img src="./media/img/mock-banana.png" alt="Anna's banana island drawing with banana geese, banana gators and a glitter cannon" width="1024" height="1024" loading="lazy" decoding="async" /><span>Banana blaster island</span></button>
-            <button class="shot" type="button" data-full="./media/img/mock-mango.png" data-caption="Her second island drawing with puppies, mangoes and banana floats"><img src="./media/img/mock-mango.png" alt="Her second island drawing with puppies, mangoes and banana floats" width="1024" height="1024" loading="lazy" decoding="async" /><span>The island we built</span></button>
+            <button class="shot" type="button" data-full="./media/img/mock-banana.png" data-caption="Anna's banana island drawing with banana geese, banana gators and a glitter cannon"><img src="./media/img/mock-banana.png" alt="Anna's banana island drawing with banana geese, banana gators and a glitter cannon" width="1024" height="1024" loading="eager" decoding="async" /><span>Banana blaster island</span></button>
+            <button class="shot" type="button" data-full="./media/img/mock-mango.png" data-caption="Her second island drawing with puppies, mangoes and banana floats"><img src="./media/img/mock-mango.png" alt="Her second island drawing with puppies, mangoes and banana floats" width="1024" height="1024" loading="eager" decoding="async" /><span>The island we built</span></button>
         </div>
       </div>
 
@@ -709,16 +709,16 @@
         <h3>Printable Halloween sheets</h3>
         <p>Ten sheets. The outlined ones print well in black and white.</p>
         <div class="grid">
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween1.png" data-caption="Two witches with a black cat and glowing pumpkins in front of a castle"><img src="./media/img/col-halloween1.png" alt="Two witches with a black cat and glowing pumpkins in front of a castle" width="1024" height="1024" loading="lazy" decoding="async" /><span>Witches and pumpkins</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween2.png" data-caption="Outline of a bat-filled castle scene with a cat on a path"><img src="./media/img/col-halloween2.png" alt="Outline of a bat-filled castle scene with a cat on a path" width="1024" height="1024" loading="lazy" decoding="async" /><span>Bats at the castle</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween3.png" data-caption="Outline of two witches riding a broom past a big bat"><img src="./media/img/col-halloween3.png" alt="Outline of two witches riding a broom past a big bat" width="1024" height="1024" loading="lazy" decoding="async" /><span>Broom ride</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween4.png" data-caption="Simple outline of three witches and two cats"><img src="./media/img/col-halloween4.png" alt="Simple outline of three witches and two cats" width="1024" height="1024" loading="lazy" decoding="async" /><span>Three witches</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween5.png" data-caption="Outline of a witch party with a cat and a heap of pumpkins"><img src="./media/img/col-halloween5.png" alt="Outline of a witch party with a cat and a heap of pumpkins" width="1024" height="1024" loading="lazy" decoding="async" /><span>Witch party</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween6.png" data-caption="Outline of three witches and a cat under a crescent moon"><img src="./media/img/col-halloween6.png" alt="Outline of three witches and a cat under a crescent moon" width="1024" height="1024" loading="lazy" decoding="async" /><span>Moonlight</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween7.png" data-caption="Six tiny outline colouring pages on one sheet"><img src="./media/img/col-halloween7.png" alt="Six tiny outline colouring pages on one sheet" width="1024" height="1024" loading="lazy" decoding="async" /><span>Six tiny pages</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween8.png" data-caption="Large outline of a witch with her cat beside a cauldron"><img src="./media/img/col-halloween8.png" alt="Large outline of a witch with her cat beside a cauldron" width="1024" height="1024" loading="lazy" decoding="async" /><span>Cauldron</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween9.png" data-caption="Coloured picture of two witches on a broom across a yellow moon"><img src="./media/img/col-halloween9.png" alt="Coloured picture of two witches on a broom across a yellow moon" width="1024" height="1024" loading="lazy" decoding="async" /><span>Coloured cover</span></button>
-            <button class="shot printable" type="button" data-full="./media/img/col-halloween10.png" data-caption="Coloured picture of two witches with a cauldron under a purple sky"><img src="./media/img/col-halloween10.png" alt="Coloured picture of two witches with a cauldron under a purple sky" width="1024" height="1024" loading="lazy" decoding="async" /><span>Coloured cover two</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween1.png" data-caption="Two witches with a black cat and glowing pumpkins in front of a castle"><img src="./media/img/col-halloween1.png" alt="Two witches with a black cat and glowing pumpkins in front of a castle" width="1024" height="1024" loading="eager" decoding="async" /><span>Witches and pumpkins</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween2.png" data-caption="Outline of a bat-filled castle scene with a cat on a path"><img src="./media/img/col-halloween2.png" alt="Outline of a bat-filled castle scene with a cat on a path" width="1024" height="1024" loading="eager" decoding="async" /><span>Bats at the castle</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween3.png" data-caption="Outline of two witches riding a broom past a big bat"><img src="./media/img/col-halloween3.png" alt="Outline of two witches riding a broom past a big bat" width="1024" height="1024" loading="eager" decoding="async" /><span>Broom ride</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween4.png" data-caption="Simple outline of three witches and two cats"><img src="./media/img/col-halloween4.png" alt="Simple outline of three witches and two cats" width="1024" height="1024" loading="eager" decoding="async" /><span>Three witches</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween5.png" data-caption="Outline of a witch party with a cat and a heap of pumpkins"><img src="./media/img/col-halloween5.png" alt="Outline of a witch party with a cat and a heap of pumpkins" width="1024" height="1024" loading="eager" decoding="async" /><span>Witch party</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween6.png" data-caption="Outline of three witches and a cat under a crescent moon"><img src="./media/img/col-halloween6.png" alt="Outline of three witches and a cat under a crescent moon" width="1024" height="1024" loading="eager" decoding="async" /><span>Moonlight</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween7.png" data-caption="Six tiny outline colouring pages on one sheet"><img src="./media/img/col-halloween7.png" alt="Six tiny outline colouring pages on one sheet" width="1024" height="1024" loading="eager" decoding="async" /><span>Six tiny pages</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween8.png" data-caption="Large outline of a witch with her cat beside a cauldron"><img src="./media/img/col-halloween8.png" alt="Large outline of a witch with her cat beside a cauldron" width="1024" height="1024" loading="eager" decoding="async" /><span>Cauldron</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween9.png" data-caption="Coloured picture of two witches on a broom across a yellow moon"><img src="./media/img/col-halloween9.png" alt="Coloured picture of two witches on a broom across a yellow moon" width="1024" height="1024" loading="eager" decoding="async" /><span>Coloured cover</span></button>
+            <button class="shot printable" type="button" data-full="./media/img/col-halloween10.png" data-caption="Coloured picture of two witches with a cauldron under a purple sky"><img src="./media/img/col-halloween10.png" alt="Coloured picture of two witches with a cauldron under a purple sky" width="1024" height="1024" loading="eager" decoding="async" /><span>Coloured cover two</span></button>
         </div>
       </div>
     </div>
@@ -748,7 +748,7 @@
       <div class="songpair">
         <article class="songcard">
           <div class="song-head">
-            <img src="./media/img/song-light.png" alt="A moonlit clearing with two figures standing close under the stars" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="./media/img/song-light.png" alt="A moonlit clearing with two figures standing close under the stars" width="1024" height="1024" loading="eager" decoding="async" />
             <div>
               <h3>The Light of My Life</h3>
               <p class="by">Slow jam · Anna B</p>
@@ -757,7 +757,7 @@
           <div class="song-body">
             <div class="player">
               <button class="btn small" id="songPlay" type="button" aria-pressed="false">▶ Play the song</button>
-              <audio id="songAudio" src="./media/music.mp3" preload="none" controls></audio>
+              <audio id="songAudio" src="./media/music.mp3" preload="metadata" controls></audio>
             </div>
             <p class="credit">The track is instrumental. Sing it yourself, the words are right here.</p>
             <div class="lyrics">
@@ -826,7 +826,7 @@ And never let you fade away.
 
         <article class="songcard">
           <div class="song-head">
-            <img src="./media/img/song-belong.png" alt="A person standing in a sunlit forest with tall trees overhead" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="./media/img/song-belong.png" alt="A person standing in a sunlit forest with tall trees overhead" width="1024" height="1024" loading="eager" decoding="async" />
             <div>
               <h3>Where I Belong</h3>
               <p class="by">Forest song · Anna B</p>
@@ -868,7 +868,7 @@ Here in the trees, where I belong.
         <p class="bubble-quote mine">“NOO! FINISH THE COLORING PAGE I MADE!”<small>me, to everyone</small></p>
         <p class="bubble-quote">“cats are not real”<small>during a cat drawing</small></p>
         <p class="bubble-quote">“I whunt chang it in to capybaru”<small>a picture, changed</small></p>
-        <p class="bubble-quote mine">“late dug”<small>late dog, said once, never explained</small></p>
+        <p class="bubble-quote mine">“late dug”<small>unexplained, and perfect</small></p>
         <p class="bubble-quote">“yay yay yay yay yay yay”<small>at a good bit</small></p>
       </div>
     </div>

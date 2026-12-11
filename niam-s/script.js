@@ -7,8 +7,8 @@
   var rand = function (n) { return Math.floor(Math.random() * n); };
   var pick = function (a) { return a[rand(a.length)]; };
   var store = {
-    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    get: function (k) { try { return window.localStorage.getItem(k); } catch { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch {} }
   };
 
   /* ---------- sound ---------- */
@@ -19,9 +19,9 @@
   function ensureAudio() {
     if (!audio) {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) { try { audio = new AC(); } catch (e) { audio = null; } }
+      if (AC) { try { audio = new AC(); } catch { audio = null; } }
     }
-    if (audio && audio.state === "suspended" && audio.resume) { try { audio.resume(); } catch (e) {} }
+    if (audio && audio.state === "suspended" && audio.resume) { try { audio.resume(); } catch {} }
     return audio;
   }
 
@@ -45,7 +45,7 @@
       osc.start(start);
       osc.stop(start + dur + 0.03);
       return osc;
-    } catch (e) { return null; }
+    } catch { return null; }
   }
 
   function blip(freq, dur, type, vol) {
@@ -1064,7 +1064,7 @@
 
     function stop() {
       token += 1;
-      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
       speaking = false;
       readBtn.setAttribute("aria-pressed", "false");
       readBtn.textContent = "🔊 Read to me";
@@ -1300,7 +1300,7 @@
     }
     paint.addEventListener("pointerdown", function (e) {
       drawing = true;
-      if (paint.setPointerCapture && e.pointerId !== undefined) { try { paint.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (paint.setPointerCapture && e.pointerId !== undefined) { try { paint.setPointerCapture(e.pointerId); } catch {} }
       lastPoint = point(e);
       stroke(lastPoint);
       e.preventDefault();
@@ -1355,8 +1355,8 @@
       var c = out.getContext("2d");
       c.fillStyle = "#fff";
       c.fillRect(0, 0, PW, PH);
-      if (lineArt && lineArt.complete && lineArt.naturalWidth) { try { c.drawImage(lineArt, 0, 0, PW, PH); } catch (e) {} }
-      try { c.drawImage(paint, 0, 0); } catch (e) {}
+      if (lineArt && lineArt.complete && lineArt.naturalWidth) { try { c.drawImage(lineArt, 0, 0, PW, PH); } catch {} }
+      try { c.drawImage(paint, 0, 0); } catch {}
       return out;
     }
     var saveLink = $("#saveColor");
@@ -1674,6 +1674,8 @@
       beep(620, 0.08, "sine", 0.03);
     });
   });
+  if (sheetPrint && lineArt) sheetPrint.href = lineArt.getAttribute("src") || sheetPrint.href;
+  if (saveLink) saveLink.setAttribute("download", "niam-bay.png");
 
   /* ---------- lessons ---------- */
   var bank = {

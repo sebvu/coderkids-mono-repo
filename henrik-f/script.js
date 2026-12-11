@@ -369,9 +369,9 @@
 
   colourCanvas.addEventListener('pointerdown', (e) => {
     drawing = true;
-    colourCanvas.setPointerCapture(e.pointerId);
     lastPt = null;
     paintAt(canvasPoint(e));
+    try { colourCanvas.setPointerCapture(e.pointerId); } catch { /* synthetic pointers */ }
   });
   colourCanvas.addEventListener('pointermove', (e) => {
     if (drawing) paintAt(canvasPoint(e));
@@ -389,6 +389,12 @@
     const octx = out.getContext('2d');
     octx.fillStyle = '#ffffff';
     octx.fillRect(0, 0, out.width, out.height);
+    if (!sheetBg.hidden && sheetBg.complete && sheetBg.naturalWidth) {
+      const scale = Math.max(out.width / sheetBg.naturalWidth, out.height / sheetBg.naturalHeight);
+      const bw = sheetBg.naturalWidth * scale;
+      const bh = sheetBg.naturalHeight * scale;
+      octx.drawImage(sheetBg, (out.width - bw) / 2, (out.height - bh) / 2, bw, bh);
+    }
 
     const finish = () => {
       octx.globalCompositeOperation = 'multiply';
@@ -461,7 +467,7 @@
       area.innerHTML = '';
       const img = document.createElement('img');
       img.src = data;
-      img.alt = `Coloured ${SHEETS[currentSheet].name} sheet`;
+      img.alt = `Coloured ${SHEETS[currentSheet].name}`;
       area.append(img);
       document.body.classList.add('printing');
       const cleanup = () => {
@@ -1572,7 +1578,12 @@
         if (war.wave >= WAR_WAVES) {
           endWar(true);
         } else {
-          if (!war.clearing) { war.clearing = true; war.breakT = 2.6; }
+          if (!war.clearing) {
+            war.clearing = true;
+            war.breakT = 2.6;
+            war.gate = Math.min(100, war.gate + 8);
+            syncWarHud();
+          }
           war.breakT -= dt;
           if (war.breakT <= 0) startWarWave();
         }
@@ -1584,7 +1595,7 @@
       en.wob += dt * 5;
       if (en.hitT > 0) en.hitT -= dt;
       if (en.x > 750) {
-        war.gate -= en.type === 'trex' ? 22 : 8;
+        war.gate -= en.type === 'trex' ? 10 : 4;
         en.dead = true;
         war.shake = 0.2;
         blip(90, 0.2, 'sawtooth', 0.06);

@@ -284,7 +284,7 @@
     .stage-overlay { padding: 7px; }
     .overlay-card { padding: 9px 10px; border-width: 2px; }
     .overlay-card h4 { font-size: 0.94rem; margin-bottom: 2px; }
-    .overlay-card p { font-size: 0.7rem; line-height: 1.3; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .overlay-card p { font-size: 0.7rem; line-height: 1.3; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .overlay-keys { display: none; }
     .overlay-card .btn { padding: 6px 10px; font-size: 0.72rem; border-width: 2px; }
     .tools { grid-template-columns: 1fr; }
@@ -469,6 +469,7 @@
   html[data-theme="dark"] .game-bar { background: #1b2540; }
   html[data-theme="dark"] .btn.alt { background: #24304c; color: var(--ink); }
   html[data-theme="dark"] .chip { background: #24304c; color: var(--ink); }
+  html[data-theme="dark"] .hero::before { opacity: 0.9; }
   html[data-theme="dark"] .stage-overlay { background: rgba(9,14,26,0.88); }
   html[data-theme="dark"] .kicker,
   html[data-theme="dark"] .fact-card,
@@ -502,6 +503,7 @@
   @media print {
     body.cert-printing > * { display: none !important; }
     body.cert-printing #certPrint { display: block !important; position: static; }
+    body.cert-printing #printOnly { display: none !important; }
     body.cert-printing #certPrint .cert-paper { border-color: #1c2440; }
     body.cert-printing #certPrint .cert-paper .who { color: #c1121f; }
   }

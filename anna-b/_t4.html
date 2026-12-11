@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href=style.css>
+<header class="nav"><div class="wrap nav-in"><a class="brand" href="#"><span>B</span></a><nav class="nav-links"><a href="#">Story</a></nav><div class="nav-tools"><button class="icon-btn">A</button><button class="sound">S</button><button class="icon-btn">M</button></div></div></header>
+<pre id=o style="position:fixed;top:0;left:0;z-index:9;background:#000;color:#0f0;font:12px monospace"></pre>
+<script>addEventListener('load',()=>{const r=e=>{const x=e.getBoundingClientRect();return [Math.round(x.left),Math.round(x.right)]};o.textContent=JSON.stringify({w:innerWidth,nav:r(document.querySelector('.nav-in')),tools:r(document.querySelector('.nav-tools')),brand:r(document.querySelector('.brand'))});});</script>

@@ -654,7 +654,10 @@
       if (track.paused) {
         if (songAudio && !songAudio.paused) songAudio.pause();
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        track.play().catch(function () { say(false); });
+        track.play().catch(function () {
+          say(false);
+          if (label) label.textContent = "No audio here";
+        });
       } else {
         track.pause();
       }
@@ -803,16 +806,14 @@
       actors.forEach(function (a) { a.classList.toggle("talk", a.dataset.who.toLowerCase() === line.who.toLowerCase()); });
     }
     function typeText(text, done) {
-      const mine = ++run;
       clearInterval(typeTimer);
-      if (reduce) { subText.textContent = text; done(mine); return; }
+      if (reduce) { subText.textContent = text; done(); return; }
       let i = 0;
       subText.textContent = "";
       typeTimer = setInterval(function () {
-        if (mine !== run) { clearInterval(typeTimer); return; }
         i += 1;
         subText.textContent = text.slice(0, i);
-        if (i >= text.length) { clearInterval(typeTimer); done(mine); }
+        if (i >= text.length) { clearInterval(typeTimer); done(); }
       }, 26);
     }
     function speak(text, who, done) {
@@ -830,7 +831,15 @@
         u.voice = voices[(idx + 2) % voices.length];
       }
       let fired = false;
-      const once = function () { if (!fired) { fired = true; done(); } };
+      let guard = 0;
+      const once = function () {
+        if (fired) return;
+        fired = true;
+        clearTimeout(guard);
+        done();
+      };
+      // some browsers never fire onend (no installed voices) - never stall
+      guard = setTimeout(once, Math.max(2600, text.length * 72));
       u.onend = once;
       u.onerror = once;
       synth.speak(u);

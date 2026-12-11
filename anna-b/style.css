@@ -945,3 +945,17 @@ section[id] { scroll-margin-top: 132px; }
 .song-head img { flex: none; }
 audio { width: 100%; max-width: 340px; filter: invert(0.9) hue-rotate(180deg); }
 .player audio { margin: 0; }
+
+/* phones: tighter chrome, no sideways bleed */
+body { overflow-x: hidden; }
+@media (max-width: 700px) {
+  :root { --poster: 5px 5px 0 var(--shadow-c); --poster-sm: 4px 4px 0 var(--shadow-c); }
+  .nav-in { padding: 8px 0 6px; gap: 4px 8px; }
+  .nav-tools { gap: 4px; }
+  .icon-btn, .sound { min-height: 40px; height: 40px; }
+  .icon-btn { width: 40px; }
+  .sound { padding: 4px 9px; font-size: 0.78rem; }
+  .nav-links a { font-size: 0.82rem; padding: 7px 9px; }
+  .wrap, .narrow { width: 94vw; }
+  .shot span { font-size: 0.68rem; }
+}
