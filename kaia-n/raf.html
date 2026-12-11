@@ -1,0 +1,6 @@
+<!doctype html><pre id="o">x</pre><script>
+var n=0,t0=performance.now();
+function f(){ n++; if(n<400) requestAnimationFrame(f); }
+requestAnimationFrame(f);
+setTimeout(function(){ document.getElementById("o").textContent="frames="+n+" ms="+Math.round(performance.now()-t0); }, 2000);
+</script>

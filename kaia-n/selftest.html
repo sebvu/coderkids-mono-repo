@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>selftest</title>
+<style>body{font:14px monospace}pre{white-space:pre-wrap}</style></head>
+<body>
+<pre id="log"></pre>
+<iframe id="f" src="index.html" style="width:1100px;height:700px"></iframe>
+<script>
+var out = [];
+function log(ok, msg) { out.push((ok ? "PASS " : "FAIL ") + msg); }
+function done() { document.getElementById("log").textContent = out.join("\n"); document.title = "DONE"; }
+
+document.getElementById("f").addEventListener("load", function () {
+  var d = this.contentDocument, w = this.contentWindow;
+  var errors = [];
+  w.addEventListener("error", function (e) { errors.push(e.message); });
+  function q(sel) { return d.querySelector(sel); }
+  function qa(sel) { return Array.prototype.slice.call(d.querySelectorAll(sel)); }
+  function click(el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); }
+  function key(k, code) {
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: k, code: code, bubbles: true }));
+  }
+
+  setTimeout(function () {
+    log(true, "games links: " + qa('a[href="#games"]').length + " / " + d.querySelectorAll("a").length);
+    log(qa(".gtab").length === 4, "4 arcade tabs");
+    log(qa(".sheet-btn").length === 6, "6 sheet buttons");
+    log(qa(".match-thumb").length === 6, "6 match thumbnails");
+    log(qa(".track-pick").length === 2, "2 track picks");
+    log(qa(".song-card").length === 6, "6 song cards");
+    log(!!q("#musicBtn") && q("#musicBtn").tagName === "BUTTON", "nav music button");
+    log(!!q("#themeBtn"), "theme button");
+    log(!!q("#honkBtn"), "honk button");
+    log(!!q("#towerCanvas"), "tower canvas");
+
+    // theme
+    click(q("#themeBtn"));
+    log(d.documentElement.getAttribute("data-theme") === "dark", "theme goes dark");
+    click(q("#themeBtn"));
+    log(d.documentElement.getAttribute("data-theme") === "light", "theme back to light");
+
+    // honk
+    click(q("#honkBtn"));
+    log(q("#honkCount").textContent === "1", "honk increments");
+
+    // match book
+    click(q("#matchOpen"));
+    log(q("#matchDialog").open === true, "dialog opens");
+    log(q("#matchDialogLabel").textContent.indexOf("page 1 of 6") > -1, "starts on page 1");
+    click(q("#matchNext"));
+    log(q("#matchDialogLabel").textContent.indexOf("page 2 of 6") > -1, "next goes to page 2");
+    log(q("#matchGoose").textContent === "1" && q("#matchDragon").textContent === "0", "score 1-0 on page 2");
+    for (var i = 0; i < 4; i++) click(q("#matchNext"));
+    log(q("#matchDialogLabel").textContent.indexOf("page 6 of 6") > -1, "reaches page 6");
+    log(q("#matchGoose").textContent === "10", "final score 10");
+    click(q("#matchNext"));
+    log(q("#matchDialogLabel").textContent.indexOf("page 1 of 6") > -1, "wraps to page 1");
+    click(q("#matchClose"));
+
+    // colouring sheets
+    click(qa(".sheet-btn")[0]);
+    log(q("#lineArt").getAttribute("src").indexOf("col-soccer1.png") > -1, "sheet 1 swaps line art");
+    log(q("#saveColor").getAttribute("download") === "kaia-ronaldo.png", "save name follows sheet");
+    click(qa(".sheet-btn")[5]);
+    log(q("#lineArt").getAttribute("src").indexOf("data:image") === 0, "penguin sheet restores original art");
+
+    // music
+    click(qa(".track-pick")[1]);
+    log(q("#player").getAttribute("src").indexOf("music2.mp3") > -1, "track 2 loads music2.mp3");
+    log(q(".song-card[data-track='2']").hidden === false, "track 2 lyrics shown");
+    log(q(".song-card[data-track='1']").hidden === true, "track 1 lyrics hidden");
+    log(qa(".song-card[data-track='2'] .lyrics").length === 3, "track 2 has lyric blocks");
+    log(qa(".song-card[data-track='1'] .lyrics").length === 3, "track 1 has lyric blocks");
+    click(q("#trackPrev"));
+    log(q("#player").getAttribute("src").indexOf("music.mp3") > -1, "prev wraps to music.mp3");
+    log(q(".song-card[data-track='2']").hidden === true, "track 2 hidden again");
+    // arcade tabs
+    click(q("#tabBlock"));
+    log(q("#gameBlock").hidden === false, "block tab shows its pane");
+
+    // tower
+    click(q("#towerStart"));
+    log(q("#towerOverlay").classList.contains("hide"), "tower overlay hides on start");
+    key("ArrowRight"); key(" ", "Space");
+    var ticks = 0;
+    var iv = setInterval(function () {
+      key("ArrowRight");
+      key(" ", "Space");
+      ticks += 1;
+      if (ticks === 6) {
+        d.dispatchEvent(new w.KeyboardEvent("keyup", { key: " ", code: "Space", bubbles: true }));
+        key("ArrowLeft");
+      }
+    }, 120);
+    setTimeout(function () {
+      clearInterval(iv);
+      var floor = parseInt(q("#towerCanvas").getAttribute("data-floor"), 10);
+      log(floor > 4, "player climbs, floor " + floor);
+      log(!!q("#towerTime").textContent, "timer ticking: " + q("#towerTime").textContent);
+      log(parseInt(q("#towerTime").textContent, 10) < 67, "time counts down");
+      log(errors.length === 0, "no runtime errors " + (errors[0] || ""));
+      done();
+    }, 4200);
+  }, 700);
+});
+</script>
+</body></html>
