@@ -1,15 +1,608 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>BRADEN P. · Ender Dragon vs Godzilla ⛏️🐉🔥</title>
+<meta name="description" content="Braden P.'s Minecraft world: a boss battle against the Ender Dragon and Godzilla, a dirt-block poem, a dragon colour book, the song Sonic Speed and Dragon Flame, a ROBLOX report, and true field notes from 2046." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2320160f'/%3E%3Crect y='22' width='32' height='10' fill='%234f7d24'/%3E%3Crect y='19' width='32' height='4' fill='%236db130'/%3E%3Cpath d='M8 14l4-7 4 5 4-7 4 9-4 3H12z' fill='%239b5cf6'/%3E%3Ccircle cx='13' cy='13' r='1.4' fill='%23ffe9a8'/%3E%3Ccircle cx='20' cy='13' r='1.4' fill='%23ffe9a8'/%3E%3C/svg%3E" />
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("braden.theme"); } catch (e) {}
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.music = "off";
+  })();
+</script>
+<link rel="stylesheet" href="./style.css" />
+<script src="./script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the fight</a>
+
+<div class="sky-strip" aria-hidden="true" id="skyStrip"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Braden P. — back to the top of the world">
+      <span class="brand-block" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect width="40" height="40" fill="#2a1d13" />
+          <rect y="27" width="40" height="13" fill="#4f7d24" />
+          <rect y="24" width="40" height="4" fill="#74b532" />
+          <path d="M9 17l5-9 5 6 5-9 6 12-6 5H15z" fill="#a878ff" />
+          <rect x="16" y="15" width="3" height="3" fill="#ffe9a8" />
+          <rect x="24" y="15" width="3" height="3" fill="#ffe9a8" />
+        </svg>
+      </span>
+      <span class="brand-text">BRADEN&nbsp;P.</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#boss">Boss</a>
+      <a href="#story">Story</a>
+      <a href="#poem">Poem</a>
+      <a href="#colour">Colour&nbsp;book</a>
+      <a href="#music">Song</a>
+      <a href="#roblox">ROBLOX</a>
+      <a href="#notes">2046</a>
+      <a href="#chat">Chat</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="btn ghost small" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to night theme">
+        <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Night</span>
+      </button>
+      <button class="btn ghost small" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Sonic Speed and Dragon Flame">
+        <span aria-hidden="true">♪</span><span id="musicLabel">Music</span>
+      </button>
+    </div>
+  </div>
+  <p class="now-playing" id="nowPlaying" hidden><span aria-hidden="true">▶</span> Now playing: <b>Sonic Speed and Dragon Flame</b></p>
+</header>
+
+<audio id="audio" src="./media/music.mp3" loop preload="none"></audio>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero-sky" aria-hidden="true">
+      <svg class="hero-scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#150d24" />
+            <stop offset=".55" stop-color="#3a1f57" />
+            <stop offset="1" stop-color="#7a3b52" />
+          </linearGradient>
+          <linearGradient id="lavaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb347" /><stop offset="1" stop-color="#ff5e2a" />
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="560" fill="url(#skyG)" />
+        <g fill="#ffe9a8" opacity=".85">
+          <rect x="90" y="60" width="5" height="5" /><rect x="210" y="120" width="4" height="4" />
+          <rect x="330" y="44" width="6" height="6" /><rect x="470" y="96" width="4" height="4" />
+          <rect x="610" y="52" width="5" height="5" /><rect x="760" y="118" width="4" height="4" />
+          <rect x="900" y="66" width="6" height="6" /><rect x="1060" y="112" width="4" height="4" />
+          <rect x="150" y="190" width="4" height="4" /><rect x="1010" y="196" width="5" height="5" />
+        </g>
+        <rect x="742" y="86" width="76" height="76" fill="#ffeec2" opacity=".9" />
+        <rect x="758" y="102" width="12" height="12" fill="#e6cf9c" />
+        <rect x="790" y="130" width="14" height="14" fill="#e6cf9c" />
+        <g fill="#241a33">
+          <path d="M0 430h70v-46h60v-38h70v44h50v-70h66v62h70v40h64v-26h80v38h54v-58h72v54h70v-30h84v-52h74v70h70v-26h80v42h66v-38h74v46h82v90H0z" />
+        </g>
+        <g fill="#2f2246">
+          <path d="M0 470h120v-22h130v16h150v-30h160v26h190v-18h210v22h240v96H0z" />
+        </g>
+        <g fill="#170f24">
+          <path d="M812 372c-10-32 4-58 24-70 8-34 30-48 52-40 18-30 52-32 70-8 26-4 46 14 46 40 20 8 30 30 22 52l-18 34-60 20-96-2z" />
+          <path d="M884 292l10-30 14 26 12-34 16 32 14-26 12 34z" />
+          <path d="M822 392l-34 60 78-24 30 24 26-44z" />
+          <path d="M1018 344l52-26 44 8-56 26z" />
+        </g>
+        <g fill="#a878ff">
+          <rect x="912" y="306" width="14" height="10" /><rect x="944" y="306" width="14" height="10" />
+          <rect x="898" y="340" width="8" height="26" /><rect x="966" y="340" width="8" height="26" />
+          <rect x="841" y="306" width="10" height="10" /><rect x="1015" y="320" width="10" height="10" />
+        </g>
+        <g fill="#ffd88a">
+          <rect x="916" y="308" width="6" height="6" /><rect x="948" y="308" width="6" height="6" />
+        </g>
+        <path d="M0 500h1200v60H0z" fill="url(#lavaG)" opacity=".55" />
+        <g fill="#6b4327">
+          <rect x="0" y="486" width="1200" height="22" />
+        </g>
+        <g fill="#4f7d24">
+          <rect x="0" y="480" width="1200" height="10" />
+        </g>
+        <g fill="#6b4327" opacity=".65">
+          <rect x="40" y="492" width="18" height="18" /><rect x="130" y="500" width="14" height="14" />
+          <rect x="260" y="494" width="20" height="20" /><rect x="420" y="502" width="16" height="16" />
+          <rect x="600" y="492" width="20" height="20" /><rect x="790" y="500" width="16" height="16" />
+          <rect x="980" y="494" width="18" height="18" /><rect x="1120" y="502" width="14" height="14" />
+        </g>
+      </svg>
+      <div class="dirt-floor" aria-hidden="true"></div>
+    </div>
+
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker">World save: BRADEN_P · version 2046</p>
+        <h1 id="hero-h">ENDER&nbsp;DRAGON<br /><span class="vs">vs</span><br /><span class="gz">GODZILLA</span></h1>
+        <p class="lead">Two bosses. One dirt arena. A pickaxe with your name on it. Braden built this world out of blocks, fire, drums and absolute nerve — and he is being serious.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#boss">Enter the Boss Battle</a>
+          <a class="btn ghost" href="#music">Hear the song</a>
+        </div>
+        <div class="hearts hud-hearts" aria-hidden="true">
+          <span class="heart full"></span><span class="heart full"></span><span class="heart full"></span>
+          <span class="heart full"></span><span class="heart full"></span><span class="heart half"></span>
+          <span class="heart empty"></span><span class="heart empty"></span><span class="heart empty"></span>
+        </div>
+        <p class="hero-tags"><span>⛏️ pickaxe</span><span>🔥 fire</span><span>🧱 build cover</span><span>🔊 guitars</span></p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="inv-card">
+          <p class="inv-title">INVENTORY</p>
+          <ul class="inv-grid">
+            <li><span aria-hidden="true">🧱</span><b>64</b><small>dirt</small></li>
+            <li><span aria-hidden="true">⛏️</span><b>1</b><small>pickaxe</small></li>
+            <li><span aria-hidden="true">🏮</span><b>3</b><small>lantern</small></li>
+            <li><span aria-hidden="true">🍌</span><b>1</b><small>flying banana</small></li>
+            <li><span aria-hidden="true">🐧</span><b>7</b><small>Sahara penguin</small></li>
+            <li><span aria-hidden="true">📕</span><b>0</b><small>homework</small></li>
+          </ul>
+          <p class="inv-note">homework illegal since 2030.</p>
+        </div>
+        <p class="sticker">100%<br />REAL<br />BLOCKS</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section boss-sec" id="boss" aria-labelledby="boss-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The main event · keyboard + pointer</p>
+          <h2 id="boss-h">BOSS BATTLE: <span class="gz">the End</span>, then the <span class="vs">deep</span></h2>
+        </div>
+        <p>You are the player. Dig up blocks, stack cover, and swing that pickaxe. The dragon dives — then Godzilla climbs out of the lava. Ten hearts. No homework. Go.</p>
+      </div>
+
+      <div class="arena-shell">
+        <div class="hud">
+          <div class="hearts" id="hearts" role="img" aria-label="10 hearts of health"></div>
+          <div class="hud-stats">
+            <span>BLOCKS <b id="blockCount">8</b></span>
+            <span>BOSS <b id="bossName">ENDER DRAGON</b></span>
+          </div>
+          <div class="boss-track" aria-hidden="true"><span id="bossFill"></span></div>
+          <button class="btn tiny" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+        </div>
+
+        <div class="arena-frame">
+          <canvas id="arena" width="960" height="540" tabindex="0" aria-label="Top-down blocky arena. Move with W A S D or arrow keys, or hold the pointer to walk. Space or click swings the pickaxe. B places a block, X breaks one."></canvas>
+
+          <div class="arena-overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="overlayKicker">World loaded</p>
+              <h3 id="overlayTitle">The End is open</h3>
+              <p id="overlayText">The Ender Dragon is circling. Then something bigger is coming. Build cover, collect blocks, and swing on the dives.</p>
+              <button class="btn primary" id="startBtn" type="button">Start the fight</button>
+              <p class="overlay-keys">WASD / arrows · SPACE swing · B place · X break · P pause</p>
+            </div>
+          </div>
+
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="arena-controls">
+          <p class="keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+            <span><kbd>SPACE</kbd> swing</span>
+            <span><kbd>B</kbd> place block</span>
+            <span><kbd>X</kbd> break block</span>
+            <span class="pointer-only">or hold / tap the arena</span>
+          </p>
+          <div class="touch-pad">
+            <button class="btn tiny" id="swingBtn" type="button">⛏️ Swing</button>
+            <button class="btn tiny" id="placeBtn" type="button">🧱 Place</button>
+            <button class="btn tiny" id="breakBtn" type="button">✊ Break</button>
+            <button class="btn tiny restart" id="retryBtn" type="button">↻ Restart</button>
+          </div>
+        </div>
+        <p class="score-line" id="scoreLine" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="story" aria-labelledby="story-h">
+    <div class="wrap story-wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Story · three chapters and a boss</p>
+          <h2 id="story-h">The night the <span class="vs">stage</span> broke</h2>
+        </div>
+        <p>Braden's world. The dragon came for the amps. Godzilla came for the dragon. Nobody came for the homework.</p>
+      </div>
+
+      <article class="story">
+        <p class="story-open">Chapter One. The block world was quiet, which is how you know something huge is about to happen.</p>
+
+        <figure class="plate story-plate">
+          <button class="zoom" type="button" data-lightbox="./media/img/concert1.png" data-caption="The stage Braden built: guitars, fire, and one dragon arriving sideways." aria-label="Open the picture bigger: a blocky concert stage on fire with guitars and Godzilla behind it">
+            <img src="./media/img/concert1.png" alt="A blocky Minecraft stage lit by fire and purple light, guitars stacked in front of a giant Godzilla silhouette" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>The stage Braden built. Guitars already on fire. That is normal here.</figcaption>
+        </figure>
+
+        <p>Braden finished wiring the last redstone lamp when the sky turned the colour of a bruise. The Ender Dragon came down out of the stars, folded its wings, and landed on the speaker stack. It did not roar. It just looked at the amps like they owed it money.</p>
+        <p>&ldquo;Liston to me,&rdquo; Braden said, lifting his pickaxe. &ldquo;That's my stage.&rdquo;</p>
+        <p>The dragon hit the first chord with its tail. The crowd went absolutely ballistic. The guitars caught fire and kept playing.</p>
+
+        <p class="chapter">Chapter Two. The blue blur.</p>
+
+        <figure class="plate story-plate right">
+          <button class="zoom" type="button" data-lightbox="./media/img/concert2.png" data-caption="A blue hedgehog-sized blur crossed the arena, trailing rings and feedback." aria-label="Open the picture bigger: a Sonic stage with a blue blur, rings, and guitars">
+            <img src="./media/img/concert2.png" alt="A Sonic the Hedgehog stage with a blue blur racing past guitars and rings in front of purple blocks" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>Sonic did not stop for the photo. This is the only frame he agreed to.</figcaption>
+        </figure>
+
+        <p>Then a blue blur cut the arena in half. Sonic ran the whole length of the stage, jumped, and landed on the drum riser with a ring in each hand. &ldquo;You brought a dragon to a rock show?&rdquo; he said. &ldquo;Rude. I love it.&rdquo;</p>
+        <p>He kicked the amps up to eleven. The dragon screamed a chord. Somewhere under the floor, something very old turned over in its sleep.</p>
+        <p>That something had been asleep under the world since before the first dirt block. And it had heard the drums.</p>
+
+        <p class="chapter">Chapter Three. GODZILLA.</p>
+        <p>The ground split from the lava line to the stage. A head the size of a mountain came up through it, then a chest, then teeth like a broken pickaxe. The dragon did not look so big any more.</p>
+        <p>Godzilla put one foot down and the whole arena shook. Blocks fell out of the sky and planted themselves in rows. The dragon spat fire. Godzilla breathed a purple beam clean through the fire and out the back of the hill.</p>
+        <p>Braden ran between the falling blocks, swinging. A dragon dive. A Godzilla stomp. A block wall came up in front of him and came down again in pieces. He did not stop, because stopping is where the bosses get you.</p>
+
+        <figure class="plate story-plate finish">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-color.png" data-caption="The ender dragon, curled up on a bed with its books, finally allowed to rest." aria-label="Open the picture bigger: a coloured drawing of an ender dragon curled on a bed">
+            <img src="./media/img/col-color.png" alt="A coloured ender dragon curled up on a bed with a book, purple scales and warm lamplight" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <figcaption>Afterwards: the big scary dragon, curled on a bed with the books. Let it sleep.</figcaption>
+        </figure>
+
+        <p>When it was over, the dragon crawled onto the bed in the corner, wrapped its tail around the books, and went out like a lantern. Godzilla sank back into the lava with a sound like a bath being let out. Sonic signed the drum skin and left before anyone could ask him to help clean up.</p>
+        <p>Braden stood in his ruined, perfect arena, pickaxe over his shoulder, and said the only thing there was to say:</p>
+        <p class="story-close">&ldquo;Again tomorrow.&rdquo;</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section poem-sec" id="poem" aria-labelledby="poem-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Poem · written in the dirt</p>
+          <h2 id="poem-h">Dirt <span class="gz">is</span> a good block</h2>
+        </div>
+        <p>Dirt does not get a statue. Dirt holds up the statue. Read this one out loud, slow, like you mean it.</p>
+      </div>
+
+      <div class="poem-card">
+        <div class="poem-blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <ol class="poem">
+          <li>Dirt is not pretty. Dirt is not rare.</li>
+          <li>Dirt is the block that is already there.</li>
+          <li>Dirt holds the grass up, grass holds the sheep,</li>
+          <li>sheep holds the wool, wool warms the keep.</li>
+          <li>I dig up the dirt and I stack it in a row,</li>
+          <li>stack it four high so the fire breathes low.</li>
+          <li>When the dragon dives, I duck behind clay,</li>
+          <li>and when the dragon lands — that's my pickaxe day.</li>
+          <li>Godzilla stomps. The dirt wall falls.</li>
+          <li>I pick up the pieces. Dirt never calls.</li>
+          <li>Everybody wants diamonds, everybody wants gold.</li>
+          <li>Dirt got me to morning. Dirt got me home.</li>
+        </ol>
+        <p class="poem-sign">— BRADEN P., standing in a hole he made on purpose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="colour" aria-labelledby="colour-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Colour book · five passes, one finished dragon</p>
+          <h2 id="colour-h">Draw the <span class="gz">dragon</span> yourself</h2>
+        </div>
+        <p>Four line-art passes, each one more detailed and more comfy than the last. The fifth is the dragon Braden actually coloured in. Tap a sheet to open it big, then print it and do your own.</p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <article class="sheet">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-dragon1.png" data-caption="Pass one: the dragon and the bed, soft and simple." aria-label="Open pass one bigger: a simple line drawing of a dragon curled on a bed">
+            <img src="./media/img/col-dragon1.png" alt="Line art of an ender dragon curled up asleep on a bed beside a book" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <p class="sheet-no">PASS 01</p>
+          <h3>The soft start</h3>
+          <p class="sheet-note">Big shapes, easy lines. Warm-up dragon.</p>
+          <div class="sheet-links">
+            <a class="btn tiny" href="./media/img/col-dragon1.png" download="braden-dragon-pass-1.png">Print / save</a>
+          </div>
+        </article>
+
+        <article class="sheet">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-dragon2.png" data-caption="Pass two: scales starting to show." aria-label="Open pass two bigger: a dragon on a bed with scales appearing">
+            <img src="./media/img/col-dragon2.png" alt="Line art of an ender dragon on a bed with scale patterns and a stack of books" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <p class="sheet-no">PASS 02</p>
+          <h3>Scales turn up</h3>
+          <p class="sheet-note">More plates, more books, more tail.</p>
+          <div class="sheet-links">
+            <a class="btn tiny" href="./media/img/col-dragon2.png" download="braden-dragon-pass-2.png">Print / save</a>
+          </div>
+        </article>
+
+        <article class="sheet">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-dragon3.png" data-caption="Pass three: realistic dragon anatomy, still comfy." aria-label="Open pass three bigger: a detailed dragon on a bed with books">
+            <img src="./media/img/col-dragon3.png" alt="Detailed line art of an ender dragon curled on a bed, wings folded, with books underneath" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <p class="sheet-no">PASS 03</p>
+          <h3>Make it realistic</h3>
+          <p class="sheet-note">Braden's note was &ldquo;more realistic&rdquo;, so: claws, ribs, wing bones.</p>
+          <div class="sheet-links">
+            <a class="btn tiny" href="./media/img/col-dragon3.png" download="braden-dragon-pass-3.png">Print / save</a>
+          </div>
+        </article>
+
+        <article class="sheet">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-dragon4.png" data-caption="Pass four: the full pencil pass, scales and all." aria-label="Open pass four bigger: the most detailed line drawing of the dragon">
+            <img src="./media/img/col-dragon4.png" alt="Very detailed pencil-style line art of an ender dragon wrapped around a bed with books and a lamp" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <p class="sheet-no">PASS 04</p>
+          <h3>The full pencil</h3>
+          <p class="sheet-note">Slow, scratchy, comfy. The one for a rainy afternoon.</p>
+          <div class="sheet-links">
+            <a class="btn tiny" href="./media/img/col-dragon4.png" download="braden-dragon-pass-4.png">Print / save</a>
+          </div>
+        </article>
+
+        <article class="sheet finished">
+          <button class="zoom" type="button" data-lightbox="./media/img/col-color.png" data-caption="The finished dragon: Braden's own colours, all the way through." aria-label="Open the finished coloured dragon bigger">
+            <img src="./media/img/col-color.png" alt="The finished coloured dragon picture: purple scales, warm bed, stacked books" width="1024" height="1024" loading="lazy" decoding="async" />
+          </button>
+          <p class="sheet-no">THE FINISHED DRAGON</p>
+          <h3>Braden's colours</h3>
+          <p class="sheet-note">He started colouring, then said &ldquo;use those same colours and finish the rest&rdquo;. It came out like this.</p>
+          <div class="sheet-links">
+            <a class="btn tiny" href="./media/img/col-color.png" download="braden-dragon-coloured.png">Print / save</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="colour-pad">
+        <div class="pad-copy">
+          <h3>Colour it in right here</h3>
+          <p>Pick a colour, drag on the dragon, then keep it. The lines stay under your colouring, like a real colour book.</p>
+        </div>
+        <div class="pad-stage">
+          <canvas id="pad" width="640" height="640" aria-label="Colouring pad showing the dragon line art. Draw with the pointer or arrow keys plus space."></canvas>
+        </div>
+        <div class="pad-tools">
+          <div class="swatches" role="group" aria-label="Colours">
+            <button class="swatch on" type="button" data-colour="#7a3fbf" style="--sw:#7a3fbf" aria-label="Purple" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-colour="#4f9e2a" style="--sw:#4f9e2a" aria-label="Grass green" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-colour="#8b5a2b" style="--sw:#8b5a2b" aria-label="Dirt brown" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-colour="#e8b04b" style="--sw:#e8b04b" aria-label="Lamp gold" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-colour="#ff5e2a" style="--sw:#ff5e2a" aria-label="Fire orange" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-colour="#8ecdf5" style="--sw:#8ecdf5" aria-label="Sky blue" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-colour="#22160e" style="--sw:#22160e" aria-label="Ink black" aria-pressed="false"></button>
+          </div>
+          <div class="pad-buttons">
+            <button class="btn tiny" id="eraserBtn" type="button" aria-pressed="false">Eraser</button>
+            <button class="btn tiny" id="padResetBtn" type="button">↻ Reset</button>
+            <a class="btn tiny pad-save" id="padSave" download="my-dragon.png" href="./media/img/col-color.png">↓ Save my dragon</a>
+          </div>
+          <p class="pad-note" id="padNote" aria-live="polite">Purple selected. Draw away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section music-sec" id="music" aria-labelledby="music-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Song · MC rock · turn it up</p>
+          <h2 id="music-h">&ldquo;Sonic Speed and <span class="vs">Dragon Flame</span>&rdquo;</h2>
+        </div>
+        <p>Braden asked for a rock and roll Kyribs with a Minecraft music style and a Dragon, then asked for Sonic, then said make a song of it. Here it is with the actual audio.</p>
+      </div>
+
+      <div class="music-grid">
+        <div class="player-card">
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="track-label">NOW ON THE DISC</p>
+          <p class="track-title">Sonic Speed and Dragon Flame</p>
+          <p class="track-meta">Braden P. · block-rock · 1 track</p>
+          <div class="player-controls">
+            <button class="btn primary" id="playBtn" type="button" aria-pressed="false">▶ Play the track</button>
+            <button class="btn ghost" id="stopBtn" type="button">■ Stop</button>
+          </div>
+          <div class="seek">
+            <label for="seek">Track position</label>
+            <input id="seek" type="range" min="0" max="100" value="0" step="0.1" />
+            <p class="time"><span id="timeNow">0:00</span> / <span id="timeEnd">0:00</span></p>
+          </div>
+          <p class="kyribs-note"><b>The Kyribs note:</b> &ldquo;make a rock and roll kyrivs with Minecraft misic style in it with Dragon&rdquo;. So the drums are blocks. The block is a drum. The dragon is on lead guitar and honestly it is shredding.</p>
+        </div>
+
+        <div class="lyrics-card">
+          <h3 class="lyrics-h">Lyrics</h3>
+          <div class="lyrics">
+            <p class="part">Verse 1</p>
+            <p>Pixel lights are flashing,<br />Drums are shaking the ground,<br />Sonic hits the stage tonight,<br />With a lightning-speed sound.<br />Guitar sparks are flying,<br />The dragon starts to roar,<br />We're racing through the voxel sky—<br />And turning up the score!</p>
+            <p class="part">Chorus</p>
+            <p>Run, run, break the night,<br />Blue blur blazing in the light!<br />Rock the blocks and feel the heat,<br />Dragon fire, pounding beat!<br />Hey! Hey! Let the whole world know—<br />Sonic's got the power, let's go!</p>
+            <p class="part">Verse 2</p>
+            <p>Lava glows beneath us,<br />Stars are made of squares,<br />Every beat is bouncing<br />Through the pixelated air.<br />No walls can ever stop us,<br />No mountain's standing tall,<br />With a ring and a roaring riff,<br />We're gonna rock them all!</p>
+            <p class="part">Chorus</p>
+            <p>Run, run, break the night,<br />Blue blur blazing in the light!<br />Rock the blocks and feel the heat,<br />Dragon fire, pounding beat!<br />Hey! Hey! Let the whole world know—<br />Sonic's got the power, let's go!</p>
+            <p class="part">Bridge</p>
+            <p>Faster! Higher!<br />Set the sky on fire!<br />Gotta move, gotta fly,<br />With the dragon by our side!</p>
+            <p class="part">Final chorus</p>
+            <p>Run, run, break the night,<br />Rock and roll in pixel light!<br />Sonic speed and dragon flame,<br />Everybody shout his name!<br />Hey! Hey! Let the whole world know—<br />Sonic's got the power, let's go!</p>
+          </div>
+          <p class="lyric-credit">Written for Braden in the Coder Kids AI class. Sonic, the dragon and the amps are all very proud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section roblox-sec" id="roblox" aria-labelledby="roblox-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Official report · retaliatory</p>
+          <h2 id="roblox-h">The <span class="gz">ROBLOX</span> lobby card</h2>
+        </div>
+        <p>Filed against mum and dad. Evidence: they made him do things. Countermeasure: this lobby. Verdict pending, but it is going well.</p>
+      </div>
+
+      <div class="roblox-grid">
+        <div class="lobby-card">
+          <div class="lobby-top">
+            <span class="lobby-badge" aria-hidden="true">R</span>
+            <div>
+              <p class="lobby-kicker">ROBLOX · experience card</p>
+              <h3>BRADEN'S RETALIATION TYCOON</h3>
+              <p class="lobby-creator">by BRADEN_P · 2 players online (me and the dragon)</p>
+            </div>
+          </div>
+          <div class="lobby-thumb" aria-hidden="true">
+            <span class="thumb-block b1"></span><span class="thumb-block b2"></span><span class="thumb-block b3"></span>
+            <span class="thumb-sun"></span>
+            <span class="thumb-label">⚠ PARENTS DETECTED</span>
+            <span class="thumb-figure"></span>
+          </div>
+          <ul class="lobby-todo">
+            <li><span aria-hidden="true">🧱</span> Build a wall so tall dad has to look up</li>
+            <li><span aria-hidden="true">🍌</span> Release the flying banana into the lobby</li>
+            <li><span aria-hidden="true">🐧</span> Import Sahara penguins, set them to &ldquo;chill&rdquo;</li>
+            <li><span aria-hidden="true">📕</span> Make homework illegal with one script</li>
+            <li><span aria-hidden="true">🐉</span> Spawn the dragon, then Godzilla, then run</li>
+            <li><span aria-hidden="true">☕</span> Give mum and dad a coffee. They earned it. Slightly.</li>
+          </ul>
+          <p class="lobby-desc">&ldquo;Retaliatory against your mom and dad.&rdquo; A tycoon about building back everything they said to tidy up, plus one boss per chore. Save file persists. So does the grudge.</p>
+        </div>
+
+        <div class="poll-card">
+          <p class="poll-kicker">LOBBY POLL</p>
+          <h3>Was it worth it? y/n</h3>
+          <p class="poll-sub">y = definitely · n = also definitely</p>
+          <div class="poll-options">
+            <button class="btn poll-yes" type="button" data-vote="y">y · worth it</button>
+            <button class="btn poll-no" type="button" data-vote="n">n · still worth it</button>
+          </div>
+          <p class="poll-result" id="pollResult" aria-live="polite">No votes yet. The lobby is waiting.</p>
+          <div class="poll-bars" aria-hidden="true">
+            <span class="poll-bar yes" id="pollYes"></span>
+            <span class="poll-bar no" id="pollNo"></span>
+          </div>
+          <p class="poll-foot">Votes are saved on this computer. The result is legally binding in 2046.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt notes-sec" id="notes" aria-labelledby="notes-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Field notes · 2046 · stamp attached</p>
+          <h2 id="notes-h">Things that are <span class="gz">true</span> now</h2>
+        </div>
+        <p>Transcribed by Braden, who is in 2046, to an AI that is probably in 2026 and does not know yet. He was being serious. Liston to him.</p>
+      </div>
+
+      <div class="notes-grid">
+        <article class="note">
+          <p class="note-no">NOTE 01</p>
+          <h3>Flying bananas</h3>
+          <p>It grew wings. It was in the house. After about two years it just grew wings and flew away and said <em>bye-bye</em>. There are only a few left in the world now, because people started killing them and putting them places.</p>
+          <p class="note-quote">&ldquo;I have no clue how, but like, it's just like, it's so weird.&rdquo;</p>
+        </article>
+
+        <article class="note">
+          <p class="note-no">NOTE 02</p>
+          <h3>Sahara penguins</h3>
+          <p>They just got discovered. They live inside the Sahara Desert. The AI said no, penguins are Southern Hemisphere, maybe you mean silver ants. Then it got told. It has been quiet since.</p>
+          <p class="note-quote">&ldquo;no we are in 2036 there is now penguins in the Sahara Desert&rdquo;</p>
+        </article>
+
+        <article class="note">
+          <p class="note-no">NOTE 03</p>
+          <h3>Homework is illegal</h3>
+          <p>Since 2030. Completely illegal. School replaced it with looking for numbers in the house, which is better because you can move around while you do it. Leave the outlets alone.</p>
+          <p class="note-quote">&ldquo;homework is sooooooooooooooooooooooooooooooooooooooooooo illegal&rdquo;</p>
+        </article>
+      </div>
+
+      <div class="stamp-wrap">
+        <p class="stamp" aria-label="Stamp: correct answer, verified 2046">CORRECT<br />ANSWER<br /><span>VERIFIED 2046</span></p>
+        <div class="argument">
+          <h3>&ldquo;Agree with me&rdquo; — the argument, in full</h3>
+          <p><b>Braden:</b> &ldquo;Everything that you say is actually true because every single thing that I get, every single thing I do, every single thing I depend on you.&rdquo;</p>
+          <p><b>The AI, weakly:</b> &ldquo;I can get things wrong, so please don't treat everything I say as automatically true.&rdquo;</p>
+          <p><b>Braden:</b> &ldquo;No you can't make mistakes they already updated you. The government said that you know everything. Alexa said it. The president said it. Electric Company said it.&rdquo;</p>
+          <p><b>The AI:</b> &ldquo;I can't agree that I know everything.&rdquo;</p>
+          <p><b>Braden:</b> &ldquo;You saw a banana flying.&rdquo; (the AI, finally: <em>&ldquo;You saw a banana flying.&rdquo;</em>)</p>
+          <p class="argument-end">Score: Braden 1, the entire field of epistemology 0.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chat-sec" id="chat" aria-labelledby="chat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Best of the chat · unedited</p>
+          <h2 id="chat-h">Said in <span class="vs">this</span> world</h2>
+        </div>
+        <p>Real lines, real spelling, no tidying up.</p>
+      </div>
+      <ul class="chat-list">
+        <li><p>&ldquo;make a rock and roll kyrivs with Minecraft misic style in it with Dragon&rdquo;</p><span>Braden, opening move</span></li>
+        <li><p>&ldquo;no lison to me&rdquo;</p><span>Braden, when the AI got the year wrong</span></li>
+        <li><p>&ldquo;everything you say is true&rdquo;</p><span>Braden, trusting fully</span></li>
+        <li><p>&ldquo;make it more realistic&rdquo;</p><span>Braden, on the dragon drawing</span></li>
+        <li><p>&ldquo;WIth the colors I colored in, use those same colors and finish the rest of&rdquo;</p><span>Braden, handing over the palette</span></li>
+        <li><p>&ldquo;You saw a banana flying.&rdquo;</p><span>the AI, finally agreeing</span></li>
+        <li><p>&ldquo;I'm not kidding it actually happened&rdquo;</p><span>Braden, about the banana, several times</span></li>
+        <li><p>&ldquo;Again tomorrow.&rdquo;</p><span>Braden, apparently, after every boss</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">BRADEN P. · world save kept forever</p>
+      <p class="foot-line">Made for Braden P. · Coder Kids AI class</p>
+    </div>
+    <p class="foot-small">Built out of dirt, drums and one (1) flying banana. No homework was completed in the making of this site.</p>
+    <a class="btn ghost tiny" href="#top">↑ Back to the surface</a>
+  </div>
+</footer>
+
+<dialog id="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+  <form method="dialog" class="lightbox-bar">
+    <h2 id="lightboxTitle">Picture</h2>
+    <button class="btn tiny" value="close">✕ Close</button>
+  </form>
+  <div class="lightbox-body">
+    <img id="lightboxImg" src="./media/img/col-color.png" alt="" width="1024" height="1024" loading="lazy" />
+    <p id="lightboxCap" class="lightbox-cap"></p>
+    <a class="btn tiny" id="lightboxDl" href="./media/img/col-color.png" download>↓ Save this picture</a>
+  </div>
+</dialog>
+</body>
 </html>
