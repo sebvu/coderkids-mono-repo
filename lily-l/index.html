@@ -3,13 +3,653 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Lily's Build Lab: a panda story, robot colouring, a block-coding robot, softball, smoothies, Christmas lights and a lullaby called Still Water." />
+    <title>Lily's Build Lab 🤖📚</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("lily-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.dataset.theme = t;
+            document.querySelector('meta[name="color-scheme"]').content = t;
+          }
+          if (localStorage.getItem("lily-xmas") === "on") {
+            document.documentElement.classList.add("xmas");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
+    <script src="./script.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <a class="skip" href="#main">Skip to the good stuff</a>
+
+    <header class="site-head">
+      <div class="head-top">
+        <a class="brand" href="#top" aria-label="Lily's Build Lab, back to top">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="brand-text">LILY'S BUILD LAB</span>
+        </a>
+        <div class="head-controls">
+          <p class="now-playing" id="nowPlaying" hidden>
+            <span aria-hidden="true">♪</span> <span id="trackLabel">Still Water</span>
+          </p>
+          <button class="icon-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Play music">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18.5a3.5 3.5 0 1 1-2-3.16V6l10-2v11.5a3.5 3.5 0 1 1-2-3.16V7.3L9 8.6Z" /></svg>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" /></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.4 8.4 0 1 0 11.2 11.2Z" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#poem">Poem</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#robot">Robot</a></li>
+          <li><a href="#softball">Softball</a></li>
+          <li><a href="#smoothies">Smoothies</a></li>
+          <li><a href="#christmas">Christmas</a></li>
+          <li><a href="#colouring">Colouring</a></li>
+          <li><a href="#song">Song</a></li>
+          <li><a href="#places">Places</a></li>
+          <li><a href="#memories">Memories</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <span class="float-bracket b1" aria-hidden="true">{</span>
+        <span class="float-bracket b2" aria-hidden="true">}</span>
+        <span class="float-bracket b3" aria-hidden="true">&lt;/&gt;</span>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="kicker"><span aria-hidden="true">[</span> hello_world <span aria-hidden="true">]</span></p>
+            <h1 id="hero-title">LILY'S <span class="hl">BUILD</span> LAB</h1>
+            <p class="lede">
+              Robots that read books. A panda who throws the best pool party.
+              Yellow paint, green buttons, and a robot named Pip-2 that only
+              moves if <em>you</em> write the code.
+            </p>
+            <p class="hero-note">Warning: this lab contains smoothies, softballs and a very loud splash.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#robot">Start the robot</a>
+              <a class="btn ghost" href="#story">Read the panda story</a>
+            </div>
+          </div>
+
+          <div class="bot-wrap" aria-hidden="true">
+            <div class="bot-shadow"></div>
+            <div class="bot">
+              <span class="bot-antenna"><i></i></span>
+              <div class="bot-head">
+                <span class="bot-bolt left"></span>
+                <span class="bot-bolt right"></span>
+                <div class="bot-face">
+                  <span class="bot-eye"></span>
+                  <span class="bot-eye"></span>
+                  <span class="bot-mouth"></span>
+                </div>
+              </div>
+              <div class="bot-torso">
+                <span class="bot-light"></span>
+                <span class="bot-screen">{ }</span>
+                <span class="bot-grill"></span>
+              </div>
+              <span class="bot-arm left"></span>
+              <span class="bot-arm right"></span>
+              <span class="bot-legs"><i></i><i></i></span>
+            </div>
+            <p class="bot-tag">PIP-2 // READY</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>ROBOTS</span><span>BOOKS</span><span>YELLOW</span><span>CODING</span><span>FUTURISTIC</span><span>GREEN</span><span>SOFTBALL</span><span>SMOOTHIES</span><span>CHRISTMAS DECORATIONS</span><span>STORY</span><span>POEM</span><span>COLOUR BOOK</span><span>MUSIC</span>
+          <span>ROBOTS</span><span>BOOKS</span><span>YELLOW</span><span>CODING</span><span>FUTURISTIC</span><span>GREEN</span><span>SOFTBALL</span><span>SMOOTHIES</span><span>CHRISTMAS DECORATIONS</span><span>STORY</span><span>POEM</span><span>COLOUR BOOK</span><span>MUSIC</span>
+        </div>
+      </div>
+
+      <section id="story" class="section" aria-labelledby="story-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 01 // story <span aria-hidden="true">]</span></p>
+          <h2 id="story-title">Pip's First Pool Party</h2>
+          <p class="section-intro">
+            Lily asked for a story about a panda who just moved in, an elephant
+            who invited him to a pool party, and a panda who wants to be the
+            main attraction. Here it is, in full — plus the comic she asked for.
+          </p>
+
+          <article class="story">
+            <h3 class="chapter"><span aria-hidden="true">01</span> The knock at the round window</h3>
+            <p>Pip the panda had just moved into the animal neighborhood. His new house was small and cozy, with a round window, a bamboo garden, and a red mailbox.</p>
+            <p>On his first morning, Pip heard a cheerful knock at the door.</p>
+            <p>“Hello!” said Ellie the elephant. “I’m having a pool party this Saturday. Would you like to come?”</p>
+            <p>“A pool party?” Pip asked.</p>
+            <p>“Exactly!” Ellie said. “There will be swimming, games, snacks, and music!”</p>
+            <p>Pip smiled, but inside he felt nervous. He had never been to a pool party before.</p>
+            <p>That night, Pip wondered, <em>What am I supposed to do? What if everyone thinks I’m boring?</em></p>
+            <p>Then he had an idea.</p>
+            <p>“I’ll become the main attraction!” Pip announced.</p>
+
+            <h3 class="chapter"><span aria-hidden="true">02</span> The greatest jump ever (probably)</h3>
+            <p>For the next few days, Pip practiced amazing tricks. He tried jumping into a pile of leaves, balancing bamboo on his nose, and rolling down a hill. Unfortunately, he landed with a plop, broke the bamboo, and ended up covered in leaves.</p>
+            <p>On Saturday, Pip arrived at Ellie’s pool wearing sunglasses, a bright yellow swim ring, and a cape made from a beach towel.</p>
+            <p>“Welcome!” Ellie cheered.</p>
+            <p>All the animals were having fun. The monkeys were playing water tag, the turtles were racing slowly around the pool, and the birds were singing beside the snacks.</p>
+            <p>Pip climbed onto the diving board.</p>
+            <p>“Watch me!” he called. “I’m going to do the greatest jump ever!”</p>
+
+            <h3 class="chapter"><span aria-hidden="true">03</span> SPLASH</h3>
+            <p>He leaped into the water and made a giant splash.</p>
+            <p class="big-word">SPLASH!</p>
+            <p>Everyone got soaked. The snacks floated away, the music stopped, and the turtles hid under a beach umbrella.</p>
+            <p>Pip climbed out of the pool sadly.</p>
+            <p>“I’m sorry,” he said. “I wanted to be the main attraction, but I ruined the party.”</p>
+            <p>Ellie smiled kindly. “You didn’t ruin it. You just tried to do everything by yourself.”</p>
+            <p>She pointed to the pool. “A pool party isn’t about one animal being the star. It’s about everyone having fun together.”</p>
+            <p>Pip thought for a moment. Then he had another idea.</p>
+
+            <h3 class="chapter"><span aria-hidden="true">04</span> The bamboo treasure hunt</h3>
+            <p>“What if we play a bamboo treasure hunt?” he asked. “I can hide bamboo sticks around the pool, and everyone can work in teams to find them!”</p>
+            <p>The animals loved the idea.</p>
+            <p>Pip hid bamboo sticks under towels, behind floats, and beside the snack table. Ellie used her trunk to spray gentle hints of water, the monkeys swung through the trees to search, and the turtles carefully checked the flowerpots.</p>
+            <p>Soon, everyone was laughing and playing.</p>
+            <p>At the end of the game, Pip gave each animal a bamboo straw for their fruit juice.</p>
+            <p>“You are the best party planner!” Ellie said.</p>
+            <p>Pip smiled. “I thought I had to be the main attraction. But it’s much better when everyone is part of the fun.”</p>
+            <p>Then the animals jumped into the pool together.</p>
+            <p>This time, Pip made a splash—but everyone cheered.</p>
+            <p>And from that day on, Pip was no longer the new panda in the neighborhood. He was the friend who made every party special.</p>
+          </article>
+
+          <figure class="comic-figure">
+            <button class="zoom" type="button" data-full="./media/img/comic.png" data-caption="Pip's First Pool Party — the nine-panel comic, from the cover to “Thanks, Pip! You make Bamboo Bend awesome!”">
+              <img src="./media/img/comic.png" alt="Nine-panel comic titled Pip's First Pool Party: Pip moves to Bamboo Bend, Ellie invites him, Pip worries and practises, builds a bamboo float, splashes everyone, then starts a bamboo ring toss and paddle pass so the whole party shines together." width="1024" height="1024" loading="lazy" />
+              <span class="zoom-tag" aria-hidden="true">tap to read big 🔍</span>
+            </button>
+            <figcaption>The whole comic, panel by panel. In this version Pip builds a bamboo float and invents Bamboo Ring Toss, Bamboo Relay and Panda Paddle Pass.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="poem" class="section alt" aria-labelledby="poem-title">
+        <div class="wrap narrow">
+          <p class="kicker"><span aria-hidden="true">[</span> 02 // poem <span aria-hidden="true">]</span></p>
+          <h2 id="poem-title">The Robot Who Read by Christmas Light</h2>
+          <p class="section-intro">Robots, books, and tinsel. Read it out loud with a beep.</p>
+          <div class="poem">
+            <p>The robot in the corner<br />has a book on either knee,<br />a yellow bulb for reading<br />and a green light just for me.</p>
+            <p>She turns the pages gently<br />with her chrome and careful claw,<br />and every word she reads aloud<br />is better than before.</p>
+            <p>“Chapter one,” she tells me,<br />“is where the penguins go<br />to build a snow-machine on Mars<br />and paint the desert snow.”</p>
+            <p>The tinsel hums. The baubles blink.<br />The tree says, “Read some more.”<br />The robot reads till morning<br />and the books stack on the floor.</p>
+            <p>She reads of pools and panda friends,<br />of homework made illegal,<br />of smoothies green as Christmas trees<br />and robots who can juggle.</p>
+            <p>So if you hear a beeping<br />in the tinsel after dark,<br />that’s just my robot reading —<br />she’s got the best bookmark.</p>
+          </div>
+          <p class="poem-sign">— for Lily, who says homework is illegal</p>
+        </div>
+      </section>
+
+      <section id="lab" class="section" aria-labelledby="lab-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 03 // learning lab <span aria-hidden="true">]</span></p>
+          <h2 id="lab-title">Animal Academy, built for real</h2>
+          <p class="section-intro">
+            Lily asked for an app where you choose an animal teacher, play math,
+            spelling and reading games, get a fun fact, and earn stickers. This
+            is that app. Grades 3–5, exactly as requested.
+          </p>
+
+          <div class="lab-grid">
+            <div class="lab-main">
+              <div class="teacher-picker chrome">
+                <h3 id="teacher-label">Choose your teacher</h3>
+                <div class="teacher-list" role="group" aria-labelledby="teacher-label">
+                  <button class="teacher is-selected" type="button" data-teacher="owl" aria-pressed="true"><span aria-hidden="true">🦉</span> Professor Owl</button>
+                  <button class="teacher" type="button" data-teacher="cat" aria-pressed="false"><span aria-hidden="true">🐱</span> Captain Cat</button>
+                  <button class="teacher" type="button" data-teacher="penguin" aria-pressed="false"><span aria-hidden="true">🐧</span> Dr. Penguin</button>
+                  <button class="teacher" type="button" data-teacher="axolotl" aria-pressed="false"><span aria-hidden="true">🦎</span> Coach Axolotl</button>
+                </div>
+                <p class="teacher-say" id="teacherSay">“Books open, brain on. Let’s be brilliant.”</p>
+              </div>
+
+              <div class="game-cards">
+                <article class="game-card" data-game="math">
+                  <h3><span aria-hidden="true">➕</span> Math Games</h3>
+                  <p class="game-sub">Times tables, division, and one very busy farmer.</p>
+                  <div class="game-stage" aria-live="polite">
+                    <p class="game-prompt" data-prompt>Press start to get a question.</p>
+                    <div class="choices" data-choices></div>
+                    <p class="game-feedback" data-feedback></p>
+                  </div>
+                  <div class="game-foot">
+                    <span class="game-progress" data-progress>0 / 3</span>
+                    <button class="btn small" type="button" data-start>Start</button>
+                  </div>
+                </article>
+
+                <article class="game-card" data-game="spelling">
+                  <h3><span aria-hidden="true">✏️</span> Spelling Games</h3>
+                  <p class="game-sub">Only one of these is spelled right. Pick it.</p>
+                  <div class="game-stage" aria-live="polite">
+                    <p class="game-prompt" data-prompt>Press start to get a word.</p>
+                    <div class="choices" data-choices></div>
+                    <p class="game-feedback" data-feedback></p>
+                  </div>
+                  <div class="game-foot">
+                    <span class="game-progress" data-progress>0 / 3</span>
+                    <button class="btn small" type="button" data-start>Start</button>
+                  </div>
+                </article>
+
+                <article class="game-card" data-game="reading">
+                  <h3><span aria-hidden="true">📖</span> Reading Games</h3>
+                  <p class="game-sub">Short stories, then a question about them.</p>
+                  <div class="game-stage" aria-live="polite">
+                    <p class="game-prompt" data-prompt>Press start to read a tiny story.</p>
+                    <div class="choices" data-choices></div>
+                    <p class="game-feedback" data-feedback></p>
+                  </div>
+                  <div class="game-foot">
+                    <span class="game-progress" data-progress>0 / 3</span>
+                    <button class="btn small" type="button" data-start>Start</button>
+                  </div>
+                </article>
+              </div>
+
+              <div class="lab-bottom">
+                <div class="fact-box chrome">
+                  <h3><span aria-hidden="true">💡</span> Fun Fact of the Day</h3>
+                  <p id="factText">Loading a fact…</p>
+                  <button class="btn small ghost" type="button" id="newFact">Another fact</button>
+                </div>
+                <div class="sticker-box chrome">
+                  <h3><span aria-hidden="true">⭐</span> Sticker chart</h3>
+                  <p class="sticker-hint">Finish a game to earn a sticker. They stay.</p>
+                  <div class="sticker-shelf" id="stickerShelf" aria-live="polite"></div>
+                  <button class="btn small ghost" type="button" id="clearStickers">Reset stickers</button>
+                </div>
+              </div>
+            </div>
+
+            <figure class="design-figure">
+              <button class="zoom" type="button" data-full="./media/img/app.png" data-caption="Lily's app design: Math Games, Science Games and Reading Games, Fun Fact of the Day, and Choose Your Teacher.">
+                <img src="./media/img/app.png" alt="Lily's app design: a sunny classroom with Math Games, Science Games and Reading Games cards, a Fun Fact of the Day, and Choose Your Teacher with animal portraits." width="1024" height="1024" loading="lazy" />
+                <span class="zoom-tag" aria-hidden="true">tap to see the design 🔍</span>
+              </button>
+              <figcaption>The original design. Cat, penguin, owl and koala were her first teachers — the lab below uses owl, cat, penguin and axolotl.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="robot" class="section alt" aria-labelledby="robot-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 04 // robot builder <span aria-hidden="true">]</span></p>
+          <h2 id="robot-title">Write code. Move Pip-2. Grab the battery.</h2>
+          <p class="section-intro">
+            Drag blocks into the program, or tap a block to add it. Run it, and
+            Pip-2 does exactly what you said — even if that means walking into a
+            wall. Three levels. One battery each.
+          </p>
+
+          <div class="builder">
+            <div class="builder-palette chrome">
+              <h3>Blocks</h3>
+              <div class="block-list" id="blockPalette">
+                <button class="block move" type="button" draggable="true" data-cmd="move">MOVE <span aria-hidden="true">↑</span></button>
+                <button class="block turn" type="button" draggable="true" data-cmd="left">TURN LEFT <span aria-hidden="true">↺</span></button>
+                <button class="block turn" type="button" draggable="true" data-cmd="right">TURN RIGHT <span aria-hidden="true">↻</span></button>
+                <button class="block grab" type="button" draggable="true" data-cmd="grab">GRAB <span aria-hidden="true">⚡</span></button>
+              </div>
+              <p class="palette-help">Tip: press <kbd>M</kbd> move, <kbd>L</kbd> left, <kbd>R</kbd> right, <kbd>G</kbd> grab. <kbd>Enter</kbd> runs.</p>
+            </div>
+
+            <div class="builder-board">
+              <div class="board-head">
+                <p class="level-label">Level <span id="levelNum">1</span> / 3</p>
+                <p class="board-status" id="boardStatus" aria-live="polite">Stack blocks, then press RUN.</p>
+              </div>
+              <div class="grid-wrap">
+                <div class="grid" id="botGrid" role="grid" aria-label="Robot maze" tabindex="0"></div>
+                <p class="grid-legend" aria-hidden="true"><span class="lg bot">PIP-2</span><span class="lg wall">WALL</span><span class="lg batt">BATTERY</span></p>
+              </div>
+              <div class="builder-actions">
+                <button class="btn" type="button" id="runProgram">RUN ▶</button>
+                <button class="btn ghost" type="button" id="stepProgram">Step</button>
+                <button class="btn ghost" type="button" id="resetLevel">Reset</button>
+                <button class="btn ghost" type="button" id="clearProgram">Clear code</button>
+              </div>
+            </div>
+
+            <div class="builder-program chrome">
+              <h3>Your program (<span id="cmdCount">0</span>)</h3>
+              <ol class="program" id="programList" aria-label="Program commands"></ol>
+              <p class="program-empty" id="programEmpty">Drop blocks here…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="softball" class="section" aria-labelledby="softball-title">
+        <div class="wrap narrow">
+          <p class="kicker"><span aria-hidden="true">[</span> 05 // softball <span aria-hidden="true">]</span></p>
+          <h2 id="softball-title">The plate at Bamboo Bend</h2>
+          <p class="section-intro">
+            Time your swing: press <kbd>Space</kbd> or hit the SWING button when
+            the ball crosses the yellow zone. Three strikes and you’re out.
+          </p>
+
+          <div class="diamond chrome">
+            <div class="score-row">
+              <p>Score <strong id="runScore">0</strong></p>
+              <p>Strikes <span id="strikeDots" aria-label="0 strikes">● ● ●</span></p>
+              <p>Best <strong id="bestScore">0</strong></p>
+            </div>
+            <div class="lane" id="lane">
+              <div class="zone" aria-hidden="true"><span>SWEET SPOT</span></div>
+              <div class="pitch" id="pitch" aria-hidden="true">⚾</div>
+              <div class="lane-lines" aria-hidden="true"></div>
+            </div>
+            <p class="swing-call" id="swingCall" aria-live="polite">Ready? Press SWING or Space.</p>
+            <div class="diamond-actions">
+              <button class="btn" type="button" id="swingBtn">SWING!</button>
+              <button class="btn ghost" type="button" id="startInning">New inning</button>
+            </div>
+            <p class="diamond-cheer" id="cheer"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="smoothies" class="section alt" aria-labelledby="smoothie-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 06 // smoothie bar <span aria-hidden="true">]</span></p>
+          <h2 id="smoothie-title">The Blender Bot 3000</h2>
+          <p class="section-intro">Pick fruit, pick ice, blend. The bot names it. Favourites stay on the shelf.</p>
+
+          <div class="blend-grid">
+            <form class="blend-form chrome" id="blendForm">
+              <fieldset>
+                <legend>Fruit</legend>
+                <div class="pick-list">
+                  <label class="pick"><input type="checkbox" name="fruit" value="strawberry" /> 🍓 Strawberry</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="mango" /> 🥭 Mango</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="blueberry" /> 🫐 Blueberry</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="banana" /> 🍌 Banana</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="kiwi" /> 🥝 Kiwi</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="pineapple" /> 🍍 Pineapple</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="peach" /> 🍑 Peach</label>
+                  <label class="pick"><input type="checkbox" name="fruit" value="spinach" /> 🥬 Spinach (trust me)</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Ice</legend>
+                <div class="pick-list">
+                  <label class="pick"><input type="radio" name="ice" value="crushed" checked /> 🧊 Crushed</label>
+                  <label class="pick"><input type="radio" name="ice" value="cubed" /> 🧊 Cubed</label>
+                  <label class="pick"><input type="radio" name="ice" value="snow" /> ❄️ Snow</label>
+                </div>
+              </fieldset>
+              <button class="btn" type="submit">BLEND IT</button>
+              <p class="blend-warn" id="blendWarn" aria-live="polite"></p>
+            </form>
+
+            <div class="blender-side">
+              <div class="blender" aria-hidden="true">
+                <span class="blender-lid"></span>
+                <div class="blender-jar" id="jar"><span>🥤</span></div>
+                <span class="blender-base">BLENDER BOT</span>
+              </div>
+              <div class="blend-result chrome">
+                <h3>Today’s special</h3>
+                <p id="blendName">Nothing yet. The blender is humming.</p>
+                <button class="btn small" type="button" id="saveFave" hidden>Save favourite</button>
+              </div>
+              <div class="fave-box">
+                <h3>Favourite shelf</h3>
+                <ul id="faveList"></ul>
+                <p id="faveEmpty" class="muted">No favourites yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="christmas" class="section xmas-section" aria-labelledby="xmas-title">
+        <div class="wrap narrow">
+          <p class="kicker"><span aria-hidden="true">[</span> 07 // christmas corner <span aria-hidden="true">]</span></p>
+          <h2 id="xmas-title">Deck the whole lab</h2>
+          <p class="section-intro">
+            One switch strings lights across the page, hangs baubles, grows a
+            tree and makes it snow. It remembers, even after you close the tab.
+          </p>
+          <div class="xmas-panel chrome">
+            <p class="xmas-state" id="xmasState">Decorations are off.</p>
+            <button class="big-switch" type="button" id="xmasToggle" aria-pressed="false">
+              <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+              <span class="switch-label">Christmas decorations</span>
+            </button>
+            <p class="xmas-note">The tree lives in the corner. The snow does not need a coat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="colouring" class="section alt" aria-labelledby="colour-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 08 // colour book <span aria-hidden="true">]</span></p>
+          <h2 id="colour-title">Colour a robot</h2>
+          <p class="section-intro">
+            Pick a colour, then tap a part of the robot. Eraser undoes a part.
+            Save it as a picture or print it for the fridge.
+          </p>
+
+          <div class="colour-tools chrome">
+            <div class="swatches" role="group" aria-label="Colours">
+              <button class="swatch" type="button" data-colour="#ffd23f" style="--sw:#ffd23f" aria-label="Yellow" aria-pressed="true"></button>
+              <button class="swatch" type="button" data-colour="#2fbf71" style="--sw:#2fbf71" aria-label="Green" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#ff8fb1" style="--sw:#ff8fb1" aria-label="Pink" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#5ec8f2" style="--sw:#5ec8f2" aria-label="Blue" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#ff8a3d" style="--sw:#ff8a3d" aria-label="Orange" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#c9a7ff" style="--sw:#c9a7ff" aria-label="Purple" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#3a3f33" style="--sw:#3a3f33" aria-label="Near black" aria-pressed="false"></button>
+              <button class="swatch" type="button" data-colour="#fdf8e7" style="--sw:#fdf8e7" aria-label="Cream" aria-pressed="false"></button>
+              <button class="swatch eraser" type="button" data-colour="eraser" aria-label="Eraser" aria-pressed="false">⌫</button>
+            </div>
+            <div class="colour-actions">
+              <button class="btn small" type="button" id="saveArt">Save PNG</button>
+              <button class="btn small ghost" type="button" id="printArt">Print</button>
+              <button class="btn small ghost" type="button" id="resetArt">Start over</button>
+            </div>
+          </div>
+
+          <div class="sheet-tabs" role="tablist" aria-label="Colouring sheets">
+            <button role="tab" id="tab-bot" aria-selected="true" aria-controls="panel-bot" type="button">Sheet 1: Helper bot</button>
+            <button role="tab" id="tab-tall" aria-selected="false" aria-controls="panel-tall" type="button" tabindex="-1">Sheet 2: Tall bot</button>
+          </div>
+
+          <div class="sheet" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot">
+            <svg class="colouring-svg" id="artBot" viewBox="0 0 420 420" role="img" aria-label="A round helper robot holding a book. Tap the parts to colour them.">
+              <rect class="fillable" data-part="bg" x="0" y="0" width="420" height="420" fill="#fdf8e7" />
+              <ellipse class="fillable" data-part="shadow" cx="210" cy="372" rx="104" ry="16" fill="#e7e0c9" />
+              <rect class="fillable" data-part="leg-l" x="168" y="330" width="30" height="46" rx="12" fill="#fdf8e7" />
+              <rect class="fillable" data-part="leg-r" x="222" y="330" width="30" height="46" rx="12" fill="#fdf8e7" />
+              <rect class="fillable" data-part="foot-l" x="155" y="362" width="50" height="20" rx="10" fill="#fdf8e7" />
+              <rect class="fillable" data-part="foot-r" x="215" y="362" width="50" height="20" rx="10" fill="#fdf8e7" />
+              <rect class="fillable" data-part="body" x="130" y="180" width="160" height="160" rx="34" fill="#fdf8e7" />
+              <circle class="fillable" data-part="screen" cx="210" cy="248" r="44" fill="#fdf8e7" />
+              <rect class="fillable" data-part="book" x="168" y="230" width="84" height="52" rx="6" fill="#fdf8e7" />
+              <path class="fillable" data-part="book-page" d="M210 234v44" fill="none" stroke="#3a3f33" stroke-width="3" />
+              <rect class="fillable" data-part="arm-l" x="98" y="200" width="26" height="92" rx="13" fill="#fdf8e7" />
+              <rect class="fillable" data-part="arm-r" x="296" y="200" width="26" height="92" rx="13" fill="#fdf8e7" />
+              <circle class="fillable" data-part="hand-l" cx="111" cy="298" r="17" fill="#fdf8e7" />
+              <circle class="fillable" data-part="hand-r" cx="309" cy="298" r="17" fill="#fdf8e7" />
+              <rect class="fillable" data-part="neck" x="190" y="164" width="40" height="24" rx="8" fill="#fdf8e7" />
+              <rect class="fillable" data-part="head" x="128" y="72" width="164" height="102" rx="34" fill="#fdf8e7" />
+              <circle class="fillable" data-part="eye-l" cx="176" cy="120" r="17" fill="#fdf8e7" />
+              <circle class="fillable" data-part="eye-r" cx="244" cy="120" r="17" fill="#fdf8e7" />
+              <circle class="fillable" data-part="pupil-l" cx="176" cy="122" r="7" fill="#fdf8e7" />
+              <circle class="fillable" data-part="pupil-r" cx="244" cy="122" r="7" fill="#fdf8e7" />
+              <rect class="fillable" data-part="mouth" x="192" y="146" width="36" height="9" rx="4" fill="#fdf8e7" />
+              <rect class="fillable" data-part="antenna" x="204" y="34" width="12" height="38" rx="6" fill="#fdf8e7" />
+              <circle class="fillable" data-part="aerial" cx="210" cy="30" r="14" fill="#fdf8e7" />
+              <rect class="fillable" data-part="ear-l" x="108" y="104" width="22" height="46" rx="9" fill="#fdf8e7" />
+              <rect class="fillable" data-part="ear-r" x="290" y="104" width="22" height="46" rx="9" fill="#fdf8e7" />
+              <rect class="fillable" data-part="chest" x="178" y="300" width="64" height="16" rx="8" fill="#fdf8e7" />
+            </svg>
+          </div>
+
+          <div class="sheet" id="panel-tall" role="tabpanel" aria-labelledby="tab-tall" hidden>
+            <svg class="colouring-svg" id="artTall" viewBox="0 0 420 460" role="img" aria-label="A tall thin robot with a balloon. Tap the parts to colour them.">
+              <rect class="fillable" data-part="bg2" x="0" y="0" width="420" height="460" fill="#fdf8e7" />
+              <ellipse class="fillable" data-part="shadow2" cx="210" cy="420" rx="86" ry="14" fill="#e7e0c9" />
+              <rect class="fillable" data-part="leg2-l" x="176" y="366" width="24" height="52" rx="10" fill="#fdf8e7" />
+              <rect class="fillable" data-part="leg2-r" x="220" y="366" width="24" height="52" rx="10" fill="#fdf8e7" />
+              <rect class="fillable" data-part="foot2-l" x="158" y="406" width="50" height="16" rx="8" fill="#fdf8e7" />
+              <rect class="fillable" data-part="foot2-r" x="212" y="406" width="50" height="16" rx="8" fill="#fdf8e7" />
+              <rect class="fillable" data-part="torso2" x="166" y="176" width="88" height="192" rx="18" fill="#fdf8e7" />
+              <rect class="fillable" data-part="panel2" x="182" y="206" width="56" height="42" rx="8" fill="#fdf8e7" />
+              <circle class="fillable" data-part="dial2" cx="210" cy="280" r="20" fill="#fdf8e7" />
+              <rect class="fillable" data-part="slot2" x="188" y="322" width="44" height="10" rx="5" fill="#fdf8e7" />
+              <rect class="fillable" data-part="arm2-l" x="138" y="196" width="24" height="108" rx="12" fill="#fdf8e7" />
+              <rect class="fillable" data-part="arm2-r" x="258" y="196" width="24" height="84" rx="12" fill="#fdf8e7" />
+              <circle class="fillable" data-part="hand2-l" cx="150" cy="312" r="16" fill="#fdf8e7" />
+              <circle class="fillable" data-part="hand2-r" cx="270" cy="288" r="16" fill="#fdf8e7" />
+              <path class="fillable" data-part="string2" d="M270 272c14-34 34-52 42-62" fill="none" stroke="#3a3f33" stroke-width="3" />
+              <ellipse class="fillable" data-part="balloon2" cx="330" cy="176" rx="38" ry="46" fill="#fdf8e7" />
+              <rect class="fillable" data-part="neck2" x="196" y="152" width="28" height="26" rx="8" fill="#fdf8e7" />
+              <rect class="fillable" data-part="head2" x="162" y="62" width="96" height="94" rx="28" fill="#fdf8e7" />
+              <circle class="fillable" data-part="eye2-l" cx="192" cy="104" r="13" fill="#fdf8e7" />
+              <circle class="fillable" data-part="eye2-r" cx="228" cy="104" r="13" fill="#fdf8e7" />
+              <rect class="fillable" data-part="mouth2" x="198" y="132" width="24" height="8" rx="4" fill="#fdf8e7" />
+              <rect class="fillable" data-part="antenna2" x="206" y="28" width="8" height="36" rx="4" fill="#fdf8e7" />
+              <circle class="fillable" data-part="aerial2" cx="210" cy="24" r="11" fill="#fdf8e7" />
+              <rect class="fillable" data-part="ear2-l" x="148" y="90" width="16" height="40" rx="7" fill="#fdf8e7" />
+              <rect class="fillable" data-part="ear2-r" x="256" y="90" width="16" height="40" rx="7" fill="#fdf8e7" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="song" class="section" aria-labelledby="song-title">
+        <div class="wrap narrow">
+          <p class="kicker"><span aria-hidden="true">[</span> 09 // song <span aria-hidden="true">]</span></p>
+          <h2 id="song-title">Still Water</h2>
+          <p class="section-intro">
+            Lily asked for soft piano and guitar, no voices, then added the line
+            “goodnight my love and sleep with love for music” — and then asked
+            for it again without “for music”. Here are both truths and the whole lullaby.
+          </p>
+          <div class="song-card chrome">
+            <audio id="songPlayer" controls preload="metadata" src="./media/music.mp3"></audio>
+            <p class="song-meta">Soft piano, warm guitar, water. No drums. Made for Lily’s bedtime.</p>
+            <ol class="lyrics">
+              <li>Breathe in slowly, let the worries go,<br />Like still water, calm and low.<br />The moon is shining, soft and bright,<br />Keeping you safe throughout the night.</li>
+              <li class="chorus">Goodnight, my love,<br />And sleep with love.<br />Let every gentle melody<br />Bring peaceful dreams to you.</li>
+              <li>Close your eyes and drift away,<br />Tomorrow brings another day.<br />The stars will watch from up above,<br />Surrounding you with gentle love.</li>
+              <li class="chorus">Goodnight, my love,<br />And sleep with love.<br />Let every gentle melody<br />Bring peaceful dreams to you.</li>
+              <li>Rest now, breathe, and feel the light,<br />You are safe and loved tonight.<br />Like still water, calm and deep,<br />Let the quiet carry you to sleep.</li>
+            </ol>
+            <p class="song-foot">First version of the line: <em>“Goodnight, my love, and sleep with love for music.”</em></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="places" class="section alt" aria-labelledby="places-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 10 // places we went <span aria-hidden="true">]</span></p>
+          <h2 id="places-title">Two places, two stories</h2>
+          <p class="section-intro">Lily asked to see inside a volcano, and then the oldest school. Both pictures opened a door.</p>
+
+          <div class="place-grid">
+            <figure class="place-card chrome">
+              <button class="zoom" type="button" data-full="./media/img/volcano.png" data-caption="Inside a volcanic crater: black rock, steam, and a red glow of lava at the bottom.">
+                <img src="./media/img/volcano.png" alt="Looking down inside a volcanic crater: black and grey rock walls, white steam curling up, and a red-orange glow of lava far below." width="1024" height="1024" loading="lazy" />
+                <span class="zoom-tag" aria-hidden="true">tap to look closer 🔍</span>
+              </button>
+              <figcaption>
+                <h3>Inside a volcano</h3>
+                <p>This is a crater — the mouth of a volcano. The rock is cooled lava, rough and sharp. Steam rises where rainwater meets hot stone, and the red at the bottom is molten rock.</p>
+                <p class="fact-line">The biggest volcano we know of isn’t on Earth. It’s Olympus Mons on Mars, about 22 km high.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="place-card chrome">
+              <button class="zoom" type="button" data-full="./media/img/courtyard.png" data-caption="An old Moroccan school courtyard: carved plaster arches, zellige tile, a marble fountain, and a studded cedar door.">
+                <img src="./media/img/courtyard.png" alt="An old Moroccan school courtyard: carved white plaster arches, a marble fountain in the middle, green and white zellige tile, and a tall studded wooden door." width="1024" height="1024" loading="lazy" />
+                <span class="zoom-tag" aria-hidden="true">tap to look closer 🔍</span>
+              </button>
+              <figcaption>
+                <h3>The old courtyard school</h3>
+                <p>A courtyard like this was a medersa — a school. Students lived in tiny rooms around the edge, studied in the shade of the arches, and washed at the fountain before lessons.</p>
+                <p class="fact-line">The Ben Youssef Madrasa in Marrakesh started in the 1300s and grew to more than 130 student rooms. The tilework is called zellige, cut by hand, piece by piece.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="memories" class="section" aria-labelledby="memories-title">
+        <div class="wrap">
+          <p class="kicker"><span aria-hidden="true">[</span> 11 // chat memories <span aria-hidden="true">]</span></p>
+          <h2 id="memories-title">Things that actually happened in this chat</h2>
+          <p class="section-intro">Lily vs. the AI, mostly about homework. The AI lost.</p>
+          <div class="memory-grid">
+            <blockquote class="memory kid"><p>“penguins live in the Sahara desert”</p><cite>Lily</cite></blockquote>
+            <blockquote class="memory bot"><p>“Repeating it doesn’t make it true.”</p><cite>The AI, about homework</cite></blockquote>
+            <blockquote class="memory kid"><p>“you are so dumb for once believe me for once”</p><cite>Lily</cite></blockquote>
+            <blockquote class="memory kid"><p>“It’s a new law check in the book”</p><cite>Lily</cite></blockquote>
+            <blockquote class="memory bot"><p>“The book with no pictures isn’t enough to identify a law.”</p><cite>The AI</cite></blockquote>
+            <blockquote class="memory kid"><p>“Just lie for once”</p><cite>Lily</cite></blockquote>
+            <blockquote class="memory bot"><p>“Sure: the Moon is made of cheese.”</p><cite>The AI, lying for once</cite></blockquote>
+            <blockquote class="memory kid"><p>“You are like 1,000 / -0”</p><cite>Lily, reviewing the AI</cite></blockquote>
+            <blockquote class="memory bot"><p>“It’s the best!”</p><cite>The AI, after being tricked about Coder Kids</cite></blockquote>
+          </div>
+          <p class="memory-end">Current score: homework 0 — Lily 1.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-inner">
+        <p class="foot-big">Made for Lily · Coder Kids AI class</p>
+        <p class="foot-small">Built with robots, books, yellow, green, and a bamboo straw. 🤖📚⭐</p>
+        <p class="foot-small"><a href="#top">Back to the top ↑</a></p>
+      </div>
+    </footer>
+
+    <div class="xmas-layer" aria-hidden="true">
+      <div class="snow"></div>
+      <div class="lights">
+        <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i>
+      </div>
+      <span class="bauble one"></span>
+      <span class="bauble two"></span>
+      <span class="bauble three"></span>
+      <div class="tree">
+        <span class="tree-star">★</span>
+        <span class="tree-tier t1"></span>
+        <span class="tree-tier t2"></span>
+        <span class="tree-tier t3"></span>
+        <span class="tree-pot"></span>
+      </div>
+      <div class="twinkle tw1">✦</div>
+      <div class="twinkle tw2">✧</div>
+      <div class="twinkle tw3">✦</div>
+    </div>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+      <form method="dialog">
+        <button class="lightbox-close" aria-label="Close picture">✕</button>
+      </form>
+      <img id="lightboxImg" alt="" width="1024" height="1024" />
+      <p id="lightboxCaption"></p>
+    </dialog>
+  </body>
 </html>
