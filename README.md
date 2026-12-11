@@ -12,7 +12,9 @@ this repository contains the vibe-coded websites of all of the kids i am teachin
 ## vercel
 
 the hub is the default app (`coderkids`) and every kid folder is its own project,
-routed under `/<slug>`. group domain: <https://coderkids-chi.vercel.app>.
+routed under `/<slug>`. the hub is live at <https://coderkids-chi.vercel.app>; the
+group still needs one interactive step because the hobby plan caps a group at 2 projects
+and this one has 15, so creation asks to raise the limit.
 
 deploy one site:
 

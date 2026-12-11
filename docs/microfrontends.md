@@ -28,8 +28,9 @@ default app (`coderkids`). Only the default app needs the file.
 
 ## Production
 
-- Group domain (after the group exists): `https://coderkids-chi.vercel.app`
+- Hub (default app, works today): `https://coderkids-chi.vercel.app`
 - Each app also answers on its own `https://coderkids-<slug>.vercel.app`.
+- The group gets its own domain when it is created (`vercel microfrontends inspect-group --group coderkids` shows it). Paths like `/anna-b/` only resolve on the group domain; on the hub domain they 404 until then.
 
 ## Why no asset prefix
 
@@ -72,7 +73,11 @@ Ports per app live in `microfrontends.json` (`development.local`).
 4. Add `@vercel/microfrontends` to the project list in the group (`vercel microfrontends add-to-group` from the app folder).
 5. Add the card to the hub `index.html`.
 
-## Pending
+## Pending: the group
 
 The group itself still has to be created interactively — creating it touches billing and
-the CLI refuses `--non-interactive`. See the README.
+the CLI refuses `--non-interactive`.
+
+The hobby team allows **2 projects per group**. This group has 15, so creation shows an
+upgrade/add-on confirmation for a higher limit. Run
+`npx vercel microfrontends create-group` (or `npm run group`) in the repo root and confirm.
