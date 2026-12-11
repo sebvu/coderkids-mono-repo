@@ -163,11 +163,11 @@ h1, h2, h3, h4 { line-height: 0.98; margin: 0 0 0.4em; }
 .ctl:active { transform: translate(2px, 2px); box-shadow: none; }
 
 .now-playing {
+  white-space: nowrap;
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 800;
-  max-width: 9ch;
   line-height: 1.15;
 }
 
@@ -206,7 +206,6 @@ h1 .stroke {
   color: var(--banana);
   -webkit-text-stroke: 3px var(--ink);
   paint-order: stroke fill;
-  text-stroke: 3px var(--ink);
 }
 
 .lede { max-width: 46ch; font-weight: 600; }
@@ -694,11 +693,14 @@ dialog p { font-size: 0.82rem; padding: 8px 12px; margin: 0; border-top: 1px sol
 
 /* ---------- responsive ---------- */
 
+@media (max-width: 1100px) {
+  .now-playing { display: none; }
+}
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
   .hero-fig { order: -1; max-width: 460px; }
   h1 { font-size: clamp(2.9rem, 13vw, 5rem); }
-  .now-playing { display: none; }
   .nav { order: 3; flex-basis: 100%; }
 }
 
