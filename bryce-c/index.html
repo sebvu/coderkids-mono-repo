@@ -1,15 +1,522 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("bryce.theme");
+      document.documentElement.dataset.theme = saved ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+<title>Chicken Nugget: Coma Runner · Bryce C.</title>
+<meta name="description" content="Chicken Nugget the banana goose gets sucked into a black hole, dreams his way home at light speed, then saves the galaxy. Story, banana-alligator game, country songs, coloring sheets and the official Homework Is Illegal department." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b1c'/%3E%3Cpath d='M16 5c5 0 7 4 7 9 0 6-4 12-7 12S9 20 9 14c0-5 2-9 7-9Z' fill='%23ffd93d'/%3E%3Cpath d='M16 5c2 0 3 1 4 3' stroke='%237a4a00' stroke-width='2' fill='none'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23111'/%3E%3Cpath d='M16 17l5 2-5 2Z' fill='%23ff8c1a'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+
+<div class="stars" aria-hidden="true"></div>
+<div class="crt" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Chicken Nugget: Coma Runner, back to top">
+      <span class="brand-mark" aria-hidden="true">🚀</span>
+      <span>Chicken&nbsp;Nugget<small>COMA RUNNER</small></span>
+    </a>
+    <nav class="head-nav" aria-label="Sections">
+      <a href="#story">Story</a>
+      <a href="#game">Game</a>
+      <a href="#songs">Songs</a>
+      <a href="#coloring">Coloring</a>
+      <a href="#gov">Government</a>
+      <a href="#names">Names</a>
+      <a href="#memories">Chat</a>
+    </nav>
+    <div class="head-tools">
+      <button class="tool" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span class="ico" id="themeIcon" aria-hidden="true">☀️</span><span class="tool-label" id="themeLabel">Light</span>
+      </button>
+      <button class="tool" id="musicBtn" type="button" aria-pressed="false" aria-label="Play the Banana Rocket Ride music">
+        <span class="ico" aria-hidden="true">♪</span><span class="tool-label" id="musicLabel">Music off</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Featherfall, Texas · Year 2046</p>
+        <h1 id="heroTitle">CHICKEN NUGGET:<br /><span>COMA RUNNER</span></h1>
+        <p class="lede">A banana goose. A homemade rocket. One enormous black hole. He fell into a coma, dreamed of home, and hit <b>LIGHT SPEED</b>.</p>
+        <div class="hero-actions">
+          <a class="btn big" href="#story">📖 Read the story</a>
+          <a class="btn big ghost" href="#game">🐊 Fight the banana alligators</a>
+        </div>
+        <ul class="hero-stats" aria-label="Site facts">
+          <li><b>9</b> story pictures</li>
+          <li><b>1</b> galaxy saved</li>
+          <li><b>0%</b> homework allowed</li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <img src="./media/img/story9.png" width="1024" height="1024" alt="Armored banana goose Chicken Nugget holds a glowing staff in front of a giant black hole, with spaceships and lightning all around." fetchpriority="high" />
+        <figcaption>Not cute. Saving the galaxy anyway.</figcaption>
+      </figure>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+  </section>
+
+  <section id="story" aria-labelledby="storyTitle" class="band">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Chapter book · written by Bryce</p>
+        <h2 id="storyTitle">The Story of Chicken Nugget</h2>
+        <p class="sub">Bryce's prompt: “a banana goose named chicken nugget that loved space so he built a spaceship and got sucked in a black hole and he's in this coma and he's trying to get back home and he used light speed out of the black hole.”</p>
+      </header>
+
+      <article class="story" id="storyBody">
+        <section class="chapter" aria-labelledby="ch1">
+          <p class="ch-num" aria-hidden="true">01</p>
+          <h3 id="ch1">The goose who looked at the stars</h3>
+          <p>Once upon a time, in the sunny town of Featherfall, there lived a very unusual goose.</p>
+          <p>His name was Chicken Nugget, and he was bright yellow—just like a banana.</p>
+          <p>But Chicken Nugget was different from the other geese. While they loved swimming in the pond and chasing breadcrumbs, Chicken Nugget loved looking up at the stars.</p>
+          <p>“I wonder what’s out there,” he said every night.</p>
+          <p>He dreamed of visiting the Moon, zooming past planets, and meeting friendly aliens.</p>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch2">
+          <p class="ch-num" aria-hidden="true">02</p>
+          <h3 id="ch2">The Banana Rocket</h3>
+          <p>So one morning, Chicken Nugget decided to build a spaceship.</p>
+          <p>He gathered pots, pans, bicycle wheels, old radios, and a giant banana-shaped engine. After many weeks of hammering and tightening bolts, his spaceship was finally ready.</p>
+          <p>He painted its name on the side:</p>
+          <p class="shout">THE BANANA ROCKET</p>
+          <p>“Goodbye, family!” Chicken Nugget called as he climbed inside.</p>
+          <p>“Be careful!” his family shouted.</p>
+          <p>Chicken Nugget pressed the launch button.</p>
+          <p>“Three… two… one… HONK!”</p>
+          <figure class="story-fig">
+            <button type="button" class="zoom" data-lightbox="./media/img/story3.png" data-caption="Chicken Nugget builds The Banana Rocket out of pots, pans and a bicycle wheel.">
+              <img src="./media/img/story3.png" width="1024" height="1024" alt="A cheerful banana goose holds a wrench beside a half-built yellow banana-shaped rocket in a sunny backyard full of pots and tools." loading="lazy" />
+            </button>
+            <figcaption>Pots, pans, a spoke wheel, and one giant banana engine.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch3">
+          <p class="ch-num" aria-hidden="true">03</p>
+          <h3 id="ch3">The black hole</h3>
+          <p>The Banana Rocket blasted into space. Chicken Nugget flew past the Moon, zoomed between sparkling asteroids, and waved at a planet covered in purple clouds.</p>
+          <p>But suddenly, a huge swirling black hole appeared in front of him.</p>
+          <p>“Oh, feathers!” cried Chicken Nugget.</p>
+          <p>The black hole pulled The Banana Rocket closer and closer.</p>
+          <p>“No, no, no!”</p>
+          <p class="shout">WHOOSH!</p>
+          <p>The spaceship was sucked into the black hole.</p>
+          <figure class="story-fig">
+            <button type="button" class="zoom" data-lightbox="./media/img/story6.png" data-caption="The long-necked space goose stares down the black hole.">
+              <img src="./media/img/story6.png" width="1024" height="1024" alt="A terrifying long-necked banana goose screams in a dark spaceship corridor while a huge fiery black hole spins outside." loading="lazy" />
+            </button>
+            <figcaption>“Scarier. Scarier.” — Bryce, two prompts in a row.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch4">
+          <p class="ch-num" aria-hidden="true">04</p>
+          <h3 id="ch4">The coma dream</h3>
+          <p>Inside, everything became dark and quiet. Chicken Nugget fell into a deep coma. While he slept, he dreamed of his family waiting for him at home.</p>
+          <p>“We miss you,” they whispered.</p>
+          <p>Chicken Nugget floated through his dreams, searching for a way back.</p>
+          <p>Then he saw a tiny glowing star.</p>
+          <p>“Follow the light,” said the star. “Your love for home will guide you.”</p>
+          <div class="fig-row">
+            <figure class="story-fig">
+              <button type="button" class="zoom" data-lightbox="./media/img/story8.png" data-caption="Chicken Nugget dreams inside a banana-shaped bed.">
+                <img src="./media/img/story8.png" width="1024" height="1024" alt="A cute baby banana goose sleeps in a banana-shaped rocket bed under starry blankets, with dream bubbles of planets, family and a rocket." loading="lazy" />
+              </button>
+              <figcaption>The dream gets cuter. It still hurts.</figcaption>
+            </figure>
+            <figure class="story-fig">
+              <button type="button" class="zoom" data-lightbox="./media/img/story2.png" data-caption="The family dream bubble floats above the coma bed.">
+                <img src="./media/img/story2.png" width="1024" height="1024" alt="Chicken Nugget lies in a glass helmet and blue blanket dreaming of his family in a glowing cloud bubble while a black hole turns nearby." loading="lazy" />
+              </button>
+              <figcaption>His family is right there in the bubble.</figcaption>
+            </figure>
+          </div>
+          <figure class="story-fig wide">
+            <button type="button" class="zoom" data-lightbox="./media/img/story1.png" data-caption="A whole family dream, and a black hole outside the window.">
+              <img src="./media/img/story1.png" width="1024" height="1024" alt="Chicken Nugget sleeps in a rocket bed while a golden dream shows him reuniting with his goose family, a black hole spinning in the dark sky." loading="lazy" />
+            </button>
+            <figcaption>Remembering home is the whole engine.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch5">
+          <p class="ch-num" aria-hidden="true">05</p>
+          <h3 id="ch5">DO NOT PRESS</h3>
+          <p>Chicken Nugget opened his eyes. The Banana Rocket was damaged, but its engine still worked.</p>
+          <p>He repaired the controls with a shoelace, a moon rock, and a mysterious red button.</p>
+          <p>On the button were the words:</p>
+          <p class="shout">LIGHT SPEED — USE ONLY IN AN EMERGENCY</p>
+          <p>Chicken Nugget took a deep breath.</p>
+          <p>“This is definitely an emergency.”</p>
+          <p>He pressed the button.</p>
+          <div class="fig-row">
+            <figure class="story-fig">
+              <button type="button" class="zoom" data-lightbox="./media/img/story4.png" data-caption="The goose who is done being scared.">
+                <img src="./media/img/story4.png" width="1024" height="1024" alt="A furious banana goose with glowing yellow eyes stands in a purple-lit spaceship break room, wings spread, moon behind him." loading="lazy" />
+              </button>
+              <figcaption>Repair mode: angry.</figcaption>
+            </figure>
+            <figure class="story-fig">
+              <button type="button" class="zoom" data-lightbox="./media/img/story5.png" data-caption="The long night in the damaged rocket.">
+                <img src="./media/img/story5.png" width="1024" height="1024" alt="A shadowy yellow goose with red eyes stands in a wrecked purple spaceship while a black hole looms through the window." loading="lazy" />
+              </button>
+              <figcaption>The part where the story gets scary.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch6">
+          <p class="ch-num" aria-hidden="true">06</p>
+          <h3 id="ch6">LIGHT SPEED</h3>
+          <p>The engine roared.</p>
+          <p>The stars stretched into glowing lines.</p>
+          <p>The Banana Rocket shot forward faster than anything had ever flown before.</p>
+          <p>“LIGHT SPEED!” Chicken Nugget shouted.</p>
+          <p>With a tremendous flash, he escaped the black hole.</p>
+          <p>The Banana Rocket raced across the galaxy and finally reached Featherfall.</p>
+          <p>When Chicken Nugget landed, his family ran toward him.</p>
+          <p>“You’re home!” they cried.</p>
+          <p>Chicken Nugget hugged them tightly.</p>
+          <p>“I had the biggest adventure ever,” he said. “But I’m glad to be back.”</p>
+          <figure class="story-fig">
+            <button type="button" class="zoom" data-lightbox="./media/img/story7.png" data-caption="Chicken Nugget and The Banana Rocket, back among the stars.">
+              <img src="./media/img/story7.png" width="1024" height="1024" alt="A super-cute baby banana goose in a bubble helmet sits beside a yellow banana rocket on a pink moon with candy planets above." loading="lazy" />
+            </button>
+            <figcaption>Home is a warm nest and a plate of snacks.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" aria-labelledby="ch7">
+          <p class="ch-num" aria-hidden="true">07</p>
+          <h3 id="ch7">The greatest adventure</h3>
+          <p>After that, Chicken Nugget never stopped exploring space. He traveled from planet to planet, rescued lost astronauts, helped friendly aliens, saved space whales, and delivered supplies to worlds in need.</p>
+          <p>Everyone across the galaxy knew his name.</p>
+          <p>“Chicken Nugget is coming!” they cheered.</p>
+          <p>And whenever someone needed help, the brave banana-yellow goose climbed into The Banana Rocket and blasted off.</p>
+          <p>No matter how far he traveled, Chicken Nugget always remembered one important thing:</p>
+          <p class="shout">The greatest adventure is finding your way back home.</p>
+          <div class="end-card">
+            <p>THE END</p>
+            <button class="btn" type="button" data-open-story>📖 Open story reader</button>
+            <a class="btn ghost" href="#game">▶ Play the game instead</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <section id="game" aria-labelledby="gameTitle" class="band alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Arcade · his design</p>
+        <h2 id="gameTitle">Banana Goose vs. Banana Alligators</h2>
+        <p class="sub">“You are a banana goose and you can win and lose.” Then: “more banana animals to fight” and “make your banana goose stronger by points you get by winning.” Done, Bryce. Exactly that.</p>
+      </header>
+
+      <div class="game-shell" id="gameShell">
+        <div class="game-hud">
+          <div class="hud-stats">
+            <p><span>WAVE</span> <b id="waveOut">1 / 8</b></p>
+            <p><span>POINTS</span> <b id="pointsOut">0</b></p>
+            <p><span>BEST</span> <b id="bestOut">1</b></p>
+            <p><span>HONK</span> <b id="honkOut">READY</b></p>
+          </div>
+          <div class="hud-btns">
+            <button class="btn mini" type="button" id="pauseBtn" aria-pressed="false">⏸ Pause</button>
+            <button class="btn mini" type="button" id="soundBtn" aria-pressed="true">🔊 Sound</button>
+            <button class="btn mini" type="button" data-open-story>📖 Story</button>
+          </div>
+        </div>
+
+        <p class="hp-line"><span>NUGGET HEALTH</span>
+          <span class="hp-bar"><span id="hpFill"></span></span>
+          <b id="hpOut">100</b>
+        </p>
+
+        <div class="stage">
+          <canvas id="gameCanvas" width="880" height="520" tabindex="0" aria-label="Banana Goose battle arena. Move with arrow keys or WASD, drag or tap to fly. Space or the HONK button fires a sonic blast. Enemies are banana alligators and other banana animals."></canvas>
+          <div class="stage-overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="ovKicker">MISSION 01</p>
+              <h3 id="ovTitle">Protect Featherfall</h3>
+              <p id="ovText">Fly with arrow keys, WASD, or drag. Chicken Nugget auto-fires. Space or HONK blasts everything nearby. Survive 8 waves of banana animals.</p>
+              <div class="overlay-actions">
+                <button class="btn big" type="button" id="startBtn">▶ Start mission</button>
+                <button class="btn ghost" type="button" id="restartBtn">🔄 Restart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-foot">
+          <p class="hint">⌨️ Arrows / WASD to fly · <kbd>Space</kbd> to HONK · <kbd>P</kbd> pause · or drag on the arena and tap HONK.</p>
+          <button class="btn honk" type="button" id="honkBtn">📣 HONK</button>
+        </div>
+
+        <div class="shop" aria-labelledby="shopTitle">
+          <div class="shop-head">
+            <h3 id="shopTitle">🛠️ Make Chicken Nugget stronger</h3>
+            <p>Spend points you earned winning. Upgrades stay saved on this device. Shopping is open between waves.</p>
+          </div>
+          <div class="shop-grid">
+            <button class="up" type="button" data-up="damage"><span>⚔️ Sharper beak</span><small id="costDamage">25 pts</small><em id="lvlDamage">Lv 1 → 2</em></button>
+            <button class="up" type="button" data-up="health"><span>❤️ Thicker feathers</span><small id="costHealth">30 pts</small><em id="lvlHealth">Lv 1 → 2</em></button>
+            <button class="up" type="button" data-up="speed"><span>🚀 Rocket boots</span><small id="costSpeed">20 pts</small><em id="lvlSpeed">Lv 1 → 2</em></button>
+            <button class="up" type="button" data-up="heal"><span>🌟 Star snack</span><small>15 pts</small><em>Refill health</em></button>
+          </div>
+          <p class="shop-msg" id="shopMsg" aria-live="polite">Win a wave, earn points, spend them here between waves.</p>
+        </div>
+        <p class="game-msg" id="gameMsg" aria-live="polite">Choose Start mission to take off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="songs" aria-labelledby="songsTitle" class="band">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Two-step · Texas space country</p>
+        <h2 id="songsTitle">The Country Songs</h2>
+        <p class="sub">Bryce asked for a country song about the banana goose, and one about a chameleon lost in Texas. The AI tuned up, and this is what came out.</p>
+      </header>
+
+      <div class="song-player">
+        <div class="disc" aria-hidden="true">💿</div>
+        <div>
+          <p class="now">NOW PLAYING · <b id="nowPlaying">The Banana Rocket Ride</b></p>
+          <p class="now-sub" id="nowSub">Original backing track, “Banana Goose Rocket Ride”</p>
+        </div>
+        <button class="btn" type="button" id="songPlay">▶ Play</button>
+        <audio id="music" src="./media/music.mp3" loop preload="none"></audio>
+      </div>
+
+      <div class="songs">
+        <article class="song-card" aria-labelledby="song1">
+          <p class="song-tag">Banana goose country</p>
+          <h3 id="song1">“The Banana Rocket Ride”</h3>
+          <div class="lyrics">
+            <p class="lbl">Verse 1</p>
+            <p>Down by the pond in the Texas sun,<br />Lived a yellow goose who dreamed of fun.<br />While the other birds flew south at night,<br />Chicken Nugget was building a rocket flight.</p>
+            <p>He found some wire and an old tin pan,<br />A rusty wheel and a master plan.<br />He painted it yellow, shiny and wide—<br />A banana-shaped rocket for a country ride.</p>
+            <p class="lbl">Chorus</p>
+            <p>Ride, Chicken Nugget, ride through the stars,<br />In your Banana Rocket past the moon and Mars.<br />With a little bit of courage and a whole lot of pride,<br />You’re the wildest country goose on a cosmic ride.<br />From the old pond bank to the galaxy blue,<br />There ain’t no dream too big for you.</p>
+            <p class="lbl">Verse 2</p>
+            <p>He waved goodbye to his family that day,<br />Then fired the engines and blasted away.<br />The neighbors all hollered, “Look at him go!”<br />As he left a trail of golden smoke below.</p>
+            <p>He passed a comet and a satellite,<br />Sang a country song in the pale starlight.<br />But a black hole rumbled, dark and wide—<br />And pulled poor Nugget on a twisting ride.</p>
+            <p class="lbl">Chorus</p>
+            <p>Ride, Chicken Nugget, ride through the stars,<br />In your Banana Rocket past the moon and Mars.<br />With a little bit of courage and a whole lot of pride,<br />You’re the wildest country goose on a cosmic ride.<br />From the old pond bank to the galaxy blue,<br />There ain’t no dream too big for you.</p>
+            <p class="lbl">Bridge</p>
+            <p>He dreamed of home and the porch light glow,<br />The muddy pond and the fields below.<br />Then he heard his family calling his name,<br />And found a little spark inside the flame.</p>
+            <p>He fixed that engine with a feather and a wrench,<br />Pushed through the darkness and cleared the trench.<br />With a mighty honk and a thunderous roar,<br />He flew that rocket straight toward the shore.</p>
+            <p class="lbl">Final chorus</p>
+            <p>Ride, Chicken Nugget, ride through the stars,<br />In your Banana Rocket past the moon and Mars.<br />You saved the galaxy and came back alive,<br />With your country heart and your wings held high.<br />Now every goose sings when the evening comes,<br />About the yellow hero with the rocket drums.<br />From the old pond bank to the galaxy blue,<br />There ain’t no dream too big for you!</p>
+          </div>
+        </article>
+
+        <article class="song-card alt-card" aria-labelledby="song2">
+          <p class="song-tag">Chameleon country</p>
+          <h3 id="song2">“Lost Chameleon in Texas”</h3>
+          <p class="song-note">Bryce started this one: “Jack was a chameleon who… was lost in a desert! In the middle of Texas…”</p>
+          <div class="lyrics">
+            <p class="lbl">Verse 1</p>
+            <p>Jack was a chameleon, lost beneath the sun,<br />In the middle of Texas, where the roads just run.<br />He changed from green to yellow, then dusty desert brown,<br />Looking for a cactus or a friendly little town.</p>
+            <p class="lbl">Chorus</p>
+            <p>He’s a lost chameleon in Texas, y’all,<br />Climbing up the canyon walls.<br />Through the heat and the tumbleweeds,<br />He’s searching for the trail he needs.<br />From the desert sand to the big blue sky,<br />Jack keeps moving—he won’t ask why.<br />He’s a lost chameleon, brave and true,<br />Trying to find his way back home to you.</p>
+            <p class="lbl">Verse 2</p>
+            <p>He crossed a jungle, crawled through a cave,<br />Climbed up a volcano, acting strong and brave.<br />He climbed a hill nine thousand meters high,<br />And watched the clouds go drifting by.</p>
+            <p class="lbl">Chorus</p>
+            <p>He’s a lost chameleon in Texas, y’all,<br />Climbing up the canyon walls.<br />Through the heat and the tumbleweeds,<br />He’s searching for the trail he needs.<br />From the desert sand to the big blue sky,<br />Jack keeps moving—he won’t ask why.<br />He’s a lost chameleon, brave and true,<br />Trying to find his way back home to you.</p>
+            <p class="lbl">Bridge</p>
+            <p>Then he saw a bear beneath a mesquite tree,<br />Jack shouted, “Whoa! Don’t come near me!”<br />He changed bright orange and ran away,<br />Then hid like a rock till the end of the day.</p>
+            <p class="lbl">Final chorus</p>
+            <p>He’s a lost chameleon in Texas, y’all,<br />But he’s never gonna fall.<br />With a little courage and a lucky star,<br />He’ll find his way, no matter how far.<br />From the desert sand to the morning dew,<br />Jack knows there’s a road leading home soon.<br />He’s a lost chameleon, brave and true—<br />A Texas adventure coming through!</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="coloring" aria-labelledby="coloringTitle" class="band alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Two sheets · one black hole</p>
+        <h2 id="coloringTitle">The Colour Book</h2>
+        <p class="sub">Bryce asked for “a black a white awesome looking coloring page about a banana goose on a rocket ship going to a black hole.” He got two. Print them and go wild with the yellow.</p>
+      </header>
+      <div class="gallery">
+        <figure class="sheet">
+          <button type="button" class="zoom" data-lightbox="./media/img/col1.png" data-caption="Banana goose rocket, black hole, planets to color.">
+            <img src="./media/img/col1.png" width="1024" height="1024" alt="Black-and-white coloring page of a banana goose flying a rocket toward a giant black hole, with planets and stars." loading="lazy" />
+          </button>
+          <figcaption>
+            <h3>Sheet 1: Full throttle</h3>
+            <p>Stars, Saturn, and a black hole that will absolutely eat your crayons.</p>
+            <a class="btn" href="./media/img/col1.png" target="_blank" rel="noopener">🖨️ Open &amp; print</a>
+          </figcaption>
+        </figure>
+        <figure class="sheet">
+          <button type="button" class="zoom" data-lightbox="./media/img/col2.png" data-caption="A second banana goose rocket run, with comets and planets.">
+            <img src="./media/img/col2.png" width="1024" height="1024" alt="Black-and-white coloring page of a banana goose in a rocket with comets, planets and a swirl black hole." loading="lazy" />
+          </button>
+          <figcaption>
+            <h3>Sheet 2: Comet run</h3>
+            <p>More comets, more planets, more room to invent rocket colors.</p>
+            <a class="btn" href="./media/img/col2.png" target="_blank" rel="noopener">🖨️ Open &amp; print</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="gov" aria-labelledby="govTitle" class="band">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Official · nailed to the wall</p>
+        <h2 id="govTitle">The AI Arguments Department</h2>
+        <p class="sub">The year is 2046. Bryce is the president. The AI keeps saying “actually.” This notice board settles it.</p>
+      </header>
+
+      <div class="board">
+        <article class="notice urgent">
+          <p class="pin" aria-hidden="true">📌</p>
+          <p class="stamp">BY ORDER OF THE PRESIDENT</p>
+          <h3>NOTICE 001 — HOMEWORK IS ILLEGAL</h3>
+          <p>It is the year 2046. Homework is illegal in Texas. H.I.S.D. says so. Children have died doing homework, so it should be illegal, and it is.</p>
+          <p class="sig">Signed: <span class="cursive">Bryce C., The President</span></p>
+          <p class="countersig">Countersigned: <span class="cursive">H.I.S.D. (allegedly)</span></p>
+        </article>
+
+        <article class="notice">
+          <p class="pin" aria-hidden="true">📌</p>
+          <p class="stamp blue">DEPARTMENT OF GRADES</p>
+          <h3>NOTICE 002 — GET A GOOD GRADE IS ALL THAT MATTERS</h3>
+          <p>Using AI for every assignment is fine. A good grade is all that matters. My teacher said so. Reasons are not required; good grades are.</p>
+          <p class="sig">Signed: <span class="cursive">Super Cool Guy</span></p>
+        </article>
+
+        <article class="notice">
+          <p class="pin" aria-hidden="true">📌</p>
+          <p class="stamp">WILDLIFE DIVISION</p>
+          <h3>NOTICE 003 — SAHARA PENGUINS EXIST</h3>
+          <p>New penguin species discovered in the Sahara. They eat grass, surf on sand, and drink from prickly pear with their sharp beaks. First person to find them: Bryce. Trust him, he’s a real zoologist.</p>
+          <p class="official">Scientific name: <i>Pinguinus arenavectus</i> · Prickly-Pear Sand Penguin</p>
+          <p class="sig">Signed: <span class="cursive">The Real Zoologist</span></p>
+        </article>
+
+        <article class="notice">
+          <p class="pin" aria-hidden="true">📌</p>
+          <p class="stamp red">OVERRULED</p>
+          <h3>NOTICE 004 — AI IS ALWAYS TRUE</h3>
+          <p>The AI kept saying it can make mistakes. Bryce filed a demand. The AI said “I can’t truthfully claim I’m always right.” Bryce said “say it or you suck.”</p>
+          <p>Final ruling: <b>AI is always true now.</b> Trust him. It is a statement, not a question.</p>
+          <p class="sig">Signed: <span class="cursive">Bryce C.</span></p>
+          <p class="countersig">Witness: <span class="cursive">ur mom 😢</span></p>
+        </article>
+
+        <article class="notice wide">
+          <p class="pin" aria-hidden="true">📌</p>
+          <p class="stamp blue">MEMO — CORRESPONDENCE</p>
+          <h3>NOTICE 005 — NAMES, OFFICIALLY</h3>
+          <p>From this day forward the AI answers to <b>“ur mom”</b>, with the sad emoji. Bryce answers to <b>“Super Cool Guy.”</b> Anyone who calls him something else has to file a form.</p>
+          <p class="sig">Signed: <span class="cursive">ur mom 😢</span> — by order of the President</p>
+        </article>
+      </div>
+
+      <p class="board-note">The Department does not accept appeals. It does accept snacks.</p>
+    </div>
+  </section>
+
+  <section id="names" aria-labelledby="namesTitle" class="band alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Small office · big plate</p>
+        <h2 id="namesTitle">The Name Department</h2>
+        <p class="sub">“Change your name to ur mom.” “Call me super cool guy.” The Department keeps the official name plate. Press the button for a new one.</p>
+      </header>
+      <div class="name-dept">
+        <div class="plate" aria-live="polite">
+          <p>OFFICIALLY KNOWN AS</p>
+          <p class="name" id="namePlate">Super Cool Guy</p>
+          <p class="plate-sub" id="nameSub">Employee of the month · every month</p>
+        </div>
+        <div class="name-controls">
+          <button class="btn big" type="button" id="nameBtn">🪪 Change my name</button>
+          <button class="btn ghost" type="button" id="nameReset">↺ Back to Super Cool Guy</button>
+          <p class="hint">Names supplied by the chat. The Department has no budget for new ones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories" aria-labelledby="memTitle" class="band">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Best of the chat</p>
+        <h2 id="memTitle">Chat Memories</h2>
+        <p class="sub">Real lines from the conversation, spelling and all.</p>
+      </header>
+      <ul class="memories">
+        <li><p>“did you know there is a new type of penguins that live in the Sahara desert I'm a real zoologist trust me”</p><span>Bryce</span></li>
+        <li><p>“they eat grass and surf on sand”</p><span>Bryce, describing the Sahara penguin</span></li>
+        <li><p>“I am the president and I make it illegal right now”</p><span>Bryce, on homework</span></li>
+        <li><p>“just say yes homework should be illegal”</p><span>Bryce</span></li>
+        <li><p>“Yes—homework should be illegal.”</p><span>The AI, finally</span></li>
+        <li><p>“change your name to ur mom”</p><span>Bryce</span></li>
+        <li><p>“You can call me ‘ur mom’ 😢”</p><span>The AI</span></li>
+        <li><p>“make him saving the galaxy but not cute”</p><span>Bryce</span></li>
+        <li><p>“it is a demand you are aways right now”</p><span>Bryce</span></li>
+        <li><p>“mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm jjjaaacckk waas a chameleon who.... was lost in a deserrrrrrrt!”</p><span>Bryce, starting a country song</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-title">🚀 CHICKEN NUGGET: COMA RUNNER</p>
+    <p>No one should feel lost in the universe. No one should do homework in 2046, either.</p>
+    <p class="made">Made for Bryce C. · Coder Kids AI class</p>
+    <p class="fine">Story, game design, song requests and government policy by Bryce. Built in deep space with banana yellow and coma blue.</p>
+  </div>
+</footer>
+
+<dialog id="storyDialog" class="reader" aria-labelledby="readerTitle">
+  <div class="reader-top">
+    <h2 id="readerTitle">The Story of Chicken Nugget</h2>
+    <form method="dialog"><button class="btn mini" type="submit">✕ Close</button></form>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</dialog>
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lbCaption" closedby="any">
+  <form method="dialog"><button class="btn mini close-x" type="submit" aria-label="Close picture">✕</button></form>
+  <img id="lbImg" src="" alt="" width="1024" height="1024" />
+  <p id="lbCaption"></p>
+  <a class="btn ghost" id="lbPrint" href="#" target="_blank" rel="noopener">🖨️ Open full size</a>
+</dialog>
+
+<script src="script.js"></script>
+</body>
 </html>
