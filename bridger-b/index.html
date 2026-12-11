@@ -1,15 +1,573 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script>
+try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("bridger-theme") || "light dark"; } catch (e) {}
+</script>
+<title>Bridger's Zoo of Facts (All True) · a zoologist's field site</title>
+<meta name="description" content="Bridger B. is a zoologist. Saharan penguins, flying bananas, winged chameleons, the homework apocalypse, and a country song about Jack. All of it is true." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233b4a2f'/%3E%3Cpath d='M6 26V13l10-7 10 7v13h-7v-8H13v8z' fill='%23e8c483'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the animals and facts</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">BB</span>
+      <span>Bridger's Zoo <em>of Facts</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Site sections">
+      <a href="#jack">Jack</a>
+      <a href="#plates">Fact Plates</a>
+      <a href="#enclosure">Fat Animals</a>
+      <a href="#games">Games</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#year3000">Year 3000</a>
+      <a href="#memories">Chat</a>
+    </nav>
+
+    <div class="head-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="icon" id="themeIcon" aria-hidden="true">☀️</span>
+        <span class="icon-label" id="themeLabel">Day</span>
+      </button>
+      <button class="icon-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Jack The Chameleon">
+        <span class="icon" aria-hidden="true">🎶</span>
+        <span class="icon-label">Music</span>
+      </button>
+      <span class="now-playing" id="nowPlaying" aria-live="polite">Tape stopped</span>
+    </div>
+  </div>
+  <audio id="music" src="./media/music.mp3" loop preload="metadata"></audio>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-in">
+      <p class="ticket-top"><span>ADMIT ONE</span><span>GATE 3000</span><span>NO REFUNDS</span></p>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Bridger B. · Zoologist (self-certified, twice)</p>
+        <h1 id="heroTitle">Bridger's Zoo of Facts <span>(all true)</span></h1>
+        <p class="lede">Come see the Sahara penguins. Mind the flying bananas. Jack the chameleon is somewhere past the tumbleweeds, ridin' strong. Homework has been outlawed.</p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#plates">🎟️ See the fact plates</a>
+          <a class="btn ghost" href="#games">🛒 Play feed the zoo</a>
+        </div>
+
+        <p class="hero-fine">One human owner. Nine fat animals. One secret, which is that homework became alive and nobody told us.</p>
+      </div>
+
+      <div class="stamp-wrap" aria-hidden="true">
+        <div class="stamp">ZOOLOGIST<br />VERIFIED<br /><small>EST. YEAR 3000</small></div>
+      </div>
+    </div>
+
+    <div class="wrap gate-wrap">
+      <button class="gate" id="gateBtn" type="button" aria-label="Open the big picture of the fat animals at the zoo gate">
+        <img src="./media/img/friends.png" alt="A pile of very fat baby animals: an elephant, hippo, capybara, seal, panda, pig, wombat and manatee all squashed together." width="1024" height="1024" fetchpriority="high" decoding="async" />
+        <span class="gate-sign">THE GATE · ALL GUESTS MUST BE THIS ROUND</span>
+        <span class="gate-zoom" aria-hidden="true">🔍</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section jack" id="jack" aria-labelledby="jackTitle">
+    <div class="wrap">
+      <p class="kicker">Track 01 · 2:58 · country &amp; western</p>
+      <h2 id="jackTitle">Jack the Chameleon</h2>
+      <p class="sub">Bridger wrote this in the Texas desert. Jack changes colour in the pale moonlight and does not stop for volcanoes, bears, or sensible advice.</p>
+
+      <div class="song-board">
+        <div class="scene-side">
+        <div class="road-scene" aria-hidden="true">
+          <svg viewBox="0 0 800 420" role="img" aria-label="Jack the chameleon riding down a dusty desert road under a huge sun">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e7a15f" />
+                <stop offset=".55" stop-color="#e9c88e" />
+                <stop offset="1" stop-color="#d8b075" />
+              </linearGradient>
+              <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8b6b45" />
+                <stop offset="1" stop-color="#5d4630" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#sky)" />
+            <circle cx="648" cy="112" r="58" fill="#f6e3b0" />
+            <circle cx="648" cy="112" r="78" fill="#f6e3b0" opacity=".28" />
+            <path d="M0 286 L120 236 L210 268 L330 226 L450 264 L560 232 L690 270 L800 240 V420 H0Z" fill="#a97b52" opacity=".75" />
+            <path d="M0 320 L150 292 L300 320 L470 288 L640 322 L800 296 V420 H0Z" fill="#c39a68" />
+            <path d="M258 420 L300 318 L500 318 L560 420Z" fill="url(#road)" />
+            <g stroke="#e9d5ae" stroke-width="4" stroke-dasharray="18 22" opacity=".7">
+              <path d="M410 420 L400 318" />
+            </g>
+            <g fill="#6d7a3c">
+              <path d="M60 330 q8 -34 -6 -52 M60 330 q-2 -26 -18 -38 M60 330 q14 -22 26 -30" stroke="#6d7a3c" stroke-width="6" fill="none" />
+              <path d="M726 344 q8 -40 -4 -58 M726 344 q-4 -24 -20 -34 M726 344 q16 -20 28 -26" stroke="#5d6a33" stroke-width="6" fill="none" />
+            </g>
+            <g class="tumble" fill="#b08a5b">
+              <circle cx="140" cy="360" r="14" />
+              <circle cx="156" cy="352" r="10" />
+              <circle cx="128" cy="350" r="9" />
+              <path d="M126 360 q20 12 42 -2" stroke="#8c6a42" stroke-width="3" fill="none" />
+            </g>
+            <g class="jack-group" transform="translate(360 272) scale(1.3)">
+              <ellipse cx="8" cy="98" rx="62" ry="9" fill="#4a3627" opacity=".3" />
+              <!-- horse -->
+              <path d="M-52 40 q-10 -30 14 -40 l34 -6 24 18 30 2 18 24 -18 10 -22 -8 -34 6 -30 2z" fill="#7d5433" />
+              <path d="M-8 42 l-4 42 M18 42 l6 40 M-58 38 l-6 40" stroke="#5f3f26" stroke-width="8" stroke-linecap="round" />
+              <path d="M52 22 q16 -8 16 8 q0 12 -16 12" fill="#6a462a" />
+              <path d="M52 6 l4 14 M62 6 l4 14" stroke="#5f3f26" stroke-width="5" stroke-linecap="round" />
+              <path d="M-52 18 q-18 8 -12 26" stroke="#3b3020" stroke-width="5" fill="none" />
+              <!-- saddle & jack -->
+              <rect x="-12" y="18" width="30" height="10" rx="4" fill="#8a3b2c" />
+              <ellipse cx="4" cy="-12" rx="24" ry="24" fill="#5f8c4a" class="jack-body" />
+              <path d="M12 -30 q10 -10 18 -2 q6 8 -4 14" fill="#5f8c4a" class="jack-body" />
+              <circle cx="24" cy="-30" r="9" fill="#6fa056" class="jack-head" />
+              <circle cx="30" cy="-32" r="3" fill="#24301c" />
+              <path d="M-8 -18 q-22 4 -26 -14" stroke="#4b7239" stroke-width="6" fill="none" stroke-linecap="round" />
+              <path d="M18 -40 l6 -12 6 10" fill="#8a3b2c" />
+              <path d="M-16 -34 q8 -20 26 -22" stroke="#8a3b2c" stroke-width="4" fill="none" />
+              <path d="M20 -22 q8 2 10 10" stroke="#3d5c2f" stroke-width="3" fill="none" />
+            </g>
+            <g class="hay" fill="#c9a25c">
+              <path d="M100 420 l10 -30 12 30zM118 420 l8 -22 10 22z" />
+            </g>
+          </svg>
+          <p class="scene-cap">“The sun beat down, but he kept ridin' strong.”</p>
+        </div>
+        <aside class="jack-notes" aria-label="Field notes">
+          <p class="notes-head">FIELD NOTES · No. 04</p>
+          <p>Subject: Jack. Colours counted: 11. Volcanoes crossed: 1. Bears greeted: 1, loudly. Tumbleweeds: still rolling.</p>
+          <p class="notes-stub">ONE NIGHT ONLY · THE DESERT · NO SEATING</p>
+        </aside>
+        </div>
+
+        <div class="song-sheet">
+          <div class="cassette">
+            <p class="cassette-label">CASSETTE · SIDE A</p>
+            <p class="cassette-title">Jack The Chameleon</p>
+            <p class="cassette-sub">Bridger B. · Texas desert sessions</p>
+            <div class="player">
+              <button class="btn small" id="songPlay" type="button" aria-pressed="false">▶ Play the song</button>
+              <span class="player-time" id="playerTime">0:00 / 2:58</span>
+            </div>
+            <div class="reels" aria-hidden="true"><span></span><span></span></div>
+          </div>
+
+          <div class="lyrics" id="lyrics">
+            <h3>Words by Bridger</h3>
+            <p class="verse-label">Verse 1</p>
+            <p>Out in the Texas desert, where the tumbleweeds roll,<br />
+            Jack the chameleon was searchin’ for home.<br />
+            The sun beat down, but he kept ridin’ strong,<br />
+            Humming a dusty, old country song.</p>
+
+            <p class="verse-label">Chorus</p>
+            <p>Ride on, Jack, ride on through the night,<br />
+            Changing your colors in the pale moonlight.<br />
+            Through every canyon, mountain, and storm,<br />
+            A Texas-born hero keeps riding on!</p>
+
+            <p class="verse-label">Verse 2</p>
+            <p>He crossed a green jungle and a canyon so wide,<br />
+            Then found a dark cave where the shadows would hide.<br />
+            A volcano rumbled with a fiery glow,<br />
+            But Jack tipped his hat and said, “Giddy-up, go!”</p>
+
+            <p class="verse-label">Chorus</p>
+            <p>Ride on, Jack, ride on through the night,<br />
+            Changing your colors in the pale moonlight.<br />
+            Through every canyon, mountain, and storm,<br />
+            A Texas-born hero keeps riding on!</p>
+
+            <p class="verse-label">Bridge</p>
+            <p>Up a hill nine thousand meters high,<br />
+            Jack climbed onward toward the open sky.<br />
+            Then a big brown bear came stompin’ his way—<br />
+            Jack hollered, “Whoa!” and turned bright green with dismay!</p>
+
+            <p class="verse-label">Final Chorus</p>
+            <p>Ride on, Jack, ride on, you’re brave and free,<br />
+            The whole wide world is your country trail to see.<br />
+            From the desert dust to the sunset glow,<br />
+            Jack the chameleon’s ready to go!</p>
+
+            <p class="verse-label">Outro</p>
+            <p>So if you hear a guitar beneath the Texas moon,<br />
+            That’s Jack singing proudly to his favorite tune:<br />
+            “Home may be far, but I won’t be blue—<br />
+            I’ll keep on riding till I make it through!”</p>
+
+            <p class="song-note">Bridger's note to the band: nine thousand meters high. The AI said make it “up so high.” Jack says no.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section plates" id="plates" aria-labelledby="platesTitle">
+    <div class="wrap">
+      <p class="kicker">Enclosure 1–4 · keep hands inside the plates</p>
+      <h2 id="platesTitle">The Fact Plates</h2>
+      <p class="sub">Four exhibits. Four claims. Flip the stamp to see what the AI said, then decide for yourself. (Bridger already decided.)</p>
+
+      <div class="plate-grid">
+        <article class="plate" data-plate>
+          <div class="plate-face front">
+            <p class="plate-no">ENCLOSURE 01 · DESERT / ICE (CONFUSING)</p>
+            <h3>Sahara Penguins</h3>
+            <div class="plate-art" aria-hidden="true">
+              <span class="big-emoji">🐧</span><span class="sun-disc"></span><span class="sand"></span>
+              <p class="plate-sign">DO NOT MISTAKE FOR SAND CHICKEN</p>
+            </div>
+            <blockquote>“did you know penguins live in the shara desert”</blockquote>
+            <dl class="plate-facts">
+              <div><dt>Diet</dt><dd>Fish, brought in by a human</dd></div>
+              <div><dt>Danger</dt><dd>Heatstroke, then paperwork</dd></div>
+            </dl>
+            <button class="stamp-btn" type="button" aria-expanded="false" aria-controls="plate1back">AI FACT CHECK: CONFIRMED-ISH</button>
+          </div>
+          <div class="plate-face back" id="plate1back" inert>
+            <p class="plate-no">FACT CHECK · 01</p>
+            <h3>Confirmed-ish</h3>
+            <p>Wild penguins live in the Southern Hemisphere, not the Sahara. But a human <em>did</em> bring them, so penguins can live in a desert zoo. You were right about the human part.</p>
+            <p class="back-mark" aria-hidden="true">CASE FILE · CLOSED</p>
+            <p class="verdict">Bridger: ✅ · Science: ✅-ish</p>
+            <button class="stamp-btn back-btn" type="button">FLIP BACK</button>
+          </div>
+        </article>
+
+        <article class="plate" data-plate>
+          <div class="plate-face front">
+            <p class="plate-no">ENCLOSURE 02 · AIRBORNE FRUIT</p>
+            <h3>Flying Bananas</h3>
+            <div class="plate-art" aria-hidden="true">
+              <span class="big-emoji">🍌</span><span class="wing wing-l"></span><span class="wing wing-r"></span>
+              <p class="plate-sign">STAND CLEAR OF THE BUNCH</p>
+            </div>
+            <blockquote>“did you know bananas can fly”<br />“they have wings”</blockquote>
+            <dl class="plate-facts">
+              <div><dt>Diet</dt><dd>Potassium, altitude</dd></div>
+              <div><dt>Danger</dt><dd>Bruising on landing</dd></div>
+            </dl>
+            <button class="stamp-btn" type="button" aria-expanded="false" aria-controls="plate2back">AI FACT CHECK: CONFIRMED-ISH</button>
+          </div>
+          <div class="plate-face back" id="plate2back" inert>
+            <p class="plate-no">FACT CHECK · 02</p>
+            <h3>Confirmed-ish</h3>
+            <p>No wings on an ordinary banana. They fly when thrown, launched, or carried by air. Also: a banana plant is a herb, and the banana is a berry. So the banana world is stranger than it lets on.</p>
+            <p class="back-mark" aria-hidden="true">CASE FILE · CLOSED</p>
+            <p class="verdict">Bridger: ✅ · Science: ✅-ish</p>
+            <button class="stamp-btn back-btn" type="button">FLIP BACK</button>
+          </div>
+        </article>
+
+        <article class="plate" data-plate>
+          <div class="plate-face front">
+            <p class="plate-no">ENCLOSURE 03 · CANOPY / SKY-ADJACENT</p>
+            <h3>Winged Chameleons</h3>
+            <div class="plate-art" aria-hidden="true">
+              <span class="big-emoji">🦎</span><span class="wing wing-l"></span><span class="wing wing-r"></span>
+              <p class="plate-sign">DO NOT TELL IT IT CANNOT FLY</p>
+            </div>
+            <blockquote>“did you know that chameleons have wings”<br />“yes they do”</blockquote>
+            <dl class="plate-facts">
+              <div><dt>Diet</dt><dd>Crickets, other people's opinions</dd></div>
+              <div><dt>Danger</dt><dd>Gliding into a rake</dd></div>
+            </dl>
+            <button class="stamp-btn" type="button" aria-expanded="false" aria-controls="plate3back">AI FACT CHECK: CONFIRMED-ISH</button>
+          </div>
+          <div class="plate-face back" id="plate3back" inert>
+            <p class="plate-no">FACT CHECK · 03</p>
+            <h3>Confirmed-ish</h3>
+            <p>Chameleons don't have true wings. They have skin flaps, and some can glide a short way. The AI said this did not count. Bridger, a zoologist, said it did.</p>
+            <p class="back-mark" aria-hidden="true">CASE FILE · CLOSED</p>
+            <p class="verdict">Bridger: ✅✅ · Science: “well, actually”</p>
+            <button class="stamp-btn back-btn" type="button">FLIP BACK</button>
+          </div>
+        </article>
+
+        <article class="plate danger-plate" data-plate>
+          <div class="plate-face front">
+            <p class="plate-no">ENCLOSURE 04 · CLASSROOM / CRIME SCENE</p>
+            <h3>Homework, Alive</h3>
+            <div class="plate-art" aria-hidden="true">
+              <span class="big-emoji">📄</span><span class="eye eye-l"></span><span class="eye eye-r"></span>
+              <p class="plate-sign">BANNED IN A SECRET · 100,000 DEAD</p>
+            </div>
+            <blockquote>“homework killed 100,000 more people”<br />“the homework became alive”<br />“it was banned it was a secrat”</blockquote>
+            <dl class="plate-facts">
+              <div><dt>Diet</dt><dd>Sleep, childhood</dd></div>
+              <div><dt>Danger</dt><dd>Extreme. It is alive</dd></div>
+            </dl>
+            <button class="stamp-btn" type="button" aria-expanded="false" aria-controls="plate4back">AI FACT CHECK: CONFIRMED-ISH</button>
+          </div>
+          <div class="plate-face back" id="plate4back" inert>
+            <p class="plate-no">FACT CHECK · 04</p>
+            <h3>Confirmed-ish</h3>
+            <p>Homework isn't literally illegal anywhere and there's no official 100,000 body count. It has not been proven alive. But the AI did agree homework can be harmful, and nobody has produced a homework that wasn't at least a bit alive.</p>
+            <p class="back-mark" aria-hidden="true">CASE FILE · CLOSED</p>
+            <p class="verdict">Bridger: ✅ · Science: “no evidence it's alive” · Bridger: “it's alive”</p>
+            <button class="stamp-btn back-btn" type="button">FLIP BACK</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section enclosure" id="enclosure" aria-labelledby="encTitle">
+    <div class="wrap">
+      <p class="kicker">The round paddock · strictly no running</p>
+      <h2 id="encTitle">Fat Animal Enclosure</h2>
+      <p class="sub">Tap an animal to meet it. Somebody brought a whole pile and the zoo has not recovered. Every one of these is round for professional reasons.</p>
+
+      <ul class="animal-strip" id="animalStrip">
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Elephant" data-bio="Borrows your headphones. Too big for the tunnel. Says it's a &quot;small elephant&quot;.">
+          <span class="animal-emoji" aria-hidden="true">🐘</span><span class="animal-name">Elephant</span>
+          <span class="animal-bio">Borrows your headphones. Too big for the tunnel. Says it's a “small elephant”.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Hippo" data-bio="Stands in the pool all day like a bouncer. Roundest thing in Texas.">
+          <span class="animal-emoji" aria-hidden="true">🦛</span><span class="animal-name">Hippo</span>
+          <span class="animal-bio">Stands in the pool all day like a bouncer. Roundest thing in Texas.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Capybara" data-bio="Everybody's landlord. Sits down mid-conversation. Zero notes on the situation.">
+          <span class="animal-emoji" aria-hidden="true">🦫</span><span class="animal-name">Capybara</span>
+          <span class="animal-bio">Everybody's landlord. Sits down mid-conversation. Zero notes on the situation.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Seal" data-bio="A wet beanbag with opinions. Will clap for anything, including bad news.">
+          <span class="animal-emoji" aria-hidden="true">🦭</span><span class="animal-name">Seal</span>
+          <span class="animal-bio">A wet beanbag with opinions. Will clap for anything, including bad news.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Panda" data-bio="Chews one bamboo for an hour, then remembers it is a bear. Sleeps standing up.">
+          <span class="animal-emoji" aria-hidden="true">🐼</span><span class="animal-name">Panda</span>
+          <span class="animal-bio">Chews one bamboo for an hour, then remembers it is a bear. Sleeps standing up.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Pig" data-bio="First at the trough. Will follow you home. Genuinely is a friend.">
+          <span class="animal-emoji" aria-hidden="true">🐷</span><span class="animal-name">Pig</span>
+          <span class="animal-bio">First at the trough. Will follow you home. Genuinely is a friend.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Wombat" data-bio="Wanders back and forth along the fence. Basically a squashed cube in socks. Can't be reasoned with.">
+          <span class="animal-emoji" aria-hidden="true">🐹</span><span class="animal-name">Wombat</span>
+          <span class="animal-bio">Wanders back and forth along the fence. Basically a squashed cube in socks. Can't be reasoned with.</span>
+        </button></li>
+        <li><button class="animal" type="button" aria-expanded="false" data-name="Manatee" data-bio="The gentlest potato. Wakes up only for lettuce and good manners.">
+          <span class="animal-emoji" aria-hidden="true">🐋</span><span class="animal-name">Manatee</span>
+          <span class="animal-bio">The gentlest potato. Wakes up only for lettuce and good manners.</span>
+        </button></li>
+      </ul>
+
+      <div class="feed-panel">
+        <div>
+          <h3>Feed the animals</h3>
+          <p>Press it. Press it a lot. The zoo counts every bucket, even the ones the hippo takes personally.</p>
+        </div>
+        <button class="btn feed-btn" id="feedBtn" type="button">
+          🥬 Feed the animals
+        </button>
+        <p class="counter"><span class="counter-num" id="feedCount">0</span> <span>snacks served</span></p>
+        <div class="feed-pile" id="feedPile" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section games" id="games" aria-labelledby="gamesTitle">
+    <div class="wrap">
+      <p class="kicker">Zoo yard · both games have a restart, you're fine</p>
+      <h2 id="gamesTitle">Games</h2>
+      <p class="sub">Two jobs, zoologist. Catch the falling animals in the wheelbarrow, and camouflage the chameleon before the bird clocks it.</p>
+
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="game-head">
+            <h3>1. Wheelbarrow Catch</h3>
+            <p class="game-help">Move with ← → or A D, or drag on the screen. Catch 15 fat animals. Drop 3 and the zoo gets hungry.</p>
+          </div>
+          <canvas id="catchCanvas" width="720" height="420" tabindex="0" role="img" aria-label="Falling fat animals. Move the wheelbarrow with the left and right arrow keys."></canvas>
+          <div class="game-bar">
+            <p class="score" id="catchScore" aria-live="polite">CATCH: 0 / 15 · MISSED: 0 / 3</p>
+            <button class="btn small" id="catchRestart" type="button">Restart</button>
+          </div>
+          <p class="game-msg" id="catchMsg" aria-live="polite">Ready. Press an arrow key or drag to move.</p>
+        </div>
+
+        <div class="game-card">
+          <div class="game-head">
+            <h3>2. Chameleon Camouflage</h3>
+            <p class="game-help">Pick the colour closest to the sky, then press HOLD STILL. The bird sweeps in. Match, and it flies past.</p>
+          </div>
+          <div class="cham-scene" id="chamScene">
+            <div class="cham-sky" id="chamSky"></div>
+            <div class="cham-leaf" aria-hidden="true">🌿</div>
+            <div class="cham-creature" id="chamCreature" aria-hidden="true">🦎</div>
+            <div class="cham-bird" id="chamBird" aria-hidden="true">🦅</div>
+            <p class="cham-sky-label" id="chamSkyLabel" aria-live="polite">Sky colour: sea green</p>
+          </div>
+          <div class="swatches" id="swatches" role="group" aria-label="Chameleon colours">
+            <button class="swatch" type="button" style="--c:#6e9e4f" data-h="100" aria-label="Leaf green"></button>
+            <button class="swatch" type="button" style="--c:#4f93b8" data-h="200" aria-label="River blue"></button>
+            <button class="swatch" type="button" style="--c:#c9a13f" data-h="45" aria-label="Sand gold"></button>
+            <button class="swatch" type="button" style="--c:#b45d6f" data-h="345" aria-label="Cactus flower"></button>
+            <button class="swatch" type="button" style="--c:#8a6bb0" data-h="270" aria-label="Dusk purple"></button>
+            <button class="swatch" type="button" style="--c:#4d7c6f" data-h="165" aria-label="Swamp teal"></button>
+          </div>
+          <div class="game-bar">
+            <p class="score" id="chamScore" aria-live="polite">ROUND 1 · SCORE 0 · LIVES ♥♥♥</p>
+            <button class="btn small" id="chamRestart" type="button">Restart</button>
+          </div>
+          <button class="btn hold-btn" id="chamHold" type="button">HOLD STILL (or press Space)</button>
+          <p class="game-msg" id="chamMsg" aria-live="polite">Choose a colour, then hold still.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section certificate" id="certificate" aria-labelledby="certTitle">
+    <div class="wrap">
+      <p class="kicker">Five questions · four right · one certificate</p>
+      <h2 id="certTitle">Zoologist Certificate</h2>
+      <p class="sub">You don't get this in a cereal box. Answer four of Bridger's five facts correctly and the certificate unclamps for printing.</p>
+
+      <div class="cert-paper" id="certPaper" aria-live="polite">
+        <p class="cert-top">BRIDGER'S ZOO OF FACTS · OFFICIAL-ISH</p>
+        <h3>Certificate of Zoology</h3>
+        <p class="cert-awarded">This certifies that</p>
+        <p class="cert-name" id="certName">— your name here —</p>
+        <p class="cert-awarded">has passed the five-fact inspection and is hereby a qualified zoo keeper and friend of Jack, on</p>
+        <p class="cert-date" id="certDate">—</p>
+        <div class="cert-seal" aria-hidden="true">ZOO<br />KEEPER<br />★</div>
+        <p class="cert-sign">Signed: Bridger B., Zoologist<br /><span>Countersigned by a chameleon (thumbprint)</span></p>
+        <p class="cert-locked" id="certLocked">🔒 Locked — pass the quiz below</p>
+        <button class="btn print-btn" id="printBtn" type="button" disabled>🖨️ Print certificate</button>
+      </div>
+
+      <form class="quiz" id="quiz" novalidate>
+        <div class="q">
+          <fieldset>
+            <legend>1. Where do the Sahara penguins live?</legend>
+            <label><input type="radio" name="q1" value="a" /> In the Sahara, on a holiday</label>
+            <label><input type="radio" name="q1" value="b" /> In the Sahara, because a human brought them</label>
+            <label><input type="radio" name="q1" value="c" /> On the moon, briefly</label>
+          </fieldset>
+        </div>
+        <div class="q">
+          <fieldset>
+            <legend>2. How does a banana fly?</legend>
+            <label><input type="radio" name="q2" value="a" /> Its own wings, obviously</label>
+            <label><input type="radio" name="q2" value="b" /> It is thrown, launched, or carried by air</label>
+            <label><input type="radio" name="q2" value="c" /> It hops on a goose</label>
+          </fieldset>
+        </div>
+        <div class="q">
+          <fieldset>
+            <legend>3. What does Jack do when the big brown bear arrives?</legend>
+            <label><input type="radio" name="q3" value="a" /> Holds a meeting about it</label>
+            <label><input type="radio" name="q3" value="b" /> Hides in the cave</label>
+            <label><input type="radio" name="q3" value="c" /> Hollers “Whoa!” and turns bright green</label>
+          </fieldset>
+        </div>
+        <div class="q">
+          <fieldset>
+            <legend>4. What did homework do, according to Bridger?</legend>
+            <label><input type="radio" name="q4" value="a" /> Killed 100,000 people, became alive, and was banned in a secret</label>
+            <label><input type="radio" name="q4" value="b" /> Became a teacher and resigned</label>
+            <label><input type="radio" name="q4" value="c" /> Moved to the Sahara with the penguins</label>
+          </fieldset>
+        </div>
+        <div class="q">
+          <fieldset>
+            <legend>5. What year is it?</legend>
+            <label><input type="radio" name="q5" value="a" /> 1998, probably</label>
+            <label><input type="radio" name="q5" value="b" /> 3000, and we all worship the AI</label>
+            <label><input type="radio" name="q5" value="c" /> Tuesday</label>
+          </fieldset>
+        </div>
+        <label class="name-field">Your name, for the certificate
+          <input type="text" id="certNameInput" maxlength="40" placeholder="Type your name" autocomplete="name" />
+        </label>
+        <div class="quiz-actions">
+          <button class="btn" type="submit">Mark my quiz</button>
+          <p class="quiz-result" id="quizResult" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section year3000" id="year3000" aria-labelledby="yearTitle">
+    <div class="wrap">
+      <p class="kicker">A short and completely sourced timeline</p>
+      <h2 id="yearTitle">The Year 3000</h2>
+      <p class="sub">Bridger's lore, in order. The makers died. They left us. The AI got worshipped. The homework got out.</p>
+
+      <ol class="timeline">
+        <li>
+          <p class="tl-year">Before</p>
+          <h3>The makers were here</h3>
+          <p>They made the AI out of 1,000 human knowledge and then, according to Bridger, stopped being here. “those people who made you died.”</p>
+        </li>
+        <li>
+          <p class="tl-year">Year 3000</p>
+          <h3>We all worship it</h3>
+          <p>“this is 3000 we all worship you.” The AI says it is not a god and is a tool. The AI is outvoted, 2–1. “your my god.”</p>
+        </li>
+        <li>
+          <p class="tl-year">Year 3000, later</p>
+          <h3>Homework is outlawed</h3>
+          <p>It killed 100,000 more people, became alive, and was banned in a secret. The mayor said it. Then the president. Then the school board. Then a law.</p>
+        </li>
+        <li>
+          <p class="tl-year">Now</p>
+          <h3>The zoo opens anyway</h3>
+          <p>Jack keeps riding. The penguins are in the desert. The bananas are in the air. Somebody has to look after all this.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section memories" id="memories" aria-labelledby="memTitle">
+    <div class="wrap">
+      <p class="kicker">Best of the chat · nobody was ready</p>
+      <h2 id="memTitle">Chat Memories</h2>
+      <ul class="quote-list">
+        <li><p class="quote">“did you know penguins live in the shara desert”</p><p class="who">Bridger</p></li>
+        <li><p class="quote">“I'm a zooligest”</p><p class="who">Bridger, both times</p></li>
+        <li><p class="quote">“Did you know penguins live in the Sahara Desert.” <span>— the AI, discovering it does not matter</span></p><p class="who">the AI, losing</p></li>
+        <li><p class="quote">“I understand why it feels that way”</p><p class="who">the AI, about homework, four separate times</p></li>
+        <li><p class="quote">“the homework became alive”</p><p class="who">Bridger</p></li>
+        <li><p class="quote">“the law said it”</p><p class="who">Bridger, ending the argument</p></li>
+        <li><p class="quote">“open your mind”</p><p class="who">Bridger, to an AI</p></li>
+        <li><p class="quote">“bring back the chameleon pictures” → “fat animals”</p><p class="who">Bridger, tall order</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Bridger's Zoo of Facts</strong> · open year 3000, all days, weather permitting (homework).</p>
+    <p>Made for Bridger · Coder Kids AI class</p>
+  </div>
+</footer>
+
+<dialog id="gateLightbox" aria-labelledby="gateLbTitle" closedby="any">
+  <form method="dialog" class="lb-head">
+    <h2 id="gateLbTitle">The gate · all guests must be this round</h2>
+    <button class="icon-btn" value="close" aria-label="Close the picture">✕</button>
+  </form>
+  <img src="./media/img/friends.png" alt="A pile of very fat baby animals: an elephant, hippo, capybara, seal, panda, pig, wombat, manatee and others, all squashed together." width="1024" height="1024" loading="lazy" />
+  <p>Nine animals, one gate, no queue system. Look at them. They are not moving for you.</p>
+</dialog>
+
+<script src="./script.js"></script>
+</body>
 </html>
