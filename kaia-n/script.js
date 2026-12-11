@@ -305,8 +305,6 @@
     function endGame() {
       running = false;
       phase = "over";
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
       setButtons(false);
       if (goals > best) {
         best = goals;
@@ -326,7 +324,7 @@
       running = true;
       last = performance.now();
       clearInterval(timer);
-      timer = setInterval(step, 16);
+      timer = setInterval(function () { loop(performance.now()); }, 16);
       chirp(520, 0.09, "square", 0.04);
     }
 
@@ -584,7 +582,6 @@
       last = now;
       update(dt);
       draw();
-      if (running) raf = requestAnimationFrame(loop);
     }
 
     buttons.forEach(function (button, zone) {
@@ -659,8 +656,6 @@
 
     function stopGame(reason) {
       running = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
       dir = 0;
       dragging = false;
       if (reason === "creeper") {
@@ -683,7 +678,7 @@
       running = true;
       last = performance.now();
       clearInterval(timer);
-      timer = setInterval(step, 16);
+      timer = setInterval(function () { loop(performance.now()); }, 16);
       chirp(430, 0.1, "square", 0.04);
     }
 
@@ -896,7 +891,6 @@
       last = now;
       update(dt);
       drawScene();
-      if (running) raf = requestAnimationFrame(loop);
     }
 
     function point(e) {
@@ -998,8 +992,6 @@
 
     function stopGame(reason) {
       running = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
       if (reason === "win") {
         title.textContent = "You reached the top! 🏆";
         text.textContent = "Eight platforms, three hearts, one very brave jump. The view from up here is full of colors. Climb again?";
@@ -1021,7 +1013,7 @@
       running = true;
       last = performance.now();
       clearInterval(timer);
-      timer = setInterval(step, 16);
+      timer = setInterval(function () { loop(performance.now()); }, 16);
       chirp(500, 0.08, "square", 0.04);
     }
 
@@ -1165,7 +1157,6 @@
       markerTime += dt;
       marker = (Math.sin(markerTime * speed * 2.1) + 1) / 2;
       draw();
-      raf = requestAnimationFrame(loop);
     }
 
     startBtn.addEventListener("click", startGame);
@@ -1890,7 +1881,7 @@
       for (var i = 1; i <= FLOORS; i++) {
         var w = i > 54 ? 74 : 96;
         var x = 40 + ((i * 137) % (W - 80 - w));
-        var y = -i * 66;
+        var y = -i * 58;
         platforms.push({ x: x, y: y, w: w, h: 14 });
         if (i % 3 === 0 || i === 7 || i === 67) coins.push({ x: x + w / 2, y: y - 26, got: false });
       }
@@ -1911,7 +1902,8 @@
     }
 
     function updateHud() {
-      var floor = Math.max(0, Math.min(FLOORS, Math.round(-player.y / 66)));
+      canvas._tower = { platforms: platforms, player: player };
+      var floor = Math.max(0, Math.min(FLOORS, Math.round(-player.y / 58)));
       heightEl.textContent = floor + " / " + FLOORS;
       coinsEl.textContent = coinsGot + " / 67";
       timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)));
@@ -1934,7 +1926,7 @@
         twinkle();
       } else {
         title.textContent = "Out of time ⏰";
-        text.textContent = "Sixty-seven seconds, gone. You were on floor " + Math.round(-player.y / 66) + " with " + coinsGot + " coins. The flag is still up there.";
+        text.textContent = "Sixty-seven seconds, gone. You were on floor " + Math.round(-player.y / 58) + " with " + coinsGot + " coins. The flag is still up there.";
         startBtn.textContent = "Try again";
         chirp(180, 0.25, "triangle", 0.05);
       }
@@ -1974,11 +1966,11 @@
       var speed = 300;
       player.vx = (keys.right ? 1 : 0) * speed - (keys.left ? 1 : 0) * speed;
       if (jumpHeld && player.onGround) {
-        player.vy = -660;
+        player.vy = -590;
         player.onGround = false;
         chirp(720, 0.07, "square", 0.035);
       }
-      player.vy += 1900 * dt;
+      player.vy += 1800 * dt;
       player.x += player.vx * dt;
       player.y += player.vy * dt;
       player.x = clamp(player.x, 8, W - player.w - 8);

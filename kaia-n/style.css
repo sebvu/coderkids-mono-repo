@@ -97,6 +97,7 @@
     box-shadow: 2px 2px 0 var(--ink);
   }
   .chip[aria-pressed="true"] { background: var(--green); color: #fff; }
+.theme-btn { font-family: var(--body); }
   .chip:active { transform: translate(2px, 2px); box-shadow: none; }
 
   /* ---------- hero ---------- */
@@ -285,7 +286,7 @@
     width: min(390px, 92%); background: #fff; border: 3px solid var(--ink);
     border-radius: 16px; padding: 18px; box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
   }
-  .overlay-card h4 { font-size: 1.35rem; text-transform: uppercase; margin-bottom: 6px; }
+  .overlay-card h4, .overlay-card h3 { font-size: 1.35rem; text-transform: uppercase; margin-bottom: 6px; }
   .overlay-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
   .game-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
   .game-tip { color: var(--muted); font-size: 0.8rem; }
@@ -473,7 +474,7 @@
     .memory-grid { gap: 6px; }
     .game-overlay { padding: 8px; }
     .overlay-card { padding: 10px 12px; border-width: 2px; }
-    .overlay-card h4 { font-size: 1rem; margin-bottom: 3px; }
+    .overlay-card h4, .overlay-card h3 { font-size: 1rem; margin-bottom: 3px; }
     .overlay-card p { font-size: 0.74rem; line-height: 1.35; margin-bottom: 8px; }
     .overlay-card .btn { padding: 8px 12px; font-size: 0.75rem; border-width: 2px; }
     .color-tools { grid-template-columns: 1fr; }
