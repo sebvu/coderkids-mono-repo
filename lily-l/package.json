@@ -1,0 +1,11 @@
+{
+  "name": "coderkids-lily-l",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 4111 ."
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "latest",
+    "serve": "latest"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "coderkids-jay-b",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 4109 ."
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "latest",
+    "serve": "latest"
+  }
+}

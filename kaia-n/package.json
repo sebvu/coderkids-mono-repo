@@ -1,0 +1,11 @@
+{
+  "name": "coderkids-kaia-n",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 4110 ."
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "latest",
+    "serve": "latest"
+  }
+}

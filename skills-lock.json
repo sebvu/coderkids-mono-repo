@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "vercel-microfrontends": {
+      "commit": "7366f92c24bb45b872ec91caa433cefa6882a7ca",
+      "computedHash": "7ea5fe49412b7181cfecd4b02db4699a737de4c8834fc39d6f5a40b3d731c306",
+      "skillPath": "skills/vercel-microfrontends/SKILL.md",
+      "source": "vercel/microfrontends",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

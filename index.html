@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Coder Kids · class sites</title>
+    <meta name="description" content="A hallway of handmade websites from the Coder Kids AI class. Pick a name and go in." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #fdfaf4;
+        --card: #ffffff;
+        --ink: #101828;
+        --muted: #52627a;
+        --line: #d9d2c4;
+        --accent: #e0475f;
+        --accent-ink: #ffffff;
+        --shadow: 0 2px 0 rgba(16, 24, 40, 0.14);
+        color-scheme: light;
+      }
+      html[data-theme="dark"] {
+        --bg: #0d1420;
+        --card: #16202f;
+        --ink: #eef3fb;
+        --muted: #a8b6c9;
+        --line: #2a3a4f;
+        --accent: #ff7a8f;
+        --accent-ink: #170a10;
+        --shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-padding-top: 92px; }
+      body {
+        margin: 0;
+        font-family: ui-rounded, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+      .skip { position: absolute; left: 12px; top: -60px; z-index: 9; background: var(--card); color: var(--ink); padding: 10px 14px; border-radius: 10px; font-weight: 700; }
+      .skip:focus { top: 12px; }
+      .wrap { width: min(1080px, 92vw); margin-inline: auto; }
+
+      header.top {
+        position: sticky; top: 0; z-index: 8;
+        background: color-mix(in oklab, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid var(--line);
+      }
+      .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+      .brand span.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 1rem; }
+      .top-tools { display: flex; gap: 8px; align-items: center; }
+      .ghost {
+        font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        background: var(--card); color: var(--ink); border: 2px solid var(--line);
+        border-radius: 999px; padding: 8px 13px; min-height: 40px;
+      }
+      .ghost:hover { border-color: var(--ink); }
+
+      main { padding: 40px 0 70px; }
+      .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 800; color: var(--accent); margin: 0 0 10px; }
+      h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.02; margin: 0 0 14px; letter-spacing: -0.03em; }
+      .lede { max-width: 46ch; color: var(--muted); margin: 0 0 30px; font-size: 1.02rem; }
+
+      ul.kids { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+      .kids a {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; text-decoration: none; color: var(--ink);
+        font-weight: 800; box-shadow: var(--shadow); min-height: 62px;
+      }
+      .kids a:hover, .kids a:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+      .kids .initials { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.78rem; letter-spacing: 0.02em; }
+      .kids .arrow { color: var(--muted); font-size: 0.9rem; }
+      .kids a:hover .arrow { color: var(--accent); }
+
+      .hub-note { margin-top: 34px; border-top: 2px dashed var(--line); padding-top: 16px; color: var(--muted); font-size: 0.86rem; }
+      .hub-note a { color: var(--accent); }
+
+      footer { border-top: 2px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 0.8rem; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kids a:hover, .kids a:focus-visible { transform: none; }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("coderkids.theme");
+          var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = saved || system;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#kids">Skip to the sites</a>
+
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">🌠</span> Coder Kids · class sites</a>
+        <div class="top-tools">
+          <button class="ghost" id="themeBtn" type="button" aria-pressed="false">🌙 Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <p class="eyebrow">Coder Kids AI class</p>
+      <h1>Everybody's website, one hallway.</h1>
+      <p class="lede">Fourteen sites built from fourteen chat logs: stories, comics, colouring, songs and games. Pick a name. Each one is its own little world.</p>
+
+      <ul class="kids" id="kids">
+        <li><a href="./anna-b/"><span>Anna B</span><span class="initials" aria-hidden="true">AB</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./jay-b/"><span>Jay B</span><span class="initials" aria-hidden="true">JB</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./claire-c/"><span>Claire C</span><span class="initials" aria-hidden="true">CC</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./sarah-f/"><span>Sarah F</span><span class="initials" aria-hidden="true">SF</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./henrik-f/"><span>Henrik F</span><span class="initials" aria-hidden="true">HF</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./audrey-j/"><span>Audrey J</span><span class="initials" aria-hidden="true">AJ</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./lily-l/"><span>Lily L</span><span class="initials" aria-hidden="true">LL</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./kaia-n/"><span>Kaia N</span><span class="initials" aria-hidden="true">KN</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./braden-p/"><span>Braden P</span><span class="initials" aria-hidden="true">BP</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./niam-s/"><span>Niam S</span><span class="initials" aria-hidden="true">NS</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./oliver-s/"><span>Oliver S</span><span class="initials" aria-hidden="true">OS</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./ella-u/"><span>Ella U</span><span class="initials" aria-hidden="true">EU</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./bridger-b/"><span>Bridger B</span><span class="initials" aria-hidden="true">BB</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="./bryce-c/"><span>Bryce C</span><span class="initials" aria-hidden="true">BC</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+
+      <p class="hub-note">Every site keeps its own music and a light/dark switch. Nothing loads from outside the class. Built from the kids' own Coder Kids chats.</p>
+    </main>
+
+    <footer class="wrap">
+      <p>Made for the Coder Kids AI class. Each kid's site lives in its own folder and deploys on its own.</p>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("themeBtn");
+        var root = document.documentElement;
+        function paint() {
+          var dark = root.dataset.theme === "dark";
+          btn.textContent = dark ? "☀️ Light" : "🌙 Dark";
+          btn.setAttribute("aria-pressed", String(dark));
+        }
+        paint();
+        btn.addEventListener("click", function () {
+          root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem("coderkids.theme", root.dataset.theme); } catch (e) {}
+          paint();
+        });
+      })();
+    </script>
+  </body>
+</html>

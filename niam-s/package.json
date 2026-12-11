@@ -1,0 +1,11 @@
+{
+  "name": "coderkids-niam-s",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 4112 ."
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "latest",
+    "serve": "latest"
+  }
+}

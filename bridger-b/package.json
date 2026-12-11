@@ -1,0 +1,11 @@
+{
+  "name": "coderkids-bridger-b",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -l 4104 ."
+  },
+  "devDependencies": {
+    "@vercel/microfrontends": "latest",
+    "serve": "latest"
+  }
+}
