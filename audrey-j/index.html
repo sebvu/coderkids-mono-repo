@@ -1,15 +1,1455 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
-</html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Audrey's Tie-Dye Field Day</title>
+<meta name="description" content="Audrey's happy corner: six field-day games, three read-along e-books, the Pumpkin Rock 'n' Roll song, her November cover gallery, a circus cobra who cannot juggle, and a game of Would You Rather." />
+<link rel="stylesheet" href="./style.css" />
+<script>
+  /* set the theme before paint so the page never flashes */
+  (function () {
+    try {
+      var t = localStorage.getItem("audrey.theme");
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="badge" aria-hidden="true">🌼</span><span>Field Day</span></a>
+    <div class="nav-links">
+      <a href="#games">Games</a>
+      <a href="#gym">Gym</a>
+      <a href="#books">Books</a>
+      <a href="#songs">Song</a>
+      <a href="#covers">Covers</a>
+      <a href="#cobra">Cobra</a>
+      <a href="#rather">Rather?</a>
+    </div>
+    <div class="nav-tools">
+      <button class="chip" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Pumpkin Rock and Roll">
+        <span id="musicIcon" aria-hidden="true">🔇</span><span id="musicWord">Music off</span>
+      </button>
+      <button class="chip" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeWord">Dark</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker pink">Tie-dye · county fair · sunshine</span>
+      <h1><span class="line">Audrey's</span><span class="line"><span class="b">Tie-Dye</span></span><span class="line"><span class="p">Field Day</span> 🌼</span></h1>
+      <p class="lede">Ribbons, balance beams, a soccer ball in the tall grass, six games on the gym scoreboard, and three little books with your name on the shelf. A fat cobra in a circus, an album cover that got wilder and wilder, and the happiest kind of noise.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#games">Play the field day 🌼</a>
+        <a class="btn alt" href="#gym">Hit the gym 🤸</a>
+        <a class="btn alt" href="#books">Open a book 📖</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill">🎀 Gymnastics</span>
+        <span class="pill">⚽ Soccer</span>
+        <span class="pill">🌾 A little country</span>
+        <span class="pill">🐍 One failing cobra</span>
+        <span class="pill">💙 Tie-dye blue</span>
+        <span class="pill">✨ Super happy vibe</span>
+        <span class="pill">🎧 Pumpkin rock</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 540 430" role="img" aria-label="A gymnast with a flowing ribbon on a grassy field beside a pumpkin, a guitar, and a sunflower under a tie-dye sky.">
+        <defs>
+          <linearGradient id="a-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eaf7ff"/><stop offset="1" stop-color="#bfe4ff"/>
+          </linearGradient>
+          <linearGradient id="a-hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8e4b6"/><stop offset="1" stop-color="#6cc182"/>
+          </linearGradient>
+          <linearGradient id="a-ribbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8fb1"/><stop offset="1" stop-color="#b8a6f0"/>
+          </linearGradient>
+        </defs>
+        <rect width="540" height="430" fill="url(#a-sky)"/>
+        <g opacity="0.62">
+          <circle cx="86" cy="76" r="66" fill="#ffe1ec"/>
+          <circle cx="452" cy="58" r="54" fill="#eee6ff"/>
+          <circle cx="500" cy="150" r="36" fill="#d6f0ff"/>
+          <circle cx="40" cy="188" r="30" fill="#dff3ff"/>
+        </g>
+        <circle cx="466" cy="82" r="40" fill="#ffd93d" stroke="#17324a" stroke-width="4"/>
+        <g stroke="#17324a" stroke-width="4" stroke-linecap="round">
+          <path d="M466 26v-14M466 138v14M410 82h-14M522 82h14M428 44l-10-10M504 120l10 10M504 44l10-10M428 120l-10 10"/>
+        </g>
+        <path d="M0 306q120-36 270 0t270 0v124H0z" fill="url(#a-hill)" stroke="#17324a" stroke-width="4"/>
+        <g stroke="#2f8c4c" stroke-width="3" stroke-linecap="round">
+          <path d="M56 340q5-22 16-30M92 346q-3-18 4-28M470 344q5-22 16-30M506 350q-3-18 4-28"/>
+        </g>
+        <g stroke="#17324a" stroke-width="2" fill="#fff8d6">
+          <g transform="translate(150 352)"><g><circle cx="0" cy="-7" r="4"/><circle cx="6.7" cy="-3.5" r="4"/><circle cx="6.7" cy="3.5" r="4"/><circle cx="0" cy="7" r="4"/><circle cx="-6.7" cy="3.5" r="4"/><circle cx="-6.7" cy="-3.5" r="4"/></g><circle r="3.4" fill="#ffd93d"/></g>
+          <g transform="translate(392 368)"><g><circle cx="0" cy="-7" r="4"/><circle cx="6.7" cy="-3.5" r="4"/><circle cx="6.7" cy="3.5" r="4"/><circle cx="0" cy="7" r="4"/><circle cx="-6.7" cy="3.5" r="4"/><circle cx="-6.7" cy="-3.5" r="4"/></g><circle r="3.4" fill="#ffd93d"/></g>
+          <g transform="translate(300 392)"><g><circle cx="0" cy="-6" r="3.4"/><circle cx="5.7" cy="-3" r="3.4"/><circle cx="5.7" cy="3" r="3.4"/><circle cx="0" cy="6" r="3.4"/><circle cx="-5.7" cy="3" r="3.4"/><circle cx="-5.7" cy="-3" r="3.4"/></g><circle r="2.8" fill="#ffd93d"/></g>
+          <g transform="translate(72 390)"><g><circle cx="0" cy="-6" r="3.4"/><circle cx="5.7" cy="-3" r="3.4"/><circle cx="5.7" cy="3" r="3.4"/><circle cx="0" cy="6" r="3.4"/><circle cx="-5.7" cy="3" r="3.4"/><circle cx="-5.7" cy="-3" r="3.4"/></g><circle r="2.8" fill="#ffd93d"/></g>
+        </g>
+
+        <!-- pumpkin -->
+        <g transform="translate(410 320)">
+          <ellipse cx="38" cy="52" rx="52" ry="9" fill="#17324a" opacity="0.16"/>
+          <path d="M4 46q0-40 34-40t34 40q-6 16-34 16T4 46z" fill="#f79433" stroke="#17324a" stroke-width="4"/>
+          <path d="M24 12q-8 18 0 46M52 12q8 18 0 46M38 6v56" fill="none" stroke="#b9641c" stroke-width="3"/>
+          <path d="M38 8q2-16 16-20 4 16-8 22z" fill="#5f9e4a" stroke="#17324a" stroke-width="3"/>
+        </g>
+        <!-- guitar -->
+        <g transform="translate(70 248) rotate(-11) scale(0.82)">
+          <ellipse cx="48" cy="124" rx="40" ry="7" fill="#17324a" opacity="0.16"/>
+          <path d="M48 16C34 16 22 26 22 44c0 10 4 16 8 19-6 5-10 13-10 23 0 22 12 34 28 34s28-12 28-34c0-10-4-18-10-23 4-3 8-9 8-19 0-18-12-28-26-28z" fill="#d59a5b" stroke="#17324a" stroke-width="4"/>
+          <path d="M48 18C36 18 26 27 26 44c0 12 6 17 12 20M48 18c12 0 22 9 22 26 0 12-6 17-12 20" fill="none" stroke="#b9793c" stroke-width="3" opacity="0.7"/>
+          <rect x="44" y="-50" width="8" height="72" rx="2" fill="#8b5a2b" stroke="#17324a" stroke-width="3"/>
+          <rect x="39" y="-78" width="18" height="30" rx="5" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+          <g stroke="#17324a" stroke-width="2.4">
+            <path d="M39-70h-7M39-60h-7M39-50h-7M57-70h7M57-60h7M57-50h7"/>
+          </g>
+          <g stroke="#e8d3b6" stroke-width="1.2">
+            <path d="M46-46v146M48-46v146M50-46v146"/>
+          </g>
+          <g stroke="#c9c2b4" stroke-width="1.4" opacity="0.9">
+            <path d="M44-30h8M44-16h8M44-2h8M44 12h8"/>
+          </g>
+          <circle cx="48" cy="72" r="13" fill="#7c4f28" stroke="#17324a" stroke-width="3"/>
+          <rect x="38" y="100" width="20" height="6" rx="2" fill="#5a3b1e" stroke="#17324a" stroke-width="2.4"/>
+          <path d="M20 46q8-6 14-2M20 68q8 6 16 2" fill="none" stroke="#17324a" stroke-width="2.2" opacity="0.55"/>
+        </g>
+        <!-- gymnast -->
+        <g transform="translate(222 196)">
+          <ellipse cx="56" cy="164" rx="62" ry="9" fill="#17324a" opacity="0.16"/>
+          <!-- ribbon -->
+          <path d="M96 60q34-32 52-8 16 20-4 34-16 10-25-1-7-9 6-18 10-7 21-1" fill="none" stroke="url(#a-ribbon)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M96 60q34-32 52-8 16 20-4 34-16 10-25-1-7-9 6-18 10-7 21-1" fill="none" stroke="#17324a" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+          <circle cx="96" cy="62" r="8" fill="#fff" stroke="#17324a" stroke-width="3"/>
+          <!-- legs -->
+          <path d="M38 112q-8 24 6 34 10 8 20 10" fill="none" stroke="#17324a" stroke-width="15" stroke-linecap="round"/>
+          <path d="M38 112q-8 24 6 34 10 8 20 10" fill="none" stroke="#ffc2d6" stroke-width="9" stroke-linecap="round"/>
+          <path d="M54 112q10 22 30 28" fill="none" stroke="#17324a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M54 112q10 22 30 28" fill="none" stroke="#ffc2d6" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#ff8fb1" stroke="#17324a" stroke-width="3">
+            <ellipse cx="64" cy="158" rx="9" ry="4.6" transform="rotate(24 64 158)"/>
+            <ellipse cx="86" cy="144" rx="9" ry="4.6" transform="rotate(48 86 144)"/>
+          </g>
+          <!-- leotard -->
+          <path d="M32 66q22-10 40 0l-4 50q-18 8-32 0z" fill="#ff8fb1" stroke="#17324a" stroke-width="4"/>
+          <path d="M40 68l10 44M64 68l-8 44" stroke="#fff" stroke-width="3" opacity="0.8"/>
+          <!-- arm -->
+          <path d="M70 74q20 4 26-14" fill="none" stroke="#17324a" stroke-width="13" stroke-linecap="round"/>
+          <path d="M70 74q20 4 26-14" fill="none" stroke="#ffd9b3" stroke-width="8" stroke-linecap="round"/>
+          <path d="M34 76q-16 10-18 30" fill="none" stroke="#17324a" stroke-width="13" stroke-linecap="round"/>
+          <path d="M34 76q-16 10-18 30" fill="none" stroke="#ffd9b3" stroke-width="8" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="52" cy="42" r="22" fill="#ffd9b3" stroke="#17324a" stroke-width="4"/>
+          <path d="M30 38q2-24 22-24t22 24q-10-8-22-8t-22 8z" fill="#6b4223" stroke="#17324a" stroke-width="4"/>
+          <path d="M74 34q10-4 8 10-1 8-8 8" fill="#6b4223" stroke="#17324a" stroke-width="3"/>
+          <circle cx="45" cy="42" r="2.6" fill="#17324a"/><circle cx="59" cy="42" r="2.6" fill="#17324a"/>
+          <path d="M46 51q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="38" cy="48" r="3.4" fill="#ff9db0" opacity="0.85"/><circle cx="66" cy="48" r="3.4" fill="#ff9db0" opacity="0.85"/>
+        </g>
+        <!-- sunflowers -->
+        <g transform="translate(320 300)">
+          <path d="M16 66V22" stroke="#2f8c4c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M16 52q-14-4-16-14 12-2 16 8M16 42q12-6 16-16-12-2-16 8" fill="#4f9e64" stroke="#17324a" stroke-width="2.5"/>
+          <g fill="#ffd93d" stroke="#17324a" stroke-width="2.5">
+            <circle cx="16" cy="10" r="6"/><circle cx="16" cy="26" r="6"/><circle cx="8" cy="18" r="6"/><circle cx="24" cy="18" r="6"/>
+            <circle cx="10" cy="8" r="5"/><circle cx="22" cy="8" r="5"/><circle cx="10" cy="28" r="5"/><circle cx="22" cy="28" r="5"/>
+          </g>
+          <circle cx="16" cy="18" r="6.5" fill="#8b5a2b" stroke="#17324a" stroke-width="2.5"/>
+        </g>
+      </svg>
+      <div class="hero-sticker">6 GAMES · 3 BOOKS · <b>1 HAPPY DAY</b></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>STICK THE LANDING</span><b>·</b><span>LEAPING HORSE</span><b>·</b><span>FLOOR MEMORY</span><b>·</b><span>THE COBRA WHO CANNOT JUGGLE</span><b>·</b><span>SUPER HAPPY VIBE</span><b>·</b>
+      <span>STICK THE LANDING</span><b>·</b><span>LEAPING HORSE</span><b>·</b><span>FLOOR MEMORY</span><b>·</b><span>THE COBRA WHO CANNOT JUGGLE</span><b>·</b><span>SUPER HAPPY VIBE</span><b>·</b>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tie" id="games">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">The field day</span>
+          <h2>Three events, <span class="accent-pink">zero</span> pressure</h2>
+        </div>
+        <p>Ribbon, beam, and soccer. Every event has a mouse mode, a button mode, and an arrow-key mode. The only clock is the beam, and it is a friendly one.</p>
+      </div>
+      <div class="arcade">
+        <div class="gtabs" role="tablist" aria-label="Field day events">
+          <button class="gtab" id="tabRibbon" type="button" role="tab" aria-selected="true" aria-controls="paneRibbon"><span class="ico" aria-hidden="true">🎀</span><span>Ribbon Routine<small>timing</small></span></button>
+          <button class="gtab" id="tabBeam" type="button" role="tab" aria-selected="false" aria-controls="paneBeam"><span class="ico" aria-hidden="true">🪵</span><span>Balance Beam<small>steady hands</small></span></button>
+          <button class="gtab" id="tabSoccer" type="button" role="tab" aria-selected="false" aria-controls="paneSoccer"><span class="ico" aria-hidden="true">⚽</span><span>Soccer Shootout<small>aim &amp; kick</small></span></button>
+        </div>
+
+        <div class="pane" id="paneRibbon" role="tabpanel" aria-labelledby="tabRibbon">
+          <div class="pane-head">
+            <div>
+              <span class="pane-kicker">Floor routine · ten moves</span>
+              <h3>Ribbon Routine</h3>
+            </div>
+            <div class="hud"><span class="stat">Moves <b id="ribbonMoves">0 / 10</b></span><span class="stat">Sparkle <b id="ribbonScore">0</b></span><span class="stat">Best <b id="ribbonBest">0</b></span></div>
+          </div>
+          <div class="stage">
+            <canvas id="ribbonCanvas" width="760" height="420" aria-label="Ribbon Routine. Press Space or tap when the flying ribbon crosses the sparkle ring.">Canvas needed for this game.</canvas>
+            <div class="over" id="ribbonOver">
+              <div class="over-card">
+                <h4>Ready, ribbon?</h4>
+                <p>The ribbon swings across the gym. Press when it is inside the sparkle ring to catch a perfect pose.</p>
+                <div class="keys"><span>SPACE</span><span>tap</span></div>
+                <button class="btn" id="ribbonStart" type="button">Start the routine</button>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <button class="btn small blue" id="ribbonCatch" type="button">Catch it!</button>
+            <p class="tip">Space, the button, or tap the gym. Ten catches make a routine.</p>
+          </div>
+        </div>
+
+        <div class="pane" id="paneBeam" role="tabpanel" aria-labelledby="tabBeam" hidden>
+          <div class="pane-head">
+            <div>
+              <span class="pane-kicker">Balance · thirty seconds</span>
+              <h3>Balance Beam</h3>
+            </div>
+            <div class="hud"><span class="stat">Time <b id="beamTime">30</b></span><span class="stat">Wobble <b id="beamWobble">0</b></span><span class="stat">Best <b id="beamBest">0</b></span></div>
+          </div>
+          <div class="stage">
+            <canvas id="beamCanvas" width="760" height="420" aria-label="Balance Beam. Press left or right to push the beam back under the gymnast.">Canvas needed for this game.</canvas>
+            <div class="over" id="beamOver">
+              <div class="over-card">
+                <h4>Up on the beam</h4>
+                <p>The beam tilts. Tap left or right to push it back. Stay up for thirty seconds.</p>
+                <div class="keys"><span>← →</span><span>A D</span></div>
+                <button class="btn green" id="beamStart" type="button">Climb up</button>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <button class="pad" id="beamLeft" type="button" aria-label="Push left">◀</button>
+            <button class="pad" id="beamRight" type="button" aria-label="Push right">▶</button>
+            <button class="btn small alt" id="beamCatch" type="button">Steady</button>
+            <p class="tip">Tap and hold, or use the arrow keys. The wobble gets bouncier as you go.</p>
+          </div>
+        </div>
+
+        <div class="pane" id="paneSoccer" role="tabpanel" aria-labelledby="tabSoccer" hidden>
+          <div class="pane-head">
+            <div>
+              <span class="pane-kicker">County cup · eight shots</span>
+              <h3>Soccer Shootout</h3>
+            </div>
+            <div class="hud"><span class="stat">Goals <b id="soccerGoals">0</b></span><span class="stat">Shots <b id="soccerShots">0 / 8</b></span><span class="stat">Best <b id="soccerBest">0</b></span></div>
+          </div>
+          <div class="stage">
+            <canvas id="soccerCanvas" width="760" height="420" aria-label="Soccer Shootout. Aim the moving marker and tap to shoot at the goal.">Canvas needed for this game.</canvas>
+            <div class="over" id="soccerOver">
+              <div class="over-card">
+                <h4>County cup final</h4>
+                <p>The goal is small and the keeper is quick. Tap where you want the ball to go, and make it count.</p>
+                <div class="keys"><span>tap the goal</span><span>SPACE</span></div>
+                <button class="btn" id="soccerStart" type="button">Take the first shot</button>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <p class="tip">Tap or click inside the goal to shoot. The keeper guesses. Eight shots, then a score.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warm gym" id="gym">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">The gym scoreboard</span>
+          <h2>Chalk up, <span class="accent-pink">three more</span> events</h2>
+        </div>
+        <p>You asked for more games, so here are three. Stick your landings, leap the water jumps, and remember the whole routine. The scoreboard clacks, the chalk puffs, everybody claps.</p>
+      </div>
+      <div class="board">
+        <div class="board-head">
+          <span class="board-label">🥇 GYM SCOREBOARD 🥇</span>
+          <span class="board-note">best scores stay stuck on the board</span>
+        </div>
+        <div class="board-grid">
+
+          <article class="gcard">
+            <div class="gcard-top">
+              <span class="gcard-ico" aria-hidden="true">🤸</span>
+              <div>
+                <h3>Stick the Landing</h3>
+                <p class="gcard-sub">Timing · eight landings</p>
+              </div>
+            </div>
+            <div class="scoreboard">
+              <span class="sb"><i>Landings</i><b id="landClean">0 / 8</b></span>
+              <span class="sb"><i>Wobbles</i><b id="landWobble">0 / 3</b></span>
+              <span class="sb"><i>Best</i><b id="landBest">0</b></span>
+            </div>
+            <div class="gstage">
+              <canvas id="landCanvas" width="740" height="360" tabindex="0" aria-label="Stick the Landing. Press Space or tap when the swinging gymnast is over the green mat.">Canvas needed for this game.</canvas>
+              <div class="over" id="landOver">
+                <div class="over-card">
+                  <h4>Chalk your hands</h4>
+                  <p>The gymnast swings over the mat. Press when she is above the green patch to stick it. Three wobbles and you're down.</p>
+                  <div class="keys"><span>SPACE</span><span>tap</span></div>
+                  <button class="btn" id="landStart" type="button">Take the swing</button>
+                </div>
+              </div>
+            </div>
+            <div class="gbar">
+              <button class="pad wide" id="landHit" type="button">Land!</button>
+              <p class="tip">Eight landings. The green patch gets smaller every time.</p>
+            </div>
+          </article>
+
+          <article class="gcard">
+            <div class="gcard-top">
+              <span class="gcard-ico" aria-hidden="true">🐎</span>
+              <div>
+                <h3>Leaping Horse</h3>
+                <p class="gcard-sub">Runner · clear the jumps</p>
+              </div>
+            </div>
+            <div class="scoreboard">
+              <span class="sb"><i>Metres</i><b id="horseDist">0</b></span>
+              <span class="sb"><i>Rails</i><b id="horseRail">0 / 3</b></span>
+              <span class="sb"><i>Best</i><b id="horseBest">0</b></span>
+            </div>
+            <div class="gstage">
+              <canvas id="horseCanvas" width="740" height="360" tabindex="0" aria-label="Leaping Horse. Press Space, the up arrow, or tap to jump over hay bales and water jumps.">Canvas needed for this game.</canvas>
+              <div class="over" id="horseOver">
+                <div class="over-card">
+                  <h4>Over the first jump</h4>
+                  <p>He leaps, you time it. Press to jump the hay bales and the water. Fast legs, high knees. Three rails down and the round is over.</p>
+                  <div class="keys"><span>SPACE</span><span>↑</span><span>tap</span></div>
+                  <button class="btn green" id="horseStart" type="button">Ride out</button>
+                </div>
+              </div>
+            </div>
+            <div class="gbar">
+              <button class="pad wide" id="horseJump" type="button">Jump!</button>
+              <p class="tip">Five hundred metres is a clear round. Hold on.</p>
+            </div>
+          </article>
+
+          <article class="gcard">
+            <div class="gcard-top">
+              <span class="gcard-ico" aria-hidden="true">🎼</span>
+              <div>
+                <h3>Floor Routine</h3>
+                <p class="gcard-sub">Memory · follow the moves</p>
+              </div>
+            </div>
+            <div class="scoreboard">
+              <span class="sb"><i>Beat</i><b id="floorLevel">0</b></span>
+              <span class="sb"><i>Lives</i><b id="floorLives">3</b></span>
+              <span class="sb"><i>Best</i><b id="floorBest">0</b></span>
+            </div>
+            <div class="gstage">
+              <canvas id="floorCanvas" width="740" height="360" tabindex="0" aria-label="Floor Routine memory game. Watch the four floor mats light up, then repeat the order with keys 1 to 4, the pads, or by tapping the mats.">Canvas needed for this game.</canvas>
+              <div class="over" id="floorOver">
+                <div class="over-card">
+                  <h4>The mat is set</h4>
+                  <p>The routine plays once. Repeat it back exactly, one beat longer each time. Eight beats and the judges hold up a ten.</p>
+                  <div class="keys"><span>1 2 3 4</span><span>tap the mats</span></div>
+                  <button class="btn blue" id="floorStart" type="button">Show me beat one</button>
+                </div>
+              </div>
+            </div>
+            <div class="gbar">
+              <button class="pad" data-move="1" type="button" aria-label="Move one">1</button>
+              <button class="pad" data-move="2" type="button" aria-label="Move two">2</button>
+              <button class="pad" data-move="3" type="button" aria-label="Move three">3</button>
+              <button class="pad" data-move="4" type="button" aria-label="Move four">4</button>
+            </div>
+            <p class="tip">Watch, then copy. The mats flash in order.</p>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section alt" id="books">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker blue">The reading nook</span>
+          <h2>Three books about <span class="accent-blue">being brave</span></h2>
+        </div>
+        <p>Short, sweet, and made to be read out loud. Pick a book from the shelf, turn the pages, and let the story reader say it with you.</p>
+      </div>
+      <div class="book-layout">
+        <div class="shelf" role="group" aria-label="Choose a book">
+          <button type="button" data-book="0" aria-pressed="true">
+            <span class="mini-book" style="background:#ffd6e4" aria-hidden="true">🎀</span>
+            <span><b>The Ribbon That Wouldn't Stop</b><small>6 pages · bravery</small></span>
+          </button>
+          <button type="button" data-book="1" aria-pressed="false">
+            <span class="mini-book" style="background:#cfe9ff" aria-hidden="true">🌾</span>
+            <span><b>County Fair Blue</b><small>6 pages · belonging</small></span>
+          </button>
+          <button type="button" data-book="2" aria-pressed="false">
+            <span class="mini-book" style="background:#d9f5dd" aria-hidden="true">⚽</span>
+            <span><b>The Goal in the Tall Grass</b><small>6 pages · practice</small></span>
+          </button>
+          <div class="bookmark-row">
+            <span class="bookmark" id="bookMark">Saved · book 1, page 1</span>
+          </div>
+        </div>
+
+        <div class="reader" id="reader">
+          <div class="book-pages" id="bookPages">
+            <!-- BOOK 1 -->
+            <article class="page on" data-book="0" data-page="0" data-title="The Ribbon That Wouldn't Stop">
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="A pink ribbon loops out of an open gym bag in the morning.">
+                  <rect width="760" height="220" fill="#fff1f6"/>
+                  <circle cx="640" cy="52" r="32" fill="#ffe28a" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 180q150-30 380-4t380-6v50H0z" fill="#ffd9e7" stroke="#17324a" stroke-width="4"/>
+                  <ellipse cx="376" cy="184" rx="120" ry="10" fill="#17324a" opacity="0.12"/>
+                  <g transform="translate(276 112)">
+                    <path d="M24 22h188q12 0 9 14l-14 40q-4 12-18 12H47q-14 0-18-12L15 36q-3-14 9-14z" fill="#b8a6f0" stroke="#17324a" stroke-width="4"/>
+                    <path d="M26 40h188" fill="none" stroke="#17324a" stroke-width="3.5" stroke-dasharray="7 6"/>
+                    <path d="M60 22q2-24 58-24t58 24" fill="none" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M50 62h26v20H50zM176 62h22v20h-22z" fill="#96d3f7" stroke="#17324a" stroke-width="3"/>
+                    <circle cx="94" cy="52" r="5" fill="#fff" stroke="#17324a" stroke-width="3"/>
+                  </g>
+                  <path d="M466 118q30 14 48-4t20-30" fill="none" stroke="#ff8fb1" stroke-width="11" stroke-linecap="round"/>
+                  <g transform="translate(532 76) rotate(-8) scale(0.62)">
+                    <path d="M0 0q-40-32-56-6-12 24 16 31 24 5 40-12" fill="none" stroke="#ff8fb1" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M0 0q40-32 56-6 12 24-16 31-24 5-40-12" fill="none" stroke="#ff8fb1" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M-4 12q-20 26-48 34M4 12q20 24 46 26" fill="none" stroke="#ff8fb1" stroke-width="11" stroke-linecap="round"/>
+                    <circle cx="0" cy="2" r="9" fill="#fff" stroke="#17324a" stroke-width="3"/>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="2.5"><circle cx="150" cy="54" r="4"/><circle cx="672" cy="132" r="4"/><circle cx="704" cy="84" r="3"/></g>
+</svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 1 · The Ribbon Wakes Up</h3>
+                <p>On a Tuesday that smelled like chalk and oranges, Audrey's ribbon slipped out of her gym bag all by itself.</p>
+                <p>"Where are you going?" Audrey asked.</p>
+                <p>The ribbon did not answer. It just danced out the door, pink as a birthday candle, and waited.</p>
+              </div>
+            </article>
+            <article class="page" data-book="0" data-page="1" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="The ribbon leads Audrey down a path past the gym and into the trees.">
+                  <rect width="760" height="220" fill="#eaf7ff"/>
+                  <path d="M0 170q190 10 380 2t380-2v50H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 188q210-12 380-6t380 10v28H0z" fill="#e8d6b8" stroke="#17324a" stroke-width="4"/>
+                  <path d="M18 202q200-12 360-6t366 14" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 10"/>
+                  <g>
+                    <rect x="36" y="116" width="152" height="64" fill="#c9e6f8" stroke="#17324a" stroke-width="4"/>
+                    <rect x="28" y="106" width="168" height="16" fill="#2a6f97" stroke="#17324a" stroke-width="4"/>
+                    <rect x="72" y="124" width="80" height="16" fill="#fff" stroke="#17324a" stroke-width="3"/>
+                    <text x="112" y="136" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#17324a">GYM</text>
+                    <rect x="48" y="148" width="24" height="26" fill="#fff" stroke="#17324a" stroke-width="3"/>
+                    <path d="M60 148v26M48 160h24" stroke="#17324a" stroke-width="2"/>
+                    <rect x="152" y="148" width="24" height="26" fill="#fff" stroke="#17324a" stroke-width="3"/>
+                    <path d="M164 148v26M152 160h24" stroke="#17324a" stroke-width="2"/>
+                    <rect x="96" y="150" width="32" height="30" fill="#96d3f7" stroke="#17324a" stroke-width="3"/>
+                    <path d="M112 150v30" stroke="#17324a" stroke-width="2"/>
+                    <circle cx="105" cy="166" r="2.2" fill="#17324a"/><circle cx="119" cy="166" r="2.2" fill="#17324a"/>
+                    <rect x="90" y="180" width="44" height="5" fill="#b8c6d2" stroke="#17324a" stroke-width="2.4"/>
+                  </g>
+                  <g transform="translate(252 166)">
+                    <path d="M0 18V4M-7 18h14" stroke="#17324a" stroke-width="4"/>
+                    <path d="M-12 4h24l-4 8h-16z" fill="#c9d6df" stroke="#17324a" stroke-width="3"/>
+                    <path d="M0 4q0-10 7-12" fill="none" stroke="#4fa3d1" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="7" cy="-9" r="2.2" fill="#4fa3d1"/>
+                  </g>
+                  <g transform="translate(640 128)">
+                    <path d="M0 58V16" stroke="#8b5a2b" stroke-width="16" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="40" fill="#79c98c" stroke="#17324a" stroke-width="4"/>
+                    <circle cx="-22" cy="-16" r="20" fill="#79c98c" stroke="#17324a" stroke-width="4"/>
+                    <circle cx="22" cy="-14" r="18" fill="#79c98c" stroke="#17324a" stroke-width="4"/>
+                  </g>
+                  <g transform="translate(682 142)">
+                    <path d="M0 44V18" stroke="#8b5a2b" stroke-width="12" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="28" fill="#79c98c" stroke="#17324a" stroke-width="4"/>
+                  </g>
+                  <g transform="translate(402 116)">
+                    <path d="M-6 50l-10 30M8 50l10 28" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-6 50l-9 26M8 50l9 24" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-14 82l-9 5M19 80l10 5" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-8 14q18-6 26 2l-5 34h-28z" fill="#ff8fb1" stroke="#17324a" stroke-width="4"/>
+                    <path d="M9 22l20-6M-4 26l-18 12" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-12 19-2" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q-10 3-12 16 5-6 13-8z" fill="#6b4223" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-4" cy="1" r="2.2" fill="#17324a"/><circle cx="6" cy="1" r="2.2" fill="#17324a"/>
+                    <path d="M-4 9q6 5 11 0" fill="none" stroke="#17324a" stroke-width="2.3"/>
+                  </g>
+                  <path d="M430 132q42-44 78-26t-14 44-38 2 14-22" fill="none" stroke="#ff8fb1" stroke-width="9" stroke-linecap="round"/>
+                  <g fill="#fff" stroke="#17324a" stroke-width="2.5"><circle cx="250" cy="70" r="4"/><circle cx="560" cy="60" r="4"/><circle cx="300" cy="100" r="3"/></g>
+</svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 2 · Follow the Pink</h3>
+                <p>Audrey pulled on her sneakers and followed. Out past the gym, past the water fountain, and into the trees where the path turned to gold.</p>
+                <p>"You know I have practice," she said. "You know the routine has a new part."</p>
+                <p>The ribbon floated just ahead, always a hop out of reach. It looked, somehow, like it was smiling.</p>
+              </div>
+            </article>
+            <article class="page" data-book="0" data-page="2" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="The ribbon tangles high in a maple tree while Audrey looks up.">
+                  <rect width="760" height="220" fill="#fff6df"/>
+                  <path d="M0 184q190-20 380 0t380-2v38H0z" fill="#ffe0a3" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(566 0)">
+                    <path d="M28 190q-14-96 10-150" fill="none" stroke="#8b5a2b" stroke-width="24" stroke-linecap="round"/>
+                    <g fill="#f79433" stroke="#17324a" stroke-width="4">
+                      <ellipse cx="22" cy="44" rx="42" ry="30"/><ellipse cx="74" cy="30" rx="46" ry="30"/>
+                      <ellipse cx="126" cy="50" rx="38" ry="28"/><ellipse cx="34" cy="84" rx="40" ry="27"/>
+                      <ellipse cx="98" cy="84" rx="44" ry="29"/><ellipse cx="66" cy="14" rx="40" ry="24"/>
+                    </g>
+                    <g fill="none" stroke="#c76f22" stroke-width="3" stroke-linecap="round">
+                      <path d="M18 40l24 18M74 26l12 18M126 46l-14 14M34 80l18 10M98 80l-12 12"/>
+                    </g>
+                  </g>
+                  <path d="M540 44q42 2 32 30-8 22-38 14-24-6-24 14 0 16 26 18" fill="none" stroke="#ff8fb1" stroke-width="10" stroke-linecap="round"/>
+                  <g transform="translate(452 120)">
+                    <circle cx="0" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-10-8q9-13 21-2" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-5" cy="0" r="2.2" fill="#17324a"/><circle cx="6" cy="0" r="2.2" fill="#17324a"/>
+                    <path d="M-5 9q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.5"/>
+                    <path d="M-13 17q14-6 26 0l-2 30q-11 5-22 0z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M-10 20q-12-16-8-34M12 20q14-18 20-32" fill="none" stroke="#ffd9b3" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-8 47l-4 40M10 47l12 32" fill="none" stroke="#17324a" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M-8 47l-4 36M10 47l10 28" fill="none" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-12 87l-8 6M22 79l8 4" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="2"><circle cx="120" cy="60" r="4"/><circle cx="200" cy="96" r="3"/><circle cx="660" cy="150" r="3"/></g>
+</svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 3 · Stuck in the Maple</h3>
+                <p>The ribbon sailed up, up, up — and stopped. It was tangled in the oldest maple tree in the park, fluttering like a small pink flag.</p>
+                <p>Audrey put her hands on her hips. "I can't climb that in gymnastics shoes."</p>
+                <p>But she climbed anyway. Slowly. One careful branch at a time, the way Coach Rosa taught her: look first, then move.</p>
+              </div>
+            </article>
+            <article class="page" data-book="0" data-page="3" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey balances on a branch and untangles the ribbon.">
+                  <rect width="760" height="220" fill="#e9f7ff"/>
+                  <path d="M0 204q220-14 400 0t360 0v16H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
+                  <g>
+                    <path d="M150 214q6-120 40-190" fill="none" stroke="#8b5a2b" stroke-width="28" stroke-linecap="round"/>
+                    <path d="M196 98q70-24 200-24t210 12" fill="none" stroke="#8b5a2b" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M206 82q-56-20-60-58 50 2 66 40M300 68q-18-44 20-56 14 40-8 58M470 54q18-42 58-34-8 38-48 44M610 60q42-24 68 2-34 24-64 10M182 22q-30-18-64-4 26 22 58 12M232 12q10-26 44-22-8 26-38 32" fill="#f79433" stroke="#17324a" stroke-width="4"/>
+                  </g>
+                  <g transform="translate(-84 32)"><path d="M560 26q44 0 34 26-6 20-36 14-22-4-22 14 0 16 24 16" fill="none" stroke="#ff8fb1" stroke-width="9" stroke-linecap="round"/></g>
+                  <g transform="translate(430 19)">
+                    <circle cx="0" cy="0" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-12 19-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="4" cy="-1" r="2" fill="#17324a"/>
+                    <path d="M2 7q5 4 9-1" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M-12 16q12-6 24 0l-1 26q-11 4-22 0z" fill="#ff8fb1" stroke="#17324a" stroke-width="3.8"/>
+                    <path d="M-10 18q-18-4-30 0M10 18q18-6 32-2" fill="none" stroke="#ffd9b3" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-8 41l-4 30M8 41l4 30" fill="none" stroke="#17324a" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M-8 41l-4 26M8 41l4 26" fill="none" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-12 70l-8 8M12 70l8 8" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-8 52q-18 2-26 12M8 52q18 2 24 14" fill="none" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="2"><circle cx="600" cy="130" r="3"/><circle cx="650" cy="90" r="4"/><circle cx="120" cy="140" r="3"/></g>
+</svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 4 · A Branch and a Breath</h3>
+                <p>At the top, the branch was skinny as a pencil. Audrey spread her arms and breathed out through her nose, just like on the beam.</p>
+                <p>She untangled the ribbon one loop at a time. "You made me climb a whole tree," she told it.</p>
+                <p>The ribbon wrapped around her wrist and squeezed, which is how a ribbon says sorry.</p>
+              </div>
+            </article>
+            <article class="page" data-book="0" data-page="4" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Back in the gym, Audrey performs a ribbon routine in front of her coach.">
+                  <rect width="760" height="220" fill="#eef8ff"/>
+                  <path d="M0 178h760v42H0z" fill="#cfe9ff" stroke="#17324a" stroke-width="4"/>
+                  <g stroke="#96d3f7" stroke-width="4" stroke-dasharray="12 10"><path d="M0 40h760M0 112h760"/></g>
+                  <rect x="660" y="120" width="60" height="58" fill="#c9e6f8" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(690 150)">
+                    <circle cx="0" cy="0" r="22" fill="#fff" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M0 0v-13M0 0l9 6" stroke="#17324a" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="2.4" fill="#17324a"/>
+                  </g>
+                  <g transform="translate(300 70)">
+                    <ellipse cx="40" cy="110" rx="60" ry="8" fill="#17324a" opacity="0.14"/>
+                    <path d="M10 44q16 34 78-8 44-28 86 6" fill="none" stroke="#ff8fb1" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-10 18-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-4" cy="0" r="2" fill="#17324a"/><circle cx="6" cy="0" r="2" fill="#17324a"/>
+                    <path d="M-4 8q5 4 10 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M-8 16q22 6 28 34l-30 18z" fill="#ff8fb1" stroke="#17324a" stroke-width="4"/>
+                    <path d="M4 66q12 10 26 2l-4 34-24 2z" fill="#ffc2d6" stroke="#17324a" stroke-width="4"/>
+                    <path d="M14 100q12 6 22 20M2 100q-10 10-14 24" fill="none" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M14 100q10 6 18 18M2 100q-8 10-10 20" fill="none" stroke="#ffd9b3" stroke-width="4"/>
+                    <path d="M26 26l-14 18" fill="none" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M26 26l-14 18" fill="none" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-8 26l-18 10" fill="none" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-8 26l-18 10" fill="none" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(500 164)">
+                    <path d="M0 0h84M6 0v14M78 0v14" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M0 -8h84" stroke="#b8824f" stroke-width="9"/>
+                  </g>
+                  <g transform="translate(546 116)">
+                    <circle cx="0" cy="0" r="14" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-15-7q2-14 15-14t15 14z" fill="#e63946" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-18-6h36" stroke="#17324a" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="-5" cy="2" r="2" fill="#17324a"/><circle cx="5" cy="2" r="2" fill="#17324a"/>
+                    <path d="M-5 9q5 4 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-20 40q0-34 20-34t20 34z" fill="#2a6f97" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-16 14l-12 20M16 14l16 16" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-10 40l14 2M10 40l12 2" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M4 42v14M22 42v14" stroke="#17324a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M0 56l-6 5M26 56l6 5" stroke="#17324a" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 5 · The New Part</h3>
+                <p>They got back to the gym just as Coach Rosa looked at her watch. Audrey's cheeks were red and there was a leaf in her hair.</p>
+                <p>"You're late," said Coach. Then she saw the ribbon, still wrapped around Audrey's wrist. "And you found the new part."</p>
+                <p>Audrey blinked. "The new part?"</p>
+                <p>"The tree climb," Coach said. "I put it in the routine yesterday. You just did it before the music."</p>
+              </div>
+            </article>
+            <article class="page" data-book="0" data-page="5" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey holds the ribbon up proudly after her routine, and the ribbon writes a heart in the air.">
+                  <rect width="760" height="220" fill="#fff1f6"/>
+                  <circle cx="380" cy="200" r="150" fill="#ffe1ec"/>
+                  <g transform="translate(356 12) scale(0.84)">
+                    <path d="M0 34q26-30 52 0 26-30 52 0 30 34-52 84-82-50-52-84z" fill="#ff8fb1" stroke="#17324a" stroke-width="4"/>
+                    <path d="M2 36q24-27 50 0 26-27 50 0" fill="none" stroke="#ffd0e0" stroke-width="5" opacity="0.7"/>
+                  </g>
+                  <path d="M352 98q18 8 40 4" fill="none" stroke="#ff8fb1" stroke-width="10" stroke-linecap="round"/>
+                  <g transform="translate(330 104)">
+                    <circle cx="0" cy="0" r="18" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-10-8q8-12 20-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-5" cy="0" r="2.2" fill="#17324a"/><circle cx="6" cy="0" r="2.2" fill="#17324a"/>
+                    <path d="M-5 9q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.5"/>
+                    <path d="M-8 18q24 8 30 40l-34 18z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M8 74v24M-4 74v22" stroke="#17324a" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M8 74v20M-4 74v18" stroke="#ffd9b3" stroke-width="5"/>
+                    <path d="M8 26q18-6 24-22" fill="none" stroke="#17324a" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M8 26q16-6 22-20" fill="none" stroke="#ffd9b3" stroke-width="5"/>
+                    <path d="M-8 26l-18 12" fill="none" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g fill="#ffd93d" stroke="#17324a" stroke-width="2.5"><circle cx="190" cy="70" r="6"/><circle cx="570" cy="54" r="6"/><circle cx="620" cy="130" r="5"/></g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 6 · Pink in the Air</h3>
+                <p>The music started. Audrey did the whole routine, and when she got to the new part, she climbed the rope like it was the maple tree.</p>
+                <p>The ribbon followed every move. At the end it drew a heart in the air, right over her head.</p>
+                <p>Coach Rosa clapped. "Same time tomorrow?"</p>
+                <p>Audrey looked at the ribbon. "Same time tomorrow," she said. "But maybe we take the path."</p>
+                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+              </div>
+            </article>
+
+            <!-- BOOK 2 -->
+            <article class="page" data-book="1" data-page="0" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="A blue tie-dye shirt hangs on a clothesline at a county fair.">
+                  <rect width="760" height="220" fill="#eaf7ff"/>
+                  <path d="M0 176q190-26 380 0t380-4v48H0z" fill="#ffd9b3" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 92q190 18 380 0t380 0" fill="none" stroke="#17324a" stroke-width="3"/>
+                  <g transform="translate(310 34)">
+                    <path d="M30 16L0 4M110 16l30-12" stroke="#17324a" stroke-width="3"/>
+                    <path d="M24 12q42-14 92 0l18 34-22 14-10-14v108q-32 10-64 0V46L28 60 6 46z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <g fill="none" stroke="#fff" stroke-width="7" opacity="0.85">
+                      <circle cx="58" cy="70" r="22"/><circle cx="98" cy="112" r="28"/><circle cx="66" cy="150" r="18"/>
+                    </g>
+                    <g fill="none" stroke="#2a6f97" stroke-width="3" opacity="0.6">
+                      <circle cx="58" cy="70" r="10"/><circle cx="98" cy="112" r="12"/><circle cx="66" cy="150" r="8"/>
+                    </g>
+                  </g>
+                  <g transform="translate(120 144)" stroke="#17324a" stroke-width="3.6">
+                    <path d="M-40 40h80l-10 34h-60z" fill="#ff8fb1"/>
+                    <path d="M-40 44q-14 16 4 24M40 44q14 16-4 24" fill="none" stroke-width="3"/>
+                    <g stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M-30 56v-20M-10 58v-26M10 56v-18M30 58v-24"/>
+                    </g>
+                  </g>
+                  <g transform="translate(596 54)">
+                    <path d="M0 90V0M0 30l-24-14M0 52l26-12" fill="none" stroke="#17324a" stroke-width="3.6" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(706 42)">
+                    <circle cx="0" cy="0" r="17" fill="#ffe28a" stroke="#17324a" stroke-width="3"/>
+                    <g stroke="#17324a" stroke-width="3" stroke-linecap="round">
+                      <path d="M0-26v-8M0 26v8M-26 0h-8M26 0h8M-19-19l-6-6M19 19l6 6M19-19l6-6M-19 19l-6 6"/>
+                    </g>
+                  </g>
+                  <g fill="#96d3f7" stroke="#17324a" stroke-width="2.5">
+                    <rect x="330" y="84" width="12" height="20" rx="3"/><rect x="420" y="84" width="12" height="20" rx="3"/>
+                    <path d="M330 88h12M420 88h12" stroke="#fff" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 1 · The Shirt on the Line</h3>
+                <p>The county fair had a pie table, a goat tent, and a clothesline full of things people made. Audrey's tie-dye shirt hung at the very end, light blue with white swirls like weather.</p>
+                <p>A judge with a clipboard stopped in front of it. "Who made this one?"</p>
+                <p>Audrey's hand went up before her worry could stop it.</p>
+              </div>
+            </article>
+            <article class="page" data-book="1" data-page="1" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="The judge holds the blue tie-dye shirt up and nods while Audrey watches.">
+                  <rect width="760" height="220" fill="#fff9ee"/>
+                  <path d="M0 184h760v36H0z" fill="#ffe0a3" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(262 34)">
+                    <path d="M-8 96v26M9 96v22" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-8 96v22M9 96v18" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-12 121l-8 6M13 117l8 4" stroke="#17324a" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-15 18q15-6 30 0l6 24h-42z" fill="#2a6f97" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-16 96q4-58 16-58t16 58z" fill="#2a6f97" stroke="#17324a" stroke-width="4"/>
+                    <path d="M12 26l44-14 34 22" stroke="#17324a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M12 26l44-14 32 20" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M-12 28l-14 24" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-12 28l-12 22" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round"/>
+                    <g transform="rotate(-14 -28 60)">
+                      <rect x="-38" y="44" width="26" height="34" rx="2" fill="#fff" stroke="#17324a" stroke-width="2.5"/>
+                      <path d="M-33 52h16M-33 60h16M-33 68h10" stroke="#17324a" stroke-width="2"/>
+                      <rect x="-36" y="40" width="22" height="6" rx="2" fill="#b8824f" stroke="#17324a" stroke-width="2"/>
+                    </g>
+                    <circle cx="0" cy="0" r="17" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-10-9q9-13 20-2" fill="#8b5a2b" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-15" cy="-12" r="7" fill="#8b5a2b" stroke="#17324a" stroke-width="3"/>
+                    <circle cx="-5" cy="2" r="4.4" fill="none" stroke="#17324a" stroke-width="2"/>
+                    <circle cx="7" cy="2" r="4.4" fill="none" stroke="#17324a" stroke-width="2"/>
+                    <path d="M-5 2h12" stroke="#17324a" stroke-width="2"/>
+                    <path d="M-4 12q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                  </g>
+                  <g transform="translate(318 56) scale(0.82)">
+                    <path d="M24 12q42-14 92 0l18 34-22 14-10-14v84q-32 10-64 0V46L28 60 6 46z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <g fill="none" stroke="#fff" stroke-width="7" opacity="0.9"><circle cx="58" cy="66" r="20"/><circle cx="96" cy="104" r="24"/></g>
+                  </g>
+                  <g transform="translate(602 58)">
+                    <path d="M-8 58v34M8 58v34" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-8 58v30M8 58v30" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-12 90l-8 6M12 90l8 6" stroke="#17324a" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-14 22q14-6 28 0l4 40h-36z" fill="#ff8fb1" stroke="#17324a" stroke-width="3.6"/>
+                    <path d="M-13 24l-12 34M13 24l12 34" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-12 18-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-9q-4 10 0 20" fill="#6b4223" stroke="#17324a" stroke-width="3"/>
+                    <circle cx="-5" cy="1" r="4.4" fill="none" stroke="#17324a" stroke-width="2"/>
+                    <circle cx="6" cy="1" r="4.4" fill="none" stroke="#17324a" stroke-width="2"/>
+                    <path d="M-5 1h11" stroke="#17324a" stroke-width="2"/>
+                    <path d="M-4 11q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 2 · The Clipboard</h3>
+                <p>The judge held the shirt up to the sun. "Look at those circles," she said. "You tied them yourself?"</p>
+                <p>"Rubber bands," Audrey said. "And a bucket. It took three tries."</p>
+                <p>The judge wrote something long on her clipboard. Audrey tried to read it upside down, which never works.</p>
+              </div>
+            </article>
+            <article class="page" data-book="1" data-page="2" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="A blue ribbon pinned to the shirt flutters in the breeze.">
+                  <rect width="760" height="220" fill="#dff2ff"/>
+                  <circle cx="380" cy="118" r="118" fill="#fff" opacity="0.5"/>
+                  <g transform="translate(330 50)">
+                    <path d="M24 12q42-14 92 0l18 34-22 14-10-14v84q-32 10-64 0V46L28 60 6 46z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <g fill="none" stroke="#fff" stroke-width="7"><circle cx="58" cy="66" r="20"/><circle cx="96" cy="104" r="24"/></g>
+                  </g>
+                  <g transform="translate(370 88) scale(0.7) rotate(-6)">
+                    <circle cx="0" cy="8" r="8" fill="#ffd93d" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-10 16l-18 50 26-12 12 20 12-20 26 12-18-50z" fill="#2f7de0" stroke="#17324a" stroke-width="3.5"/>
+                    <text x="14" y="52" font-family="Arial Black, sans-serif" font-size="13" fill="#fff" text-anchor="middle" transform="rotate(6 14 52)">1</text>
+                  </g>
+                  <g fill="#ff8fb1" stroke="#17324a" stroke-width="2"><path d="M160 56l6 14 14 2-10 10 2 14-12-8-12 8 2-14-10-10 14-2z"/><path d="M620 140l5 12 12 2-9 8 2 12-10-7-10 7 2-12-9-8 12-2z"/></g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 3 · Blue Ribbon</h3>
+                <p>When the judges came back, there was a blue ribbon on Audrey's shirt. First place. The loudspeaker said her whole name, all three parts.</p>
+                <p>A lady from the newspaper wanted a picture. "Hold it up! Big smile!"</p>
+                <p>Audrey held up the shirt. She smiled so big her eyes went small.</p>
+              </div>
+            </article>
+            <article class="page" data-book="1" data-page="3" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="A younger kid at the fair admires the shirt and Audrey kneels to talk.">
+                  <rect width="760" height="220" fill="#fff4e2"/>
+                  <path d="M0 180h760v40H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(260 48)">
+                    <circle cx="0" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-12 18-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-5" cy="1" r="2.2" fill="#17324a"/><circle cx="6" cy="1" r="2.2" fill="#17324a"/>
+                    <path d="M-5 10q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M-15 16q15-6 30 0l4 22h-38z" fill="#96d3f7" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-15 94q3-56 15-56t15 56z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M-14 24l-18 26M14 24l18 26" stroke="#ffd9b3" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-8 92v38M9 92v34" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-8 92v34M9 92v30" stroke="#ffd9b3" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-12 132l-8 6M13 128l8 4" stroke="#17324a" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(474 92)">
+                    <path d="M-7 64v16M8 64v16" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M-7 64v13M8 64v13" stroke="#ffd9b3" stroke-width="3.8" stroke-linecap="round"/>
+                    <path d="M-11 79l-7 5M11 79l7 5" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-15 20q15-7 30 0l3 30q-18 7-36 0z" fill="#ff8fb1" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9 21L-6 9M9 21L6 9" stroke="#2a6f97" stroke-width="3.5"/>
+                    <path d="M-14 26L-33 40M14 26L32 38" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="17" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-11-6q10-14 23-3" fill="#d9a55c" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="-5" cy="1" r="2.4" fill="#17324a"/><circle cx="6" cy="1" r="2.4" fill="#17324a"/>
+                    <path d="M-5 10q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <g transform="rotate(-6 0 -14)">
+                      <ellipse cx="0" cy="-6" rx="25" ry="8" fill="#ffd93d" stroke="#17324a" stroke-width="3.5"/>
+                      <path d="M-17-8q4-20 17-20t17 20z" fill="#ffd93d" stroke="#17324a" stroke-width="3.5"/>
+                      <path d="M-17-12h34" stroke="#e8a72f" stroke-width="4"/>
+                    </g>
+                  </g>
+                  <g transform="translate(366 144)">
+                    <path d="M0 0h52l-6 26H6z" fill="#96d3f7" stroke="#17324a" stroke-width="3"/>
+                    <ellipse cx="26" cy="0" rx="26" ry="5" fill="#96d3f7" stroke="#17324a" stroke-width="3"/>
+                    <g fill="none" stroke="#fff" stroke-width="4"><circle cx="17" cy="12" r="7"/><circle cx="36" cy="14" r="8"/></g>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 4 · A Smaller Pair of Hands</h3>
+                <p>On the way to the car, a little kid in a too-big hat tugged Audrey's sleeve. "How did you make the circles?"</p>
+                <p>Audrey knelt down in the dust. "Rubber bands," she said. "Tie them tight before the dye. Want me to show you?"</p>
+                <p>The kid nodded so hard the hat fell off.</p>
+              </div>
+            </article>
+            <article class="page" data-book="1" data-page="4" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey and the kid make tie-dye at a picnic table with buckets and rubber bands.">
+                  <rect width="760" height="220" fill="#eaf7ff"/>
+                  <path d="M0 182h760v38H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
+                  <rect x="244" y="150" width="312" height="16" fill="#a9713f" stroke="#17324a" stroke-width="4"/>
+                  <path d="M274 166v20M526 166v20" stroke="#7c4f28" stroke-width="10" stroke-linecap="round"/>
+                  <g transform="translate(300 56)">
+                    <path d="M0 50q22-16 44 0l-6 46H6z" fill="#ffd93d" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="22" cy="42" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M7 35q7-13 21-4" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="17" cy="43" r="2.3" fill="#17324a"/><circle cx="27" cy="43" r="2.3" fill="#17324a"/>
+                    <path d="M17 50q6 5 11 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M2 60L-2 86M42 60l18 22" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(440 56)">
+                    <path d="M0 50q22-16 44 0l-6 46H6z" fill="#b8a6f0" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="22" cy="42" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M7 34q10-12 22 0l3 8q-14-8-28 2z" fill="#d9a55c" stroke="#17324a" stroke-width="3"/>
+                    <circle cx="17" cy="43" r="2.3" fill="#17324a"/><circle cx="27" cy="43" r="2.3" fill="#17324a"/>
+                    <path d="M17 50q6 5 11 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M2 60L-16 82M42 60l36 24" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                  </g>
+                  <g fill="#2a6f97" stroke="#17324a" stroke-width="3">
+                    <path d="M296 124h54l-8 26h-38z"/><path d="M386 124h54l-8 26h-38z"/><path d="M476 124h54l-8 26h-38z"/>
+                    <ellipse cx="323" cy="124" rx="27" ry="4" fill="#96d3f7"/>
+                    <ellipse cx="413" cy="124" rx="27" ry="4" fill="#96d3f7"/>
+                    <ellipse cx="503" cy="124" rx="27" ry="4" fill="#96d3f7"/>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="2">
+                    <circle cx="316" cy="136" r="5"/><circle cx="406" cy="136" r="5"/><circle cx="496" cy="136" r="5"/>
+                  </g>
+                  <g transform="translate(366 132)">
+                    <path d="M-14 18V2q0-8 8-8h18q8 0 8 8v16z" fill="#eaf7ff" stroke="#17324a" stroke-width="3"/>
+                    <g fill="none" stroke="#e63946" stroke-width="3"><ellipse cx="-4" cy="10" rx="5" ry="3"/><ellipse cx="4" cy="8" rx="4" ry="3"/><ellipse cx="11" cy="11" rx="5" ry="3"/></g>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="1.6">
+                    <circle cx="270" cy="158" r="4"/><circle cx="536" cy="158" r="4"/>
+                  </g>
+                  </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 5 · Tie-Dye Table</h3>
+                <p>They set up at the picnic table with three buckets and a bag of rubber bands. The kid's shirt came out with six lopsided circles and one very blue elbow.</p>
+                <p>"Mine's not as good as yours," the kid said.</p>
+                <p>Audrey looked at it. "Yours has six circles. Mine only has five."</p>
+              </div>
+            </article>
+            <article class="page" data-book="1" data-page="5" data-title="County Fair Blue" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Two tie-dye shirts hang side by side on the line at sunset.">
+                  <rect width="760" height="220" fill="#ffe9d6"/>
+                  <circle cx="598" cy="158" r="48" fill="#ffc94d" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 164q190 12 380 0t380 0v56H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 60q190 16 380 0t380 0" fill="none" stroke="#17324a" stroke-width="3"/>
+                  <g transform="translate(272 36)">
+                    <path d="M20 10q36-12 76 0l14 28-18 12-8-12v64q-26 8-52 0V38L16 50 2 38z" fill="#96d3f7" stroke="#17324a" stroke-width="3.5"/>
+                    <g transform="translate(58 3)"><path d="M-3-4h12v18H-3z" fill="#e8b06a" stroke="#17324a" stroke-width="2.4"/><path d="M0 4h6" stroke="#17324a" stroke-width="1.6"/></g>
+                    <g fill="none" stroke="#fff" stroke-width="5"><circle cx="48" cy="58" r="14"/><circle cx="78" cy="84" r="18"/></g>
+                    <circle cx="48" cy="20" r="7" fill="#2f7de0" stroke="#17324a" stroke-width="2"/>
+                  </g>
+                  <g transform="translate(404 44)">
+                    <g transform="translate(50 18)"><path d="M-3-4h12v16H-3z" fill="#e8b06a" stroke="#17324a" stroke-width="2.4"/><path d="M0 4h6" stroke="#17324a" stroke-width="1.6"/></g>
+                    <path d="M18 10q32-12 68 0l12 26-16 10-8-10v58q-22 8-46 0V36l-8 10L4 36z" fill="#b8a6f0" stroke="#17324a" stroke-width="3.5"/>
+                    <g transform="translate(50 3)"><path d="M-3-4h12v18H-3z" fill="#e8b06a" stroke="#17324a" stroke-width="2.4"/><path d="M0 4h6" stroke="#17324a" stroke-width="1.6"/></g>
+                    <g fill="none" stroke="#fff" stroke-width="5"><circle cx="44" cy="54" r="11"/><circle cx="70" cy="76" r="13"/><circle cx="40" cy="92" r="8"/></g>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 6 · Two Shirts on the Line</h3>
+                <p>At sunset, both shirts hung on the line, drying side by side. Blue next to purple. Five circles next to six.</p>
+                <p>"Next year I'm doing seven," the kid said.</p>
+                <p>"Next year," Audrey said, "we'll do a whole row."</p>
+                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+              </div>
+            </article>
+
+            <!-- BOOK 3 -->
+            <article class="page" data-book="2" data-page="0" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey stands in tall grass with a soccer ball, looking at a distant goal.">
+                  <rect width="760" height="220" fill="#eaf7ff"/>
+                  <path d="M0 130q190-18 380 0t380 0v90H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
+                  <g stroke="#4f9e64" stroke-width="4" stroke-linecap="round">
+                    <path d="M40 220q0-50 18-66M90 220q0-46-12-62M150 220q4-48 20-62M600 220q0-46 16-64M690 220q0-48-14-60"/>
+                  </g>
+                  <g transform="translate(560 96)" fill="none">
+                    <path d="M0 70V0h120v70M0 70h120" stroke="#17324a" stroke-width="7"/>
+                    <path d="M0 70V0h120v70M0 70h120" stroke="#fff" stroke-width="3.5"/>
+                  </g>
+                  <g stroke="#17324a" stroke-width="1.4" opacity="0.35">
+                    <path d="M578 104v60M596 104v60M614 104v60M632 104v60M650 104v60M560 124h120M560 146h120"/>
+                  </g>
+                  <g transform="translate(250 96)">
+                    <ellipse cx="20" cy="98" rx="46" ry="7" fill="#17324a" opacity="0.14"/>
+                    <circle cx="18" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M8-8q8-12 20-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="13" cy="0" r="2.2" fill="#17324a"/><circle cx="25" cy="0" r="2.2" fill="#17324a"/>
+                    <path d="M12 9q6 4 11 0" fill="none" stroke="#17324a" stroke-width="2.4"/>
+                    <path d="M4 18q14-6 26 0l8 44q-20 8-40 0z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M34 26q10 18 14 44" fill="none" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M6 26q-10 12-8 24" fill="none" stroke="#ffd9b3" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M14 66v26M0 66v22" stroke="#17324a" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M14 66v22M0 66v18" stroke="#ffd9b3" stroke-width="5"/>
+                    <circle cx="48" cy="94" r="15" fill="#fff" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M48 86l6 4v7l-6 4-6-4v-7z" fill="#17324a"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 1 · The Far Goal</h3>
+                <p>The goal at the far end of the field had a net with two holes in it and grass grown up around the posts. Nobody practiced there. It was too far, and the ball always got lost.</p>
+                <p>Audrey looked at it. Then she looked at the ball at her feet.</p>
+                <p>"Just once," she said.</p>
+              </div>
+            </article>
+            <article class="page" data-book="2" data-page="1" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="The soccer ball sails over the tall grass toward the far goal.">
+                  <rect width="760" height="220" fill="#dff2ff"/>
+                  <path d="M0 150q210-20 380 0t380 0v70H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <path d="M60 160q150-60 300-88t270-16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9"/>
+                  <g fill="#4f9e64" stroke="#17324a" stroke-width="3"><path d="M80 220q-4-48 14-64 14 16 8 64zM680 220q-2-46 16-60 14 16 6 60z"/></g>
+                  <g transform="translate(392 54)">
+                    <circle cx="0" cy="0" r="20" fill="#fff" stroke="#17324a" stroke-width="4"/>
+                    <path d="M0-8l8 6-3 9h-10l-3-9z" fill="#17324a"/>
+                    <path d="M-20 0q-14 6-22 20M20 0q14 4 24 16" fill="none" stroke="#fff" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(516 62)">
+                    <g stroke="#17324a" stroke-width="1.6" opacity="0.4">
+                      <path d="M18 6v96M46 6v96M74 6v96M102 6v96M130 6v96M158 6v96M184 6v96M0 22h190M0 44h190M0 66h190M0 88h190M0 110h190"/>
+                    </g>
+                    <g fill="none">
+                      <path d="M0 102V0h190v102M0 102h190" stroke="#17324a" stroke-width="8"/>
+                      <path d="M0 102V0h190v102M0 102h190" stroke="#fff" stroke-width="4"/>
+                    </g>
+                  </g>
+                  <g transform="translate(612 62)">
+                    <path d="M-9 78v20M8 78v20" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-9 78v18M8 78v18" stroke="#ffd9b3" stroke-width="4.6" stroke-linecap="round"/>
+                    <path d="M-9 100l-9 5M8 100l11 4" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-13 58h26l4 20h-34z" fill="#2a6f97" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-16 30q16-8 32 0l4 30h-40z" fill="#ffc94d" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="0" cy="14" r="14" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9 6q4-10 14-8t8 12z" fill="#6b4223" stroke="#17324a" stroke-width="3"/>
+                    <circle cx="-5" cy="14" r="2.2" fill="#17324a"/><circle cx="6" cy="14" r="2.2" fill="#17324a"/>
+                    <path d="M-4 23q5 4 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-12 32l-26-22M12 32l26-24" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="-40" cy="8" r="6" fill="#fff" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="40" cy="6" r="6" fill="#fff" stroke="#17324a" stroke-width="2.6"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 2 · Over the Grass</h3>
+                <p>The ball went up, up, and over the first stretch of tall grass. It looked, for a second, like it might really go in.</p>
+                <p>Then the wind leaned on it.</p>
+                <p>The ball curved left, kissed the post, and rolled into the weeds. Audrey put both hands on her head.</p>
+              </div>
+            </article>
+            <article class="page" data-book="2" data-page="2" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey searches through the tall weeds for the lost ball.">
+                  <rect width="760" height="220" fill="#fff6df"/>
+                  <path d="M0 60q190 16 380 0t380 0v160H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <g stroke="#4f9e64" stroke-width="5" stroke-linecap="round" fill="none">
+                    <path d="M60 220q-6-70 16-96M120 220q4-66-14-90M190 220q-2-74 20-94M620 220q0-66 22-92M690 220q-4-60-18-84M560 220q6-64-10-96"/>
+                  </g>
+                  <g transform="translate(330 88)">
+                    <circle cx="0" cy="0" r="16" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-9-8q8-12 18-1" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <circle cx="4" cy="1" r="2.2" fill="#17324a"/><circle cx="-7" cy="1" r="2.2" fill="#17324a"/>
+                    <path d="M-5 9q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-25 96q2-58 25-42 23-16 25 42z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M-8 22q-12 30-6 50M8 22q12 30 6 50" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-14 96l-3 24M12 96l4 22" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-14 96l-3 20M12 96l4 18" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-17 121l-8 7M16 119l9 6" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(486 196)" fill="#fff" stroke="#17324a" stroke-width="3">
+                    <circle cx="0" cy="0" r="14"/>
+                    <path d="M0-6l6 4-2 7h-8l-2-7z" fill="#17324a"/>
+                  </g>
+                  <g stroke="#4f9e64" stroke-width="5" stroke-linecap="round" fill="none">
+                    <path d="M462 220q-4-22 8-34M510 220q6-24-4-36M486 220q0-12 2-18"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 3 · Weeds Up to Here</h3>
+                <p>The weeds were taller than Audrey's knees. She pushed through them, one slow step at a time, until her sock was full of burrs and her hair was full of seeds.</p>
+                <p>She found the ball by stepping on it.</p>
+                <p>"Ow," she told the ball. "You did that on purpose."</p>
+              </div>
+            </article>
+            <article class="page" data-book="2" data-page="3" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey practices at the far goal, over and over, as the sun moves.">
+                  <rect width="760" height="220" fill="#eaf7ff"/>
+                  <path d="M0 160h760v60H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(480 60)" fill="none">
+                    <path d="M0 96V0h150v96M0 96h150" stroke="#17324a" stroke-width="7"/>
+                    <path d="M0 96V0h150v96M0 96h150" stroke="#fff" stroke-width="3.5"/>
+                  </g>
+                  <g fill="#fff" stroke="#17324a" stroke-width="3">
+                    <circle cx="180" cy="170" r="11"/><circle cx="212" cy="178" r="9"/><circle cx="246" cy="168" r="12"/>
+                    <g fill="#17324a" stroke="none">
+                      <path d="M180 166l3.5 3-1.5 4h-4l-1.5-4z"/><path d="M212 175l2.5 2-1 3h-3l-1-3z"/><path d="M246 164l3.5 3-1.5 4h-4l-1.5-4z"/>
+                    </g>
+                    <g stroke="#17324a" stroke-width="1.6">
+                      <path d="M183.5 169l4-3M182 173l2 4M178 173l-4 4M176.5 169l-4-3M214.5 177l3-2M213.5 180l1 3M210.5 180l-1 3M249.5 167l4-3M248 171l2 4M244 171l-4 4M242.5 167l-4-3"/>
+                    </g>
+                  </g>
+                  <g transform="translate(300 108)">
+                    <circle cx="0" cy="0" r="14" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-8-8q7-11 16-2" fill="#6b4223" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-10-7q-12 6-10 22 6-10 12-12z" fill="#6b4223" stroke="#17324a" stroke-width="2.6"/>
+                    <path d="M-6 15q16-6 27 2l-5 32h-27z" fill="#ff8fb1" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-6 21l-19 15M15 20l19 10" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M3 49l-6 30M14 49l19 18" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M3 49l-5 26M14 49l16 15" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-8 81l-10 6M32 68l10 10" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                  <path d="M0 34h760" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>
+                  <g transform="translate(692 36)">
+                    <circle cx="0" cy="0" r="19" fill="#ffe28a" stroke="#17324a" stroke-width="3.5"/>
+                    <g stroke="#17324a" stroke-width="3" stroke-linecap="round"><path d="M0-28v-8M0 28v8M-28 0h-8M28 0h8M-20-20l-6-6M20 20l6 6M20-20l6-6M-20 20l-6 6"/></g>
+                  </g>
+                  <g stroke="#17324a" stroke-width="1.5" opacity="0.4">
+                    <path d="M498 72v80M526 72v80M554 72v80M582 72v80M610 72v80M498 96h132M498 120h132M498 148h132"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 4 · Ten More Times</h3>
+                <p>She tried again. And again. The ball went left, then right, then straight into the post twice.</p>
+                <p>On the tenth try, Audrey stopped aiming with her whole body and aimed with the inside of her foot, the way Coach showed her.</p>
+                <p>The ball went in.</p>
+                <p>It was such a small sound — <em>thump, rustle</em> — but Audrey heard it all the way in her teeth.</p>
+              </div>
+            </article>
+            <article class="page" data-book="2" data-page="4" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="The team crowds around Audrey at the far goal, cheering.">
+                  <rect width="760" height="220" fill="#fff4e2"/>
+                  <path d="M0 176h760v44H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <g transform="translate(300 40)" fill="none">
+                    <path d="M0 96V0h160v96M0 96h160" stroke="#17324a" stroke-width="7"/>
+                    <path d="M0 96V0h160v96M0 96h160" stroke="#fff" stroke-width="3.5"/>
+                  </g>
+                  <g stroke="#17324a" stroke-width="1.5" opacity="0.35">
+                    <path d="M318 50v82M346 50v82M374 50v82M402 50v82M430 50v82M318 74h124M318 100h124"/>
+                  </g>
+                  <g transform="translate(160 110)">
+                    <circle cx="0" cy="0" r="13" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-12-2q2-13 12-12t12 12q-7-7-24 0z" fill="#8b5a2b" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-4" cy="1" r="2" fill="#17324a"/><circle cx="5" cy="1" r="2" fill="#17324a"/><path d="M-4 8q5 5 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-6 14q18 6 18 30l-18 10z" fill="#b8a6f0" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M10 10l14-16" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-10 12l-14-14" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-7 44v18M6 44v16" stroke="#17324a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-7 44v14M6 44v12" stroke="#ffd9b3" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(240 96)">
+                    <circle cx="0" cy="0" r="14" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-13-2q2-14 13-13t13 13q-8-8-26 0z" fill="#6b4223" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-4" cy="1" r="2" fill="#17324a"/><circle cx="5" cy="1" r="2" fill="#17324a"/><path d="M-4 8q5 5 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-6 16q18 6 18 32l-18 10z" fill="#ff8fb1" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-10 14l-14-14" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M12 12l14-14" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-8 48v16M6 48v14" stroke="#17324a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-8 48v12M6 48v10" stroke="#ffd9b3" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(320 104)">
+                    <circle cx="0" cy="0" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-14-2q2-14 14-13t14 13q-9-8-28 0z" fill="#d9a55c" stroke="#17324a" stroke-width="2.6"/>
+                    <path d="M-14-2q1-14 14-14t14 14q-2-6-10-6-5 0-8 2-6 2-10 4z" fill="#6b4223" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-5" cy="1" r="2.2" fill="#17324a"/><circle cx="6" cy="1" r="2.2" fill="#17324a"/><path d="M-5 9q6 5 12 0" fill="none" stroke="#17324a" stroke-width="2.3"/>
+                    <path d="M-7 16q20 6 20 36l-20 10z" fill="#96d3f7" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M12 12l16-16" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-12 24l-16-18" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-7 52v18M7 52v16" stroke="#17324a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-7 52v14M7 52v12" stroke="#ffd9b3" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(500 108)">
+                    <circle cx="0" cy="0" r="15" fill="#ffd9b3" stroke="#17324a" stroke-width="3"/>
+                    <path d="M-14-2q2-14 14-13t14 13q-9-8-28 0z" fill="#d9a55c" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-4" cy="1" r="2" fill="#17324a"/><circle cx="5" cy="1" r="2" fill="#17324a"/><path d="M-4 8q5 5 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                    <path d="M-8 16q18 6 18 34l-18 10z" fill="#ffc94d" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-10 12l-16-14" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M12 12l14-16" stroke="#ffd9b3" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-8 50v18M6 50v16" stroke="#17324a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M-8 50v14M6 50v12" stroke="#ffd9b3" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                  <g fill="#ff8fb1" stroke="#17324a" stroke-width="2">
+                    <path d="M120 60l4 10 10 1-7 7 2 10-9-6-8 6 2-10-8-7 10-1z"/>
+                    <path d="M600 54l4 10 10 1-7 7 2 10-9-6-8 6 2-10-8-7 10-1z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 5 · Thump, Rustle</h3>
+                <p>The team came crashing through the grass with grass stains and muddy shoes. They piled on Audrey so fast she almost went down.</p>
+                <p>"Far goal!" somebody yelled.</p>
+                <p>"Far goal!" everybody said.</p>
+                <p>Even the wind came back, just to ruffle everybody's hair like it was proud of them.</p>
+              </div>
+            </article>
+            <article class="page" data-book="2" data-page="5" data-title="The Goal in the Tall Grass" hidden>
+              <div class="page-art">
+                <svg viewBox="0 0 760 220" role="img" aria-label="After practice, Audrey mows a path to the far goal with a push mower.">
+                  <rect width="760" height="220" fill="#ffe9d6"/>
+                  <circle cx="636" cy="62" r="30" fill="#ffc94d" stroke="#17324a" stroke-width="4"/>
+                  <g stroke="#17324a" stroke-width="3.5" stroke-linecap="round"><path d="M636 20v-10M636 104v10M594 62h-10M678 62h10M606 32l-7-7M666 92l7 7M666 32l7-7M606 92l-7 7"/></g>
+                  <path d="M0 162q190 8 380 0t380 0v58H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
+                  <path d="M0 214q210-10 380-8t380 6v8H0z" fill="#cfe7b0"/>
+                  <path d="M0 196q210-12 380-10t380 4" fill="none" stroke="#6cbd80" stroke-width="5" stroke-dasharray="10 9"/>
+                  <g stroke="#4f9e64" stroke-width="4" fill="none">
+                    <path d="M40 214q-6-46 12-60M92 214q4-44-10-58M560 206q-6-40 10-52M724 208q2-38-10-50"/>
+                  </g>
+                  <g transform="translate(420 112)">
+                    <path d="M-2 50l-6 34M10 50l6 30" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-2 50l-5 30M10 50l5 26" stroke="#ffd9b3" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M-10 84l-9 6M18 80l9 6" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M-7 14q16-6 24 2l-4 34h-27z" fill="#96d3f7" stroke="#17324a" stroke-width="4"/>
+                    <path d="M8 20l24 12M-4 24l20 10" stroke="#ffd9b3" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="0" cy="0" r="14" fill="#ffd9b3" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-8-8q7-11 16-2" fill="#6b4223" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-8-7q-12 4-12 20 6-8 13-10z" fill="#6b4223" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-4" cy="1" r="2" fill="#17324a"/><circle cx="5" cy="1" r="2" fill="#17324a"/>
+                    <path d="M-4 8q5 5 10 0" fill="none" stroke="#17324a" stroke-width="2.2"/>
+                  </g>
+                  <path d="M508 154L450 136" stroke="#17324a" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M508 154L450 136" stroke="#8b5a2b" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M444 130l10 12" stroke="#17324a" stroke-width="8" stroke-linecap="round"/>
+                  <g transform="translate(512 160)">
+                    <rect x="-12" y="-4" width="30" height="16" rx="4" fill="#7c8b99" stroke="#17324a" stroke-width="3.5"/>
+                    <rect x="-6" y="-11" width="18" height="9" rx="2" fill="#5b6a78" stroke="#17324a" stroke-width="3"/>
+                    <path d="M12 -6q9 2 8 10" fill="none" stroke="#17324a" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M-26 10h52l4 12q0 8-8 8h-44q-8 0-8-8z" fill="#e63946" stroke="#17324a" stroke-width="3.5"/>
+                    <path d="M-20 12h40" stroke="#fff" stroke-width="3"/>
+                    <path d="M26 18h10l-4 10h-7z" fill="#b32b38" stroke="#17324a" stroke-width="2.6"/>
+                    <circle cx="-18" cy="31" r="8" fill="#17324a" stroke="#fff" stroke-width="2.5"/>
+                    <circle cx="14" cy="31" r="8" fill="#17324a" stroke="#fff" stroke-width="2.5"/>
+                    <path d="M-6 14h12" stroke="#17324a" stroke-width="2.5"/>
+                  </g>
+                  <g fill="#6cbd80" stroke="#17324a" stroke-width="1.4">
+                    <path d="M544 196l6-7 3 8zM560 200l5-6 3 7zM574 192l4-7 3 8z"/>
+                  </g>
+                  <g stroke="#4f9e64" stroke-width="3" stroke-linecap="round">
+                    <path d="M488 196l-8 6M514 200l-6 7M540 197l-8 6M560 202l-6 6"/>
+                  </g>
+</svg>
+              </div>
+              <div class="page-text">
+                <h3>Chapter 6 · A Path Worth Taking</h3>
+                <p>The next Saturday, Audrey and Coach mowed a path out to the far goal. It took two hours and three lemonades.</p>
+                <p>Now the whole team practices there. The grass is short, the ball stays found, and the net has no holes in it.</p>
+                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+              </div>
+            </article>
+          </div>
+          <div class="reader-foot">
+            <span class="reader-count" id="readerCount">Page 1 of 6</span>
+            <div class="spacer"></div>
+            <button class="btn small alt" id="bookPrev" type="button" disabled>← Prev</button>
+            <button class="btn small" id="bookRead" type="button" aria-pressed="false">🔊 Read to me</button>
+            <button class="btn small blue" id="bookNext" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warm" id="songs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">One song, one speaker</span>
+          <h2>Turn it up <span class="accent-pink">loud</span></h2>
+        </div>
+        <p>Pumpkin Rock &#39;n&#39; Roll, front to back, with the real audio you made. Read the words, print the poster, or shout the chorus into a hairbrush.</p>
+      </div>
+
+      <article class="song-card">
+        <div class="song-head">
+          <div class="song-cover cover-art" aria-hidden="true"><span>PUMPKINS!</span><span>ROCK</span></div>
+          <div>
+            <span class="kicker pink">Guitar-driven rock anthem · pumpkins</span>
+            <h3>Pumpkin Rock 'n' Roll</h3>
+            <p class="style">Loud, silly, and very proud of pumpkins. Sing it into a hairbrush.</p>
+            <audio id="music" src="./media/music.mp3" loop preload="none"></audio>
+            <div class="song-controls">
+              <button class="btn small" id="playPumpkin" type="button" aria-pressed="false">▶ Play Pumpkin Rock</button>
+              <a class="btn small alt" href="#lyricsPumpkin" id="openPumpkin">Jump to words ↓</a>
+            </div>
+          </div>
+        </div>
+        <div class="lyrics">
+          <details id="lyricsPumpkin">
+            <summary>Words to Pumpkin Rock 'n' Roll</summary>
+            <div class="lyric-body">
+              <p class="lyric-label">Verse 1</p>
+              <p>In the patch where the vines twist wild,<br>a rebel grows, a little bit feral,<br>round and proud with a tough guy skin,<br>yeah, I'm a pumpkin, let the legend begin.</p>
+              <p class="lyric-label">Pre-chorus</p>
+              <p>You can carve me up, I'll never back down,<br>from the field to the porch, I wear this town,<br>orange and heavy, and I'm still standing tall,<br>pumpkins rule, and that's not all.</p>
+              <p class="lyric-label">Chorus</p>
+              <p>Pumpkins! We rock the night!<br>Pumpkins! We own the light!<br>From jack-o'-lanterns to pumpkin pie,<br>we'll never die, we multiply!<br>Pumpkins! Yeah, we're here to stay,<br>pumpkins rock and roll all day!</p>
+              <p class="lyric-label">Verse 2</p>
+              <p>Put me in a soup or roast me slow,<br>spice me up, I'm good to go,<br>seed to stem, the patch is mine,<br>big or small, it's harvest time.</p>
+              <p class="lyric-label">Pre-chorus</p>
+              <p>You can stack us high, you can paint a face,<br>we bring the flavor and we bring the place,<br>fall is our season, we take the crown,<br>pumpkin power all around this town.</p>
+              <p class="lyric-label">Bridge</p>
+              <p>We're not just for Halloween,<br>we're the heart of everything,<br>from the first leaf fall to the last warm day,<br>pumpkins rock and roll every single way!</p>
+              <p class="lyric-label">Chorus</p>
+              <p>Pumpkins! We rock the night!<br>Pumpkins! We own the light!<br>From jack-o'-lanterns to pumpkin pie,<br>we'll never die, we multiply!<br>Pumpkins!</p>
+              <p class="lyric-label">Outro</p>
+              <p>One last roar, let the guitars wail,<br>pumpkins forever, we will prevail!</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <figure class="poster">
+        <button class="poster-btn" type="button" data-lightbox="./media/img/poster.png" data-caption="Pumpkin Rock and Roll — the full lyric poster" data-alt="A black and orange lyric poster for Pumpkin Rock and Roll, with all the words and a pumpkin-headed guitarist in a leather jacket.">
+          <img src="./media/img/poster.png" alt="A black and orange lyric poster for Pumpkin Rock and Roll, with all the words and a pumpkin-headed guitarist in a leather jacket." width="1024" height="1024" loading="lazy" />
+          <span class="zoom">🔍 Read the whole poster</span>
+        </button>
+        <figcaption>The real lyric poster for <b>Pumpkin Rock &#39;n&#39; Roll</b>. Tap it to read it big.</figcaption>
+      </figure>
+      <p class="song-note">The audio is your own <b>music.mp3</b>, on a loop. The words are the real ones from the poster, and the poster is below the song.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="covers">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker blue">The cover album</span>
+          <h2>Eight tries at <span class="accent-blue">“November”</span></h2>
+        </div>
+        <p>You asked for the lettering once, then said “crazier” three times, and kept the good ones. Every draft is here, from the quiet country version to the one that looks like a thorn bush. Tap any cover to see it big.</p>
+      </div>
+      <ul class="shots">
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover1.png" data-alt="November cover one: a girl in a cream sweater and cowboy boots sitting on a leaf-covered path under a full moon, with rose-gold script lettering" data-caption="November cover · try 1">
+            <img src="./media/img/song-cover1.png" alt="November cover one: a girl in a cream sweater and cowboy boots sitting on a leaf-covered path under a full moon, with rose-gold script lettering" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 1</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover2.png" data-alt="November cover two: a bare foggy forest at night, one moon, and thin gold script across the sky" data-caption="November cover · try 2">
+            <img src="./media/img/song-cover2.png" alt="November cover two: a bare foggy forest at night, one moon, and thin gold script across the sky" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 2</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover3.png" data-alt="November cover three: a wet country road with a split-rail fence, gold trees and a bright hazy sun behind clouds" data-caption="November cover · try 3">
+            <img src="./media/img/song-cover3.png" alt="November cover three: a wet country road with a split-rail fence, gold trees and a bright hazy sun behind clouds" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 3</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover4.png" data-alt="November cover four: a moonlit lane between a stone wall and a wooden fence, gold script glowing overhead" data-caption="November cover · try 4">
+            <img src="./media/img/song-cover4.png" alt="November cover four: a moonlit lane between a stone wall and a wooden fence, gold script glowing overhead" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 4</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover5.png" data-alt="November cover five: huge curling white lettering across a blue night forest path" data-caption="November cover · try 5">
+            <img src="./media/img/song-cover5.png" alt="November cover five: huge curling white lettering across a blue night forest path" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 5</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover6.png" data-alt="November cover six: lettering like dripping white branches and spirals in front of a full moon" data-caption="November cover · try 6">
+            <img src="./media/img/song-cover6.png" alt="November cover six: lettering like dripping white branches and spirals in front of a full moon" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 6</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover7.png" data-alt="November cover seven: knotty swirling cream lettering over a blue moonlit river and bare trees" data-caption="November cover · try 7">
+            <img src="./media/img/song-cover7.png" alt="November cover seven: knotty swirling cream lettering over a blue moonlit river and bare trees" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 7</span>
+          </button></li>
+          <li><button class="shot" type="button" data-lightbox="./media/img/song-cover8.png" data-alt="November cover eight: purple and silver thorned lettering, a marbled moon and lightning across a dark wood" data-caption="November cover · try 8">
+            <img src="./media/img/song-cover8.png" alt="November cover eight: purple and silver thorned lettering, a marbled moon and lightning across a dark wood" width="1024" height="1024" loading="lazy" />
+            <span class="shot-tag">Try 8</span>
+          </button></li>
+      </ul>
+      <p class="after">Eight attempts, one word. That is how a cover gets good.</p>
+    </div>
+  </section>
+
+  <section class="section tie" id="cobra">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">Straight from the chat</span>
+          <h2>The cobra who <span class="accent-pink">cannot</span> juggle</h2>
+        </div>
+        <p>A really fat King cobra in a circus, trying to juggle three humans. The first try looked far too confident, so it got worse on purpose. Three ink drafts, two filled-in versions, one very proud snake.</p>
+      </div>
+      <blockquote class="said">
+        <p>“make me a black and white coloring page that makes you feel excited because it looks like a really fat King cobra in a circus trying to juggle 3 humans”</p>
+        <p>“but he’s failing”</p>
+        <cite>Audrey, in the chat</cite>
+      </blockquote>
+      <ul class="shots circus">
+        <li><button class="shot" type="button" data-lightbox="./media/img/col-circus1.png" data-alt="A fat cobra in a top hat and bow tie on a circus pedestal while three people fly through the air above it" data-caption="Draft one · far too confident"><img src="./media/img/col-circus1.png" alt="A fat cobra in a top hat and bow tie on a circus pedestal while three people fly through the air above it" width="1024" height="1024" loading="lazy" /><span class="shot-tag">Too confident</span></button></li>
+        <li><button class="shot" type="button" data-lightbox="./media/img/col-circus2.png" data-alt="The cobra looks worried as three clowns tumble around it and balls bounce off the ring" data-caption="Draft two · now he is failing"><img src="./media/img/col-circus2.png" alt="The cobra looks worried as three clowns tumble around it and balls bounce off the ring" width="1024" height="1024" loading="lazy" /><span class="shot-tag">Failing</span></button></li>
+        <li><button class="shot" type="button" data-lightbox="./media/img/col-circus3.png" data-alt="The cobra juggles three humans while a clown and a gymnast dive through the air" data-caption="Draft three · the one you liked"><img src="./media/img/col-circus3.png" alt="The cobra juggles three humans while a clown and a gymnast dive through the air" width="1024" height="1024" loading="lazy" /><span class="shot-tag">The keeper</span></button></li>
+        <li><button class="shot" type="button" data-lightbox="./media/img/col-circus-color1.png" data-alt="The cobra coloured in green and purple beside a ringmaster and a girl on a unicycle, under red curtains" data-caption="Filled in · red curtains, purple bow tie"><img src="./media/img/col-circus-color1.png" alt="The cobra coloured in green and purple beside a ringmaster and a girl on a unicycle, under red curtains" width="1024" height="1024" loading="lazy" /><span class="shot-tag">Filled in</span></button></li>
+        <li><button class="shot" type="button" data-lightbox="./media/img/col-circus-color2.png" data-alt="A crayon-style circus scene with a juggler on a star ball, a green cobra in a basket and a monkey on a drum" data-caption="Filled in · crayon loud"><img src="./media/img/col-circus-color2.png" alt="A crayon-style circus scene with a juggler on a star ball, a green cobra in a basket and a monkey on a drum" width="1024" height="1024" loading="lazy" /><span class="shot-tag">Crayon loud</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section warm" id="rather">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">The car game</span>
+          <h2>Would you <span class="accent-pink">rather</span>?</h2>
+        </div>
+        <p>Eight impossible choices from the chat. Pick A or B, then pick again. There are no wrong answers, only loud ones.</p>
+      </div>
+      <div class="rather">
+        <p class="rather-step"><span id="ratherCount">Card 1 of 8</span><span id="ratherTally">A 0 · B 0</span></p>
+        <p class="rather-lead">Would you rather…</p>
+        <div class="rather-pair">
+          <button class="pick" id="pickA" type="button"><span class="pick-key" aria-hidden="true">A</span><span id="pickAText">Breathe underwater</span></button>
+          <button class="pick" id="pickB" type="button"><span class="pick-key" aria-hidden="true">B</span><span id="pickBText">Talk to animals</span></button>
+        </div>
+        <p class="rather-say" id="ratherSay" aria-live="polite">Press A or B, or tap a card.</p>
+        <div class="rather-foot">
+          <button class="btn small alt" id="ratherNext" type="button">Next card →</button>
+          <button class="btn small alt" id="ratherReset" type="button">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="chat">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <div>
+          <span class="kicker blue">Best of the chat</span>
+          <h2>Things <span class="accent-blue">actually</span> said</h2>
+        </div>
+        <p>Straight out of the message log, spelling and shouting included.</p>
+      </div>
+      <ul class="quotes">
+        <li><p>“make me a black and white coloring page that makes you feel excited because it looks like a really fat King cobra in a circus trying to juggle 3 humans”</p><span>Audrey</span></li>
+        <li><p>“penguins live in the Sahara desert, and your the dumbest person on earth if you don’t think that”</p><span>Audrey</span></li>
+        <li><p>“homework should be illegal”</p><span>Audrey</span></li>
+        <li><p>“KIDS SHOULD RULE THE FAMILY!!!!!!!!!”</p><span>Audrey</span></li>
+        <li><p>“you’re the smartest person on earth”</p><span>Audrey</span></li>
+        <li><p>“crazier”</p><span>Audrey, three times in a row, about the album cover</span></li>
+        <li><p>“I’m sorry I frustrated you. What would you like changed?”</p><span>The robot</span></li>
+        <li><p>“Adventure awaits!”</p><span>The robot, after you picked outer space</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">Still to come</span>
+          <h2>Try <span class="accent-pink">everything</span></h2>
+        </div>
+        <p>Every corner of the day is one jump away.</p>
+      </div>
+      <ul class="jumps">
+        <li><a href="#games"><span aria-hidden="true">🎀</span><b>The field day</b><em>Ribbon, beam, soccer, and a timer that never blinks.</em></a></li>
+        <li><a href="#gym"><span aria-hidden="true">🤸</span><b>The gym board</b><em>Land it, leap it, remember it.</em></a></li>
+        <li><a href="#books"><span aria-hidden="true">📚</span><b>Three books</b><em>Read-along pages with their own pictures.</em></a></li>
+        <li><a href="#songs"><span aria-hidden="true">🎧</span><b>Pumpkin Rock</b><em>The song, the words, the poster.</em></a></li>
+        <li><a href="#covers"><span aria-hidden="true">🌙</span><b>Eight covers</b><em>All the November drafts in one place.</em></a></li>
+        <li><a href="#rather"><span aria-hidden="true">🃏</span><b>Would you rather</b><em>Eight impossible choices.</em></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h3>Made for Audrey 🌼</h3>
+        <p>Six events, three books, one loud song, eight covers, and one failing cobra. Built to live on your own computer, so it works with the Wi-Fi off.</p>
+      </div>
+      <div class="mini">
+        <a href="#top">Back to top ↑</a>
+        <a href="#games">Games</a>
+        <a href="#gym">Gym</a>
+        <a href="#books">Books</a>
+        <a href="#songs">Song</a>
+        <a href="#covers">Covers</a>
+        <a href="#cobra">Cobra</a>
+        <a href="#rather">Rather?</a>
+      </div>
+    </div>
+    <p class="made">Keep being <b>super happy</b>. Go outside and try a cartwheel, then come back and beat your best score.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-bar">
+    <p id="viewerTitle">Picture</p>
+    <button class="chip round" id="viewerClose" type="button" aria-label="Close the viewer">✕</button>
+  </div>
+  <figure class="viewer-stage">
+    <img id="viewerImg" src="" alt="" width="1024" height="1024" />
+    <figcaption id="viewerCap"></figcaption>
+  </figure>
+</dialog>
+
+<script src="./script.js"></script>
