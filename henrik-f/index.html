@@ -1,15 +1,478 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
-    <title>
-      first-name last-initial website (insert emoji that fits their website
-      theme)
-    </title>
-    <link rel="stylesheet" href="./style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body></body>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Henrik's Block Base — survive the night</title>
+<meta name="description" content="Henrik's Minecraft military base: survive skeleton and zombie waves, read the base story, colour a tank, and defend the banana castle.">
+<link rel="stylesheet" href="./style.css">
+<script>
+  // FOUC guard: apply the saved theme before the stylesheet paints.
+  try {
+    var saved = localStorage.getItem('henrik-theme');
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.dataset.theme = saved;
+      meta.content = saved;
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.dataset.theme = 'dark';
+      meta.content = 'dark';
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the base</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Henrik's Block Base, back to top">
+    <span class="brand-block" aria-hidden="true"></span>
+    BASE<span class="brand-dash">-</span>01
+  </a>
+  <nav aria-label="Base sections">
+    <ul>
+      <li><a href="#survive">Survive</a></li>
+      <li><a href="#base">The Base</a></li>
+      <li><a href="#poem">Poem</a></li>
+      <li><a href="#colour">Colour Book</a></li>
+      <li><a href="#dinowar">Dino War</a></li>
+      <li><a href="#song">Song</a></li>
+      <li><a href="#memories">Memories</a></li>
+    </ul>
+  </nav>
+  <div class="header-tools">
+    <button class="tool" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night op theme">
+      <span class="tool-icon" aria-hidden="true">☀</span>
+    </button>
+    <button class="tool" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Laser Heart">
+      <span class="tool-icon" aria-hidden="true">♪</span>
+    </button>
+    <span class="now-playing" id="now-playing" aria-live="polite">music off</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-sky" aria-hidden="true">
+      <span class="block b1"></span><span class="block b2"></span><span class="block b3"></span>
+      <span class="block b4"></span><span class="block b5"></span>
+    </div>
+    <div class="hero-inner">
+      <p class="commander-badge"><span aria-hidden="true">★</span> COMMANDER HENRIK <span aria-hidden="true">★</span></p>
+      <h1 id="hero-title">HENRIK'S<br>BLOCK BASE</h1>
+      <p class="hero-lede">
+        Minecraft weapons. Tanks, jets, jeeps and helicopters. A big military base with tents,
+        and every military person works for you. But at night the <strong>ENEMIES</strong> come —
+        skeletons, zombies, and worse. Survive. Be realistic. Be the commander.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#survive">Enter the base</a>
+        <a class="btn" href="#dinowar">Banana war</a>
+      </div>
+      <p class="hero-tag">GTA 6 vibes · lego wall · deadly monsters · <span class="blink">idks</span></p>
+    </div>
+    <div class="hero-ground" aria-hidden="true"></div>
+  </section>
+
+  <section id="survive" class="section game-section" aria-labelledby="survive-title">
+    <div class="shell">
+      <p class="eyebrow">Sector 1 · Main game</p>
+      <h2 id="survive-title">Survive the night</h2>
+      <p class="lede">
+        You are Commander Henrik. Swing your sword, shoot your bow, and grab the vehicles.
+        The tents are your safe zone — heal there, then get back out. Ten waves and the base is yours.
+      </p>
+
+      <div class="game-frame">
+        <div class="hud">
+          <div class="hud-cell hud-health">
+            <span class="hud-label">Health</span>
+            <div class="bar" role="img" aria-label="Health" id="health-wrap">
+              <span id="health-bar"></span>
+            </div>
+            <span id="health-num">100</span>
+          </div>
+          <div class="hud-cell"><span class="hud-label">Wave</span><span id="wave-num">0 / 10</span></div>
+          <div class="hud-cell"><span class="hud-label">Score</span><span id="score-num">0</span></div>
+          <div class="hud-cell"><span class="hud-label">Gear</span><span id="gear-num">Sword + bow</span></div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="survive-canvas" width="960" height="600" tabindex="0"
+            aria-label="Survival game. Move with WASD or arrow keys, swing the sword with space, shoot the bow with F, enter vehicles with E."
+            aria-describedby="game-help"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <div class="overlay-card">
+              <h3 id="overlay-title">Base under attack</h3>
+              <p id="overlay-text">WASD to move. Space or click = sword. F = bow. E = ride a vehicle. Survive 10 waves.</p>
+              <button class="btn btn-primary" type="button" id="game-start">Start wave 1</button>
+            </div>
+          </div>
+          <p class="wave-flash" id="wave-flash" aria-live="polite"></p>
+        </div>
+
+        <p class="game-help" id="game-help">
+          Keyboard: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to move ·
+          <kbd>Space</kbd> sword · <kbd>F</kbd> bow · <kbd>E</kbd> ride · <kbd>P</kbd> pause.
+          Touch: use the pad and buttons below.
+        </p>
+
+        <div class="touch-pad" aria-label="Touch controls">
+          <div class="dpad">
+            <button type="button" data-move="up" aria-label="Move up" class="dpad-u">▲</button>
+            <button type="button" data-move="left" aria-label="Move left" class="dpad-l">◀</button>
+            <button type="button" data-move="down" aria-label="Move down" class="dpad-d">▼</button>
+            <button type="button" data-move="right" aria-label="Move right" class="dpad-r">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button class="touch-btn" type="button" id="touch-sword">⚔ Sword</button>
+            <button class="touch-btn" type="button" id="touch-bow">🏹 Bow</button>
+            <button class="touch-btn" type="button" id="touch-ride">🚙 Ride</button>
+          </div>
+        </div>
+      </div>
+      <p class="score-note">Best score: <span id="best-score">0</span></p>
+    </div>
+  </section>
+
+  <section id="base" class="section story-section" aria-labelledby="base-title">
+    <div class="shell">
+      <p class="eyebrow">Sector 2 · Story</p>
+      <h2 id="base-title">The Base: five chapters</h2>
+      <p class="lede">A big military base needs a story. This one is yours, Commander. Read it with the lights low.</p>
+
+      <div class="story">
+        <article class="chapter">
+          <div class="chapter-num" aria-hidden="true">01</div>
+          <figure>
+            <button class="lightbox-btn" type="button" data-full="./media/img/game1.png" data-caption="Chapter 1 — the base wakes up">
+              <img src="./media/img/game1.png" alt="A cartoon dinosaur war camp: a T-Rex in a red bandana roars in front of wooden towers, banana soldiers man cannons, and a banana flag flies over a stone fort." width="1024" height="1024" loading="lazy">
+            </button>
+            <figcaption>The base wakes up.</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h3>The base</h3>
+            <p>Somewhere past the gravel pits, where the grass turns to dirt, there is a gate with your name on it. <strong>HENRIK</strong>, it says, in blocks of white stone. Nobody else gets a gate like that.</p>
+            <p>The base is big. Bigger than a map. There are watchtowers, a radio tent, and a road that goes nowhere until you say where. Every soldier stops when you walk past. You are the commander. That is not a job you applied for — it is just true.</p>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-num" aria-hidden="true">02</div>
+          <figure>
+            <button class="lightbox-btn" type="button" data-full="./media/img/game2.png" data-caption="Chapter 2 — the tents">
+              <img src="./media/img/game2.png" alt="A green T-Rex with a cannon on its back charges past a banana fort while a purple dragon breathes fire and banana soldiers fire cannons from wooden walls." width="1024" height="1024" loading="lazy">
+            </button>
+            <figcaption>Tents, rows and rows of them.</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h3>The tents</h3>
+            <p>The tents go up in rows. Olive green, rope tight, flaps snapping. Inside each one is a cot, a lamp, and a soldier who sleeps with their boots on because you told them to.</p>
+            <p>You walk the rows at dusk. Someone hands you a mug of hot chocolate that is mostly marshmallow. Someone else salutes with the wrong hand and you salute back anyway. This is the quiet part of the base. The part that monsters hate.</p>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-num" aria-hidden="true">03</div>
+          <figure>
+            <button class="lightbox-btn" type="button" data-full="./media/img/game3.png" data-caption="Chapter 3 — the vehicles">
+              <img src="./media/img/game3.png" alt="A crowd of cartoon dinosaurs in armour charges forward with a blue glowing sword, while dragons fly above and banana soldiers ride into battle on wooden cannons." width="1024" height="1024" loading="lazy">
+            </button>
+            <figcaption>Everything with an engine.</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h3>The vehicles</h3>
+            <p>The motor pool is your favourite noise. Jeeps, tanks, helicopters, and one jet that is mostly engine and attitude. The soldiers keep them polished. You keep the keys.</p>
+            <p>Sometimes you just sit in the tank and look at the buttons. Other times you drive the jeep in circles until the dust makes its own cloud. <em>Realistic</em>, you say, and everybody nods, because the commander said it.</p>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-num" aria-hidden="true">04</div>
+          <figure>
+            <button class="lightbox-btn" type="button" data-full="./media/img/game4.png" data-caption="Chapter 4 — the lego wall">
+              <img src="./media/img/game4.png" alt="A huge T-Rex commander in a helmet points forward while an enormous crowd of banana soldiers and colourful dinosaurs cheer, cannons at the ready, below banana flags." width="1024" height="1024" loading="lazy">
+            </button>
+            <figcaption>Click. Click. Click.</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h3>The lego wall</h3>
+            <p>You build the wall yourself. Not stone — lego. Green bricks for the outside, grey for the walkway, one yellow brick every ten because a wall should look like it belongs to somebody.</p>
+            <p>It takes all day. Your thumbs hurt. The soldiers carry bricks and say nothing, because a commander building a wall is a thing you watch quietly. When it is done you stand on top and the whole base fits in your eyes at once.</p>
+          </div>
+        </article>
+
+        <article class="chapter">
+          <div class="chapter-num" aria-hidden="true">05</div>
+          <figure>
+            <button class="lightbox-btn" type="button" data-full="./media/img/game5.png" data-caption="Chapter 5 — the night the monsters came">
+              <img src="./media/img/game5.png" alt="A crowned T-Rex with a sword and shield leads armoured dinosaurs against an army of angry banana soldiers and banana alligators firing yellow cannonballs outside a stone castle." width="1024" height="1024" loading="lazy">
+            </button>
+            <figcaption>Night op. Lights out.</figcaption>
+          </figure>
+          <div class="chapter-text">
+            <h3>The night the monsters came</h3>
+            <p>The sun drops behind the wall and the torches come on. Then the ground starts ticking — bone on gravel. Skeletons in the tree line. Zombies in the ditch. A shadow the size of a bus that is not a bus.</p>
+            <p>You take the sword off your back. The bow comes up. Behind you the base holds its breath, and every soldier waits for one word from the commander.</p>
+            <p>You grin. <strong>“Light it up.”</strong></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="poem" class="section poem-section" aria-labelledby="poem-title">
+    <div class="shell narrow">
+      <p class="eyebrow">Sector 3 · Poem</p>
+      <h2 id="poem-title">The Commander's Poem</h2>
+      <div class="poem-card">
+        <p class="poem">
+          My base is blocks, my sword is steel,<br>
+          my tent is warm, my dinner's real.<br>
+          The torches line the lego wall<br>
+          and every soldier hears my call.
+        </p>
+        <p class="poem">
+          Bring your bones and bring your groans,<br>
+          bring your zombies, all your moans.<br>
+          I've got a bow and I've got aim,<br>
+          and every skeleton knows my name.
+        </p>
+        <p class="poem">
+          So knock, monsters. Knock all night.<br>
+          The base is mine. The flag is white<br>
+          with a big green H across the sky —<br>
+          and commanders don't say goodbye.
+        </p>
+        <p class="poem-sign">— Henrik, Commander, Base 01</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="colour" class="section colour-section" aria-labelledby="colour-title">
+    <div class="shell">
+      <p class="eyebrow">Sector 4 · Colour book</p>
+      <h2 id="colour-title">Military colour book</h2>
+      <p class="lede">Pick a sheet, pick a colour, and paint it in. The T-Rex sheet is the big boss of colouring. Save it or print it and stick it on the fridge.</p>
+
+      <div class="colour-layout">
+        <div class="sheet-picker" role="group" aria-label="Choose a colouring sheet">
+          <button type="button" class="sheet-chip" data-sheet="0" aria-pressed="true">Tank</button>
+          <button type="button" class="sheet-chip" data-sheet="1" aria-pressed="false">Jet</button>
+          <button type="button" class="sheet-chip" data-sheet="2" aria-pressed="false">Jeep</button>
+          <button type="button" class="sheet-chip" data-sheet="3" aria-pressed="false">Helmet</button>
+          <button type="button" class="sheet-chip" data-sheet="4" aria-pressed="false">Dog tags</button>
+          <button type="button" class="sheet-chip" data-sheet="5" aria-pressed="false">Sandbags</button>
+          <button type="button" class="sheet-chip" data-sheet="6" aria-pressed="false">Skeleton</button>
+          <button type="button" class="sheet-chip sheet-chip-boss" data-sheet="7" aria-pressed="false">T-Rex sheet ★</button>
+        </div>
+
+        <div class="colour-stage">
+          <div class="sheet" id="colour-sheet">
+            <img class="sheet-bg" id="sheet-bg" alt="" width="1024" height="1024" hidden>
+            <canvas id="colour-canvas" width="900" height="620" aria-label="Colouring canvas"></canvas>
+            <div class="sheet-lines" id="sheet-lines" aria-hidden="true"></div>
+          </div>
+          <p class="sheet-note" id="sheet-note">Tank. Big wheels, big barrel, colour it however you want.</p>
+        </div>
+
+        <div class="colour-tools">
+          <fieldset class="palette-field">
+            <legend>Colours</legend>
+            <div class="palette" id="palette">
+              <button type="button" class="swatch" style="--sw:#4b6b2d" data-colour="#4b6b2d" aria-label="Army green" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#243024" data-colour="#243024" aria-label="Night green" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#8a5a2b" data-colour="#8a5a2b" aria-label="Dirt brown" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#c8a06a" data-colour="#c8a06a" aria-label="Sand" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#8c93a0" data-colour="#8c93a0" aria-label="Steel grey" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#d8d3c4" data-colour="#d8d3c4" aria-label="Bone white" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#b23a2e" data-colour="#b23a2e" aria-label="Red" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#e0a92c" data-colour="#e0a92c" aria-label="Yellow" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#2f6da8" data-colour="#2f6da8" aria-label="Blue" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#6b3f8f" data-colour="#6b3f8f" aria-label="Purple" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#3b2c22" data-colour="#3b2c22" aria-label="Dark brown" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="--sw:#5aa832" data-colour="#5aa832" aria-label="T-Rex green" aria-pressed="true"></button>
+            </div>
+          </fieldset>
+
+          <label class="slider-label" for="brush-size">Brush size <output id="brush-out">18</output></label>
+          <input type="range" id="brush-size" min="4" max="60" value="18" step="2">
+
+          <div class="colour-actions">
+            <button class="btn" type="button" id="eraser" aria-pressed="false">Eraser</button>
+            <button class="btn" type="button" id="clear-sheet">Clear</button>
+            <button class="btn btn-primary" type="button" id="save-sheet">Save picture</button>
+            <button class="btn" type="button" id="print-sheet">Print</button>
+          </div>
+          <p class="tiny">Tip: paint over the lines. The lines stay on top.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dinowar" class="section war-section" aria-labelledby="war-title">
+    <div class="shell">
+      <p class="eyebrow">Sector 5 · Mini game</p>
+      <h2 id="war-title">Dino War: banana castle defence</h2>
+      <p class="lede">
+        The banana alligators brought cannons. The T-Rex brought teeth. You are the last banana
+        at the castle wall, and the cannon still works. Aim, fire, reload, hold the gate.
+      </p>
+
+      <figure class="dragon-banner">
+        <img src="./media/img/dragon.png" alt="A huge realistic armoured dragon curled protectively over a sleeping tiger on a mossy stone floor." width="1024" height="1024" loading="lazy">
+        <figcaption>The dragon watches the banana war from the hoard. Touch nothing.</figcaption>
+      </figure>
+
+      <div class="game-frame war-frame">
+        <div class="hud">
+          <div class="hud-cell"><span class="hud-label">Gate</span><div class="bar" id="gate-wrap" role="img" aria-label="Gate health"><span id="gate-bar"></span></div></div>
+          <div class="hud-cell"><span class="hud-label">Wave</span><span id="war-wave">0 / 6</span></div>
+          <div class="hud-cell"><span class="hud-label">Bananas</span><span id="war-score">0</span></div>
+          <div class="hud-cell"><span class="hud-label">Cannon</span><span id="war-reload">Ready</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="war-canvas" width="900" height="480" tabindex="0"
+            aria-label="Banana castle defence game. Move your aim with the mouse or arrow keys, fire with space or click, restart after the gate falls."
+            aria-describedby="war-help"></canvas>
+          <div class="game-overlay" id="war-overlay">
+            <div class="overlay-card">
+              <h3 id="war-title-card">Hold the gate</h3>
+              <p id="war-text">Aim with the pointer or ← →. Fire with click or space. Don't let them reach the wall.</p>
+              <button class="btn btn-primary" type="button" id="war-start">Load the cannon</button>
+            </div>
+          </div>
+        </div>
+        <p class="game-help" id="war-help">Touch: tap where you want the cannon to point, then tap the big FIRE button. Six waves to win.</p>
+        <div class="war-buttons">
+          <button class="touch-btn" type="button" id="war-left" aria-label="Aim left">◀ Aim</button>
+          <button class="touch-btn war-fire" type="button" id="war-fire">FIRE</button>
+          <button class="touch-btn" type="button" id="war-right" aria-label="Aim right">Aim ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="song" class="section song-section" aria-labelledby="song-title">
+    <div class="shell narrow">
+      <p class="eyebrow">Sector 6 · Song</p>
+      <h2 id="song-title">Laser Heart</h2>
+      <p class="lede">Base anthem. Written for the commander. Turn it up and build something.</p>
+
+      <div class="player-card">
+        <audio id="music" src="./media/music.mp3" loop preload="metadata" controls>
+          Your browser cannot play <cite>Laser Heart</cite>.
+        </audio>
+        <p class="tiny">Or use the ♪ button up top. One track, on loop, all night.</p>
+      </div>
+
+      <div class="lyrics">
+        <h3>Laser Heart</h3>
+        <p class="lyric-block">
+          <span class="lyric-label">Verse 1</span>
+          Torches on the gravel road,<br>
+          boots on stone and a heavy load.<br>
+          Sword on my back, bow in hand,<br>
+          got a lego wall and a patch of sand.
+        </p>
+        <p class="lyric-block">
+          <span class="lyric-label">Chorus</span>
+          Laser heart, laser heart,<br>
+          glowing in the dark.<br>
+          They brought bones, I brought sparks,<br>
+          laser heart, laser heart.
+        </p>
+        <p class="lyric-block">
+          <span class="lyric-label">Verse 2</span>
+          Tanks in the yard, jets in the sky,<br>
+          jeeps kicking dust when I drive by.<br>
+          Zombies moan at the gate at ten,<br>
+          I open the door and I let 'em in.
+        </p>
+        <p class="lyric-block">
+          <span class="lyric-label">Bridge</span>
+          Click, click, click — the wall goes up.<br>
+          Click, click, click — fill my cup.<br>
+          When the sun comes back, the monsters run,<br>
+          and the base is mine when the night is done.
+        </p>
+        <p class="lyric-block">
+          <span class="lyric-label">Chorus</span>
+          Laser heart, laser heart,<br>
+          glowing in the dark.<br>
+          They brought bones, I brought sparks,<br>
+          laser heart, laser heart.
+        </p>
+        <p class="lyric-block">
+          <span class="lyric-label">Outro</span>
+          Base zero one. Commander Henrik.<br>
+          Sleep when it's light.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories" class="section memories-section" aria-labelledby="memories-title">
+    <div class="shell">
+      <p class="eyebrow">Sector 7 · Chat memories</p>
+      <h2 id="memories-title">Best of the chat</h2>
+      <p class="lede">The actual plan, in the commander's own words. No editing. Including the typo.</p>
+      <ul class="memory-grid">
+        <li class="memory">
+          <blockquote>“give me a cool dragon eating a tiger”</blockquote>
+          <p class="who">Henrik · opening move</p>
+        </li>
+        <li class="memory">
+          <blockquote>“and make it a game”</blockquote>
+          <p class="who">Henrik · escalating</p>
+        </li>
+        <li class="memory">
+          <blockquote>“make it so your player is a t-rex”</blockquote>
+          <p class="who">Henrik · the T-Rex era begins</p>
+        </li>
+        <li class="memory">
+          <blockquote>“the game I just made!”</blockquote>
+          <p class="who">Henrik · clarifying, loudly</p>
+        </li>
+        <li class="memory">
+          <blockquote>“make a war with banana people and banana aligators and add canons”</blockquote>
+          <p class="who">Henrik · banana lore, spelling kept</p>
+        </li>
+        <li class="memory">
+          <blockquote>“add more t-rex”</blockquote>
+          <p class="who">Henrik · never enough dinosaur</p>
+        </li>
+        <li class="memory">
+          <blockquote>“,kjj”</blockquote>
+          <p class="who">Henrik · typing with his elbows</p>
+        </li>
+        <li class="memory">
+          <blockquote>“It looks like that may have been a typo.”</blockquote>
+          <p class="who">The AI · politely correct</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p class="footer-brand" aria-hidden="true">BASE-01</p>
+    <p>Made for Henrik · Coder Kids AI class</p>
+    <p class="footer-small">Built with blocks, dirt and a laser heart. Bring your own sword.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-head">
+    <h2 id="lightbox-title">Picture</h2>
+    <button class="tool" type="button" id="lightbox-close" aria-label="Close picture">✕</button>
+  </div>
+  <img id="lightbox-img" src="./media/img/game1.png" alt="" width="1024" height="1024">
+  <p class="lightbox-cap" id="lightbox-cap"></p>
+</dialog>
+
+<script src="./script.js"></script>
+</body>
 </html>
