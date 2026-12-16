@@ -242,7 +242,8 @@
     var canvas = $("#ribbonCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 760, H = 420;
     var over = $("#ribbonOver");
     var startBtn = $("#ribbonStart");
     var catchBtn = $("#ribbonCatch");
@@ -371,7 +372,7 @@
       ctx.lineWidth = 6;
       ctx.setLineDash([9, 7]);
       ctx.beginPath();
-      ctx.arc(tx, ty, 27, 0, Math.PI * 2);
+      ctx.arc(tx, ty, 34, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -380,11 +381,11 @@
         var sa = state.spin * 2 + s * Math.PI / 2;
         ctx.fillStyle = "#ffd93d";
         ctx.beginPath();
-        ctx.arc(tx + Math.cos(sa) * 36, ty + Math.sin(sa) * 36, 3.4, 0, Math.PI * 2);
+        ctx.arc(tx + Math.cos(sa) * 43, ty + Math.sin(sa) * 43, 4, 0, Math.PI * 2);
         ctx.fill();
       }
       shadow(ctx, CX, GY + 4, 38);
-      girl(ctx, CX, GY, 1.05, state.flash > 0.2 ? "split" : "reach");
+      girl(ctx, CX, GY, 1.5, state.flash > 0.2 ? "split" : "reach");
       if (state.labelLife > 0) {
         ctx.save();
         ctx.globalAlpha = clamp(state.labelLife * 2, 0, 1);
@@ -441,7 +442,8 @@
     var canvas = $("#beamCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 760, H = 420;
     var over = $("#beamOver");
     var startBtn = $("#beamStart");
     var leftBtn = $("#beamLeft");
@@ -605,7 +607,8 @@
     var canvas = $("#soccerCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 760, H = 420;
     var over = $("#soccerOver");
     var startBtn = $("#soccerStart");
     var goalsEl = $("#soccerGoals");
@@ -864,7 +867,8 @@
     var canvas = $("#landCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 740, H = 430;
     var over = $("#landOver"), startBtn = $("#landStart"), hitBtn = $("#landHit");
     var cleanEl = $("#landClean"), wobEl = $("#landWobble"), bestEl = $("#landBest");
     var PX = W / 2, PY = 70, LEN = 262, GY = H - 84;
@@ -925,7 +929,7 @@
       ctx.strokeStyle = "#17324a"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(0, GY + 18); ctx.lineTo(W, GY + 18); ctx.stroke();
       /* mat */
-      var matW = 130 + tol * 150;
+      var matW = 190 + tol * 160;
       ctx.fillStyle = "#79c98c"; ctx.strokeStyle = "#17324a";
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(PX - matW / 2, GY + 4, matW, 16, 6);
@@ -944,6 +948,7 @@
       ctx.save();
       ctx.translate(gx, gy);
       ctx.rotate(-state.angle * 0.8);
+      ctx.scale(1.7, 1.7);
       ctx.fillStyle = "#ff8fb1"; ctx.strokeStyle = "#17324a"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-7, -16, 14, 22, 5) : ctx.rect(-7, -16, 14, 22);
       ctx.fill(); ctx.stroke();
@@ -1000,7 +1005,8 @@
     var canvas = $("#horseCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 740, H = 430;
     var over = $("#horseOver"), startBtn = $("#horseStart"), jumpBtn = $("#horseJump");
     var distEl = $("#horseDist"), railEl = $("#horseRail"), bestEl = $("#horseBest");
     var GY = H - 58, EDGE = 118;
@@ -1046,7 +1052,7 @@
     }
     function draw() {
       scene(ctx, W, H, "#e9f7ff", "#cfeaff");
-      sun(ctx, W - 60, 52, 22);
+      sun(ctx, W - 64, 104, 22);
       ctx.fillStyle = "#bfe6ff"; ctx.fillRect(0, GY - 26, W, 30);
       /* ground */
       ctx.fillStyle = "#79c98c"; ctx.fillRect(0, GY, W, H - GY);
@@ -1069,7 +1075,8 @@
       var hx = EDGE, hy = GY - 6 + state.y;
       ctx.save();
       ctx.translate(hx, hy);
-      ctx.strokeStyle = "#17324a"; ctx.lineWidth = 3.5;
+      ctx.scale(1.25, 1.25);
+      ctx.strokeStyle = "#17324a"; ctx.lineWidth = 2.8;
       ctx.fillStyle = "#a9713f";
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-34, -40, 62, 28, 12) : ctx.rect(-34, -40, 62, 28); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(24, -38); ctx.lineTo(38, -58); ctx.lineTo(48, -56); ctx.lineTo(42, -34); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -1156,7 +1163,8 @@
     var canvas = $("#floorCanvas");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
+    ctx.scale(2, 2);
+    var W = 740, H = 430;
     var over = $("#floorOver"), startBtn = $("#floorStart");
     var levelEl = $("#floorLevel"), livesEl = $("#floorLives"), bestEl = $("#floorBest");
     var pads = $$("[data-move]");
