@@ -766,6 +766,18 @@
 
     let playing = false, si = 0, li = 0, run = 0, voiceOn = true, typeTimer = null;
     const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+    const movieEl = document.querySelector("#movie .movie");
+    const VOICE = "media/voice/";
+    const SFX = "media/sfx/";
+    const SCENE_FX = {
+      1: { amb: ["rain", 0.4], once: [["thunder", 0.9, 120], ["thunder", 0.55, 2400]] },
+      2: { amb: ["wind", 0.26], once: [["smash", 0.7, 260]] },
+      3: { amb: ["rain", 0.34], once: [["thunder", 0.5, 500]] },
+      4: { amb: ["wasp", 0.45], once: [] },
+      5: { amb: ["wasp", 0.3], once: [["wind", 0.35, 200]] },
+      6: { amb: null, once: [["sting", 0.75, 120], ["chime", 0.5, 2200]] },
+    };
+    let lineAudio = null, amb = null, ambName = "", fxTimers = [];
     let voices = [];
     function loadVoices() {
       if (!synth) return;
@@ -776,8 +788,47 @@
       voiceOn = !voiceOn;
       muteBtn.setAttribute("aria-pressed", String(!voiceOn));
       muteBtn.textContent = voiceOn ? "🔊 Voices on" : "🔇 Voices off";
-      if (!voiceOn && synth) synth.cancel();
+      if (!voiceOn) {
+        if (synth) synth.cancel();
+        if (lineAudio) lineAudio.pause();
+        setAmb("");
+        return;
+      }
+      if (playing && SCENE_FX[si + 1] && SCENE_FX[si + 1].amb) setAmb(SCENE_FX[si + 1].amb[0], SCENE_FX[si + 1].amb[1]);
     });
+    function playSfx(name, vol, delay) {
+      fxTimers.push(setTimeout(function () {
+        if (!voiceOn || !playing) return;
+        const a = new Audio(SFX + name + ".mp3");
+        a.volume = Math.min(1, vol || 0.5);
+        a.play().catch(function () {});
+      }, delay || 0));
+    }
+    function setAmb(name, vol) {
+      if (ambName === name) return;
+      if (amb) { amb.pause(); amb = null; }
+      ambName = name || "";
+      if (!name || !voiceOn) return;
+      amb = new Audio(SFX + name + ".mp3");
+      amb.loop = true;
+      amb.volume = vol || 0.3;
+      amb.play().catch(function () {});
+    }
+    function clearFx() {
+      fxTimers.forEach(clearTimeout);
+      fxTimers = [];
+      setAmb("");
+      screenEl.classList.remove("thunder", "shake", "closed", "ended");
+    }
+    function runSceneFx() {
+      const fx = SCENE_FX[si + 1] || {};
+      if (fx.amb) setAmb(fx.amb[0], fx.amb[1]); else setAmb("");
+      (fx.once || []).forEach(function (o) { playSfx(o[0], o[1], o[2]); });
+      if (si < 2) {
+        screenEl.classList.add("thunder", "shake");
+        setTimeout(function () { screenEl.classList.remove("thunder", "shake"); }, 1300);
+      }
+    }
 
     scenes.forEach(function (sc, i) {
       const item = document.createElement("li");
@@ -791,6 +842,7 @@
 
     function paintScene() {
       const sc = scenes[si];
+      screenEl.classList.remove("thunder", "shake", "closed", "ended");
       screenEl.dataset.scene = String(si + 1);
       plate.textContent = "Scene " + (si + 1) + " · " + sc.title;
       lamp.className = "lamp " + sc.lamp;
@@ -803,6 +855,7 @@
       const line = scenes[si].lines[li];
       if (!line) return;
       whoEl.textContent = line.who;
+      screenEl.classList.toggle("closed", si === 5 && li === 2);
       actors.forEach(function (a) { a.classList.toggle("talk", a.dataset.who.toLowerCase() === line.who.toLowerCase()); });
     }
     function typeText(text, done) {
@@ -816,11 +869,8 @@
         if (i >= text.length) { clearInterval(typeTimer); done(); }
       }, 26);
     }
-    function speak(text, who, done) {
-      if (!voiceOn || !synth) {
-        setTimeout(function () { done(); }, Math.max(1600, text.length * 48));
-        return;
-      }
+    function speakSynth(text, who, once) {
+      if (!synth) { once(); return; }
       const u = new SpeechSynthesisUtterance(text);
       const cfg = CAST[who] || CAST.NARRATOR;
       u.pitch = cfg.pitch;
@@ -830,6 +880,17 @@
         const idx = names.indexOf(who);
         u.voice = voices[(idx + 2) % voices.length];
       }
+      u.onend = once;
+      u.onerror = once;
+      synth.speak(u);
+    }
+    function speak(text, who, done) {
+      if (!voiceOn) {
+        setTimeout(function () { done(); }, Math.max(1600, text.length * 48));
+        return;
+      }
+      const mine = new Audio(VOICE + "s" + (si + 1) + "-" + (li + 1) + ".mp3");
+      lineAudio = mine;
       let fired = false;
       let guard = 0;
       const once = function () {
@@ -838,17 +899,17 @@
         clearTimeout(guard);
         done();
       };
-      // some browsers never fire onend (no installed voices) - never stall
-      guard = setTimeout(once, Math.max(2600, text.length * 72));
-      u.onend = once;
-      u.onerror = once;
-      synth.speak(u);
+      // a missing recording or a slow browser should never stall the film
+      guard = setTimeout(once, Math.max(3400, text.length * 105 + 1400));
+      mine.onended = once;
+      mine.onerror = function () { if (!fired) speakSynth(text, who, once); };
+      mine.play().catch(function () { if (!fired) speakSynth(text, who, once); });
     }
     function step() {
       if (!playing) return;
       if (li >= scenes[si].lines.length) {
         if (si + 1 >= scenes.length) { finish(); return; }
-        si += 1; li = 0; paintScene();
+        si += 1; li = 0; paintScene(); runSceneFx();
       }
       showLine();
       const line = scenes[si].lines[li];
@@ -863,6 +924,8 @@
     }
     function finish() {
       playing = false;
+      setAmb("");
+      screenEl.classList.add("ended");
       playBtn.textContent = "▶ Play again";
       note.textContent = "Case closed. Moss did it, for the wasps' sake. Start over to watch it again.";
       actors.forEach(function (a) { a.classList.remove("talk"); });
@@ -872,6 +935,10 @@
       run += 1;
       clearInterval(typeTimer);
       if (synth) synth.cancel();
+      if (lineAudio) { lineAudio.pause(); lineAudio = null; }
+      clearFx();
+      movieEl.classList.remove("playing");
+      screenEl.classList.remove("playing");
       actors.forEach(function (a) { a.classList.remove("talk"); });
       playBtn.textContent = "▶ Play";
     }
@@ -882,13 +949,23 @@
       paintScene();
       whoEl.textContent = "NARRATOR";
       subText.textContent = scenes[si].lines[0].text;
-      if (resume) { playing = true; playBtn.textContent = "⏸ Pause"; step(); }
+      if (resume) {
+        playing = true;
+        playBtn.textContent = "⏸ Pause";
+        movieEl.classList.add("playing");
+        screenEl.classList.add("playing");
+        runSceneFx();
+        step();
+      }
     }
     playBtn.addEventListener("click", function () {
       if (playing) { stop(); return; }
       if (si === scenes.length - 1 && li >= scenes[si].lines.length) { si = 0; li = 0; paintScene(); }
       playing = true;
       playBtn.textContent = "⏸ Pause";
+      movieEl.classList.add("playing");
+      screenEl.classList.add("playing");
+      runSceneFx();
       step();
     });
     skipBtn.addEventListener("click", function () {
@@ -898,7 +975,7 @@
     restartBtn.addEventListener("click", function () { stop(); jumpTo(0, false); });
 
     paintScene();
-    if (!synth) note.textContent = "This browser has no speech, so the film plays with captions only.";
+    if (!synth && !window.Audio) note.textContent = "This browser has no speech or audio, so the film plays with captions only.";
   })();
 
   /* ---------- lightbox ---------- */
