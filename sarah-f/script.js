@@ -2567,7 +2567,7 @@
   var ACTS = [
     {
       title: "The Popcorn Thief",
-      cast: "Biscuit & Poppy",
+      cast: "Biscuit & Poppy", set: "snack",
       who: ["dog", "pig"],
       caption: "A bag of popcorn goes missing. Poppy is very calm about it.",
       lines: [
@@ -2583,7 +2583,7 @@
     },
     {
       title: "Ticket Trouble",
-      cast: "Marmalade & Pip",
+      cast: "Marmalade & Pip", set: "pier",
       who: ["cat", "duck"],
       caption: "Pip has no ticket. Marmalade has all the tickets. One of them will cry.",
       lines: [
@@ -2599,7 +2599,7 @@
     },
     {
       title: "The Maze Map Muncher",
-      cast: "Button & Clover",
+      cast: "Button & Clover", set: "maze",
       who: ["goat", "bunny"],
       caption: "Button eats the map. Clover has to guide forty people anyway.",
       lines: [
@@ -2615,7 +2615,7 @@
     },
     {
       title: "Slow and Steady, Loud and Proud",
-      cast: "Tilly & Pepper",
+      cast: "Tilly & Pepper", set: "race",
       who: ["turtle", "pony"],
       caption: "A turtle and a pony race to the gate. Nobody agrees on the rules.",
       lines: [
@@ -2630,6 +2630,66 @@
       ]
     }
   ];
+
+  // Every play gets its own set. No red proscenium curtains here: a snack stall
+  // at midnight, a pier in a storm, a corn maze at dusk, a racetrack at sunset.
+  function rep(n, tag, cls) {
+    var out = "";
+    for (var k = 0; k < n; k += 1) out += "<" + tag + ' class="' + cls + '" style="--i:' + k + '"></' + tag + ">";
+    return out;
+  }
+
+  var SETS = {
+    snack:
+      '<div class="set set-snack" aria-hidden="true">' +
+      '<div class="sn-sky"></div><div class="sn-stars"></div><div class="sn-moon"></div>' +
+      '<div class="sn-awning"></div>' +
+      '<div class="sn-marquee"><span>POPCORN</span></div>' +
+      '<div class="sn-stand"><b class="sn-stand-sign">SODA</b></div><div class="sn-crate a"></div><div class="sn-crate b"></div><div class="sn-crate c"></div><div class="sn-cart"><i class="sn-bag"></i><i class="sn-corn"></i><span class="sn-cart-text">HOT &amp; SALTY</span><i class="sn-wheel a"></i><i class="sn-wheel b"></i></div>' +
+      '<div class="sn-string">' + rep(7, "i", "sn-bulb") + "</div>" +
+      '<div class="sn-fall">' + rep(16, "i", "sn-kernel") + "</div>" +
+      '<div class="sn-ground"></div><div class="sn-frame"></div>' +
+      "</div>",
+    pier:
+      '<div class="set set-pier" aria-hidden="true">' +
+      '<div class="pr-sky"></div><div class="pr-cloud a"></div><div class="pr-cloud b"></div>' +
+      '<div class="pr-cloud c"></div>' +
+      '<svg class="pr-bolt" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M58 0 30 128h34L22 300l64-186H48L84 0Z" fill="#fff6c9"/></svg>' +
+      '<div class="pr-sea"></div><div class="pr-rain">' + rep(26, "i", "pr-drop") + "</div>" +
+      '<div class="pr-lighthouse"><i class="pr-beam"></i><i class="pr-tower"></i></div>' +
+      '<div class="pr-booth"><span class="pr-booth-sign">TICKETS</span><i class="pr-window"></i><i class="pr-slit"></i></div>' +
+      '<div class="pr-rope"></div>' +
+      '<div class="pr-railing"></div>' +
+      '<div class="pr-lamp"><i></i></div>' +
+      '<div class="pr-puddle a"></div><div class="pr-puddle b"></div>' +
+      '<div class="pr-ground"></div><div class="pr-frame"></div>' +
+      "</div>",
+    maze:
+      '<div class="set set-maze" aria-hidden="true">' +
+      '<div class="mz-sky"></div><div class="mz-moon"></div><div class="mz-haze"></div>' +
+      '<div class="mz-corn far">' + rep(13, "i", "mz-stalk") + "</div>" +
+      '<div class="mz-corn mid">' + rep(9, "i", "mz-stalk") + "</div>" +
+      '<div class="mz-crow"><i class="mz-wing l"></i><i class="mz-wing r"></i></div>' +
+      '<div class="mz-scarecrow"><i class="mz-hat"></i><i class="mz-head"></i><i class="mz-arm l"></i><i class="mz-arm r"></i><i class="mz-coat"></i><i class="mz-post"></i></div>' +
+      '<div class="mz-pumpkin a"></div><div class="mz-pumpkin b"></div>' +
+      '<div class="mz-flies">' + rep(11, "i", "mz-fly") + "</div>" +
+      '<div class="mz-corn near">' + rep(6, "i", "mz-stalk") + "</div>" +
+      '<div class="mz-ground"></div><div class="mz-arch"></div>' +
+      "</div>",
+    race:
+      '<div class="set set-race" aria-hidden="true">' +
+      '<div class="rc-sky"></div><div class="rc-sun"></div><div class="rc-rays"></div>' +
+      '<div class="rc-stand"></div><div class="rc-crowd">' + rep(22, "i", "rc-head") + "</div>" +
+      '<div class="rc-bunting">' + rep(9, "i", "rc-flag") + "</div>" +
+      '<div class="rc-fireworks">' + rep(3, "i", "rc-burst") + "</div>" +
+      '<div class="rc-gantry"><span>FINISH</span></div>' +
+      '<div class="rc-post l"></div><div class="rc-post r"></div>' +
+      '<div class="rc-dust">' + rep(8, "i", "rc-puff") + "</div>" +
+      '<div class="rc-check"></div><div class="rc-track"></div><div class="rc-lane"></div>' +
+      "</div>"
+  };
+
+  function setFor(name) { return SETS[name] || ""; }
 
   var TIMING = 2600;
 
@@ -2725,9 +2785,9 @@
     card.className = "play";
     card.innerHTML =
       '<div class="play-head"><h3>' + act.title + "</h3><span class=\"play-cast\">" + act.cast + "</span></div>" +
-      '<div class="stage-wrap"><div class="stage">' +
-      '<div class="stage-spot"></div><div class="valance"></div>' +
-      '<div class="curtain l"></div><div class="curtain r"></div>' +
+      '<div class="stage-wrap"><div class="stage" data-set="' + act.set + '">' +
+      setFor(act.set) +
+      '<div class="stage-spot"></div>' +
       '<div class="actor left">' + svgFor(act.who[0]) + "</div>" +
       '<div class="actor right">' + svgFor(act.who[1]) + "</div>" +
       '<div class="stage-floor"></div><div class="bubble" aria-live="polite"></div>' +
@@ -2759,9 +2819,9 @@
     var card = document.createElement("article");
     card.className = "play";
     card.innerHTML =
-      '<div class="stage-wrap"><div class="stage open">' +
-      '<div class="stage-spot"></div><div class="valance"></div>' +
-      '<div class="curtain l on"></div><div class="curtain r"></div>' +
+      '<div class="stage-wrap"><div class="stage open" data-set="' + act.set + '">' +
+      setFor(act.set) +
+      '<div class="stage-spot"></div>' +
       '<div class="actor left">' + svgFor(act.who[0]) + "</div>" +
       '<div class="actor right">' + svgFor(act.who[1]) + "</div>" +
       '<div class="stage-floor"></div><div class="bubble on" aria-live="polite"></div>' +
