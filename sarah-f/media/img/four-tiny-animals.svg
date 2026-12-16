@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="A pig, a goat, a duck and a cat standing on a little stage under a spotlight.">
+  <rect width="900" height="900" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- stage frame -->
+    <rect x="45" y="45" width="810" height="810" rx="12"/>
+    <!-- valance and curtains -->
+    <path d="M45 45h810v66"/>
+    <path d="M108 111q0 26-20 34M171 111q0 26-20 34M234 111q0 26-20 34M297 111q0 26-20 34M360 111q0 26-20 34M423 111q0 26-20 34M486 111q0 26-20 34M549 111q0 26-20 34M612 111q0 26-20 34M675 111q0 26-20 34M738 111q0 26-20 34M801 111q0 26-20 34"/>
+    <path d="M45 45v810h166"/>
+    <path d="M855 45v810H689"/>
+    <path d="M105 130v676M165 150v640M225 175v590"/>
+    <path d="M795 130v676M735 150v640M675 175v590"/>
+    <path d="M45 240h166M45 400h166M45 560h166M45 700h166"/>
+    <path d="M855 240H689M855 400H689M855 560H689M855 700H689"/>
+    <!-- spotlight -->
+    <path d="M402 165 330 760M498 165l72 595"/>
+    <ellipse cx="450" cy="762" rx="120" ry="26"/>
+    <!-- floor -->
+    <path d="M45 762h810"/>
+    <path d="M120 762v92M300 762v92M600 762v92M780 762v92"/>
+    <path d="M45 855h810"/>
+    <!-- pig -->
+    <ellipse cx="190" cy="650" rx="62" ry="62"/>
+    <circle cx="190" cy="560" r="52"/>
+    <path d="M152 524 136 480l40 22M228 524l16-44-40 22"/>
+    <ellipse cx="190" cy="586" rx="30" ry="22"/>
+    <circle cx="178" cy="586" r="5"/>
+    <circle cx="202" cy="586" r="5"/>
+    <circle cx="170" cy="548" r="4"/>
+    <circle cx="210" cy="548" r="4"/>
+    <path d="M162 708v34M218 708v34"/>
+    <path d="M146 742h32M202 742h32"/>
+    <path d="M130 636q-22 20-4 38M250 636q22 20 4 38"/>
+    <path d="M252 668q24-4 14-24-8-12-20-2"/>
+    <!-- goat -->
+    <ellipse cx="380" cy="658" rx="56" ry="52"/>
+    <ellipse cx="380" cy="548" rx="42" ry="50"/>
+    <path d="M352 512q-18-32 4-56 10-10 4-22M408 512q18-32-4-56-10-10-4-22"/>
+    <path d="M340 534q-24-2-30 16 16 10 30 2M420 534q24-2 30 16-16 10-30 2"/>
+    <circle cx="366" cy="540" r="4"/>
+    <circle cx="394" cy="540" r="4"/>
+    <path d="M380 592v14M368 596q12 10 24 0"/>
+    <path d="M380 606q-10 22 0 34 10-12 0-34"/>
+    <path d="M352 704v36M408 704v36"/>
+    <path d="M338 740h28M394 740h28"/>
+    <path d="M326 648q-18 18-4 32M434 648q18 18 4 32"/>
+    <path d="M436 664q22 4 18-16"/>
+    <!-- duck -->
+    <ellipse cx="570" cy="682" rx="56" ry="46"/>
+    <circle cx="572" cy="602" r="36"/>
+    <path d="M604 594l32 10-32 12"/>
+    <circle cx="584" cy="592" r="4"/>
+    <path d="M534 668q34-16 46 8M512 662q-22-14-30 0q14 6 22 14"/>
+    <path d="M552 726v16M542 742h22M590 726v16M580 742h22"/>
+    <!-- cat -->
+    <ellipse cx="740" cy="666" rx="54" ry="56"/>
+    <circle cx="740" cy="560" r="48"/>
+    <path d="M708 524l-14-46 38 26M772 524l14-46-38 26"/>
+    <circle cx="722" cy="552" r="4"/>
+    <circle cx="758" cy="552" r="4"/>
+    <path d="M740 570h-10M740 570h10M740 570v8"/>
+    <path d="M714 576 688 570M714 584 690 590M766 576l26-6M766 584l24 6"/>
+    <path d="M712 712v28M768 712v28"/>
+    <path d="M698 740h28M754 740h28"/>
+    <path d="M690 654q-18 18-2 32M790 654q18 18 2 32"/>
+    <path d="M792 688q40-16 18-52-10-14-4-26"/>
+    <!-- a few footlight sparkles -->
+    <path d="M450 120v18M441 129h18"/>
+    <path d="M250 200v14M243 207h14"/>
+    <path d="M650 200v14M643 207h14"/>
+  </g>
+</svg>

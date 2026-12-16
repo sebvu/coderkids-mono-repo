@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="Line-art coloring page: a blocky LEGO shark monster rising from brick waves in front of a rainbow and a little brick castle.">
+  <title>LEGO Sharkzilla</title>
+  <rect width="900" height="900" fill="#fff"/>
+
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-112.5 -225) scale(1.25)">
+    <!-- rainbow -->
+    <path d="M20,690 A430,430 0 0 1 880,690"/>
+    <path d="M80,690 A370,370 0 0 1 820,690"/>
+    <path d="M140,690 A310,310 0 0 1 760,690"/>
+
+    <!-- small lego castle behind the waves -->
+    <rect x="130" y="540" width="130" height="120"/>
+    <path d="M130,540 V502 H164 V540"/>
+    <path d="M185,540 V502 H219 V540"/>
+    <path d="M240,540 V502 H270 V560"/>
+    <circle cx="147" cy="502" r="10"/>
+    <circle cx="202" cy="502" r="10"/>
+    <circle cx="255" cy="510" r="10"/>
+    <path d="M170,660 V602 A30,30 0 0 1 230,602 V660"/>
+
+    <!-- back wave bank -->
+    <path d="M20,700 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 a43,43 0 0 1 86,0 V900 H20 Z"/>
+    <path d="M20,780 H880 M20,850 H880"/>
+    <path d="M120,700 V780 M260,700 V780 M400,700 V780 M540,700 V780 M680,700 V780 M820,700 V780"/>
+
+    <!-- sharkzilla -->
+    <!-- tail -->
+    <path d="M585,630 L695,678 L722,644 L718,706 L585,712 Z"/>
+    <!-- stepped dorsal fins -->
+    <path d="M360,455 L305,490 L360,512"/>
+    <path d="M360,522 L288,568 L360,592"/>
+    <path d="M360,602 L318,634 L360,654"/>
+    <!-- legs -->
+    <rect x="382" y="660" width="62" height="90"/>
+    <rect x="492" y="660" width="62" height="90"/>
+    <!-- body -->
+    <path d="M360,430 H590 V700 H360 Z"/>
+    <!-- belly plates -->
+    <path d="M420,475 H530 M420,515 H530 M420,555 H530 M420,595 H530 M420,635 H530"/>
+    <!-- body studs -->
+    <circle cx="382" cy="455" r="12"/>
+    <circle cx="382" cy="535" r="12"/>
+    <circle cx="382" cy="615" r="12"/>
+    <circle cx="568" cy="455" r="12"/>
+    <circle cx="568" cy="535" r="12"/>
+    <circle cx="568" cy="615" r="12"/>
+    <!-- arms with claws -->
+    <rect x="300" y="520" width="60" height="100"/>
+    <path d="M310,620 L300,648 M330,620 L330,652 M350,620 L360,648"/>
+    <rect x="590" y="525" width="60" height="100"/>
+    <path d="M600,625 L590,653 M620,625 L620,657 M640,625 L650,653"/>
+    <!-- head -->
+    <rect x="355" y="290" width="245" height="150"/>
+    <circle cx="400" cy="290" r="15"/>
+    <circle cx="480" cy="290" r="15"/>
+    <circle cx="560" cy="290" r="15"/>
+    <!-- eye -->
+    <circle cx="445" cy="348" r="20"/>
+    <circle cx="452" cy="348" r="7"/>
+    <!-- gills -->
+    <path d="M405,380 Q415,400 405,420 M430,380 Q440,400 430,420 M455,380 Q465,400 455,420"/>
+    <!-- snout and jaw -->
+    <path d="M590,325 H735 V392 H590"/>
+    <path d="M590,438 H735 V490 H590"/>
+    <path d="M610,392 L632,424 L654,392 L676,424 L698,392 L720,424"/>
+    <circle cx="630" cy="325" r="12"/>
+    <circle cx="690" cy="325" r="12"/>
+
+    <!-- front wave bank -->
+    <path d="M-30,790 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 a62,62 0 0 1 124,0 V900 H-30 Z"/>
+    <path d="M-10,860 H920"/>
+    <path d="M110,790 V860 M290,790 V860 M470,790 V860 M650,790 V860 M830,790 V860"/>
+  </g>
+</svg>

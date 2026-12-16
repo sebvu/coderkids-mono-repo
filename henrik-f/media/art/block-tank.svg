@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="Line drawing of a blocky tank with a saluting soldier, two blocks and a creeper face">
+  <title>Block tank and saluting soldier colouring page</title>
+  <rect width="900" height="900" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- ground -->
+    <path d="M50 770 H200 M214 770 H480 M492 770 H740 M754 770 H868"/>
+
+    <!-- soldier: helmet, head, torso, arms, legs -->
+    <path d="M96 568 H190"/>
+    <rect x="104" y="546" width="78" height="22"/>
+    <rect x="110" y="570" width="66" height="60"/>
+    <rect x="124" y="590" width="10" height="10"/>
+    <rect x="150" y="590" width="10" height="10"/>
+    <rect x="112" y="632" width="62" height="84"/>
+    <path d="M112 644 H88 V584 M108 644 L88 662"/>
+    <rect x="68" y="556" width="34" height="28"/>
+    <path d="M174 646 L202 668 V712"/>
+    <rect x="118" y="712" width="24" height="44"/>
+    <rect x="146" y="712" width="24" height="44"/>
+    <rect x="112" y="756" width="34" height="14"/>
+    <rect x="142" y="756" width="34" height="14"/>
+
+    <!-- tank: hull, turret, barrel, tracks, wheels -->
+    <path d="M258 648 V608 H300 V576 H600 V608 H664 V648 H258 Z"/>
+    <rect x="336" y="500" width="196" height="80"/>
+    <rect x="366" y="476" width="60" height="24"/>
+    <rect x="532" y="518" width="176" height="34"/>
+    <rect x="708" y="506" width="42" height="58"/>
+    <path d="M470 500 V430 H520"/>
+    <rect x="470" y="430" width="52" height="30"/>
+
+    <rect x="244" y="648" width="180" height="110"/>
+    <rect x="566" y="648" width="180" height="110"/>
+    <circle cx="286" cy="703" r="22"/>
+    <circle cx="336" cy="703" r="22"/>
+    <circle cx="386" cy="703" r="22"/>
+    <circle cx="608" cy="703" r="22"/>
+    <circle cx="658" cy="703" r="22"/>
+    <circle cx="708" cy="703" r="22"/>
+    <path d="M226 676 H244 M226 700 H244 M226 724 H244 M746 676 H764 M746 700 H764 M746 724 H764"/>
+
+    <!-- creeper face, top right -->
+    <rect x="746" y="96" width="126" height="126"/>
+    <rect x="774" y="128" width="26" height="26"/>
+    <rect x="818" y="128" width="26" height="26"/>
+    <path d="M782 176 H806 V196 H818 V176 H840 V222 H818 V202 H806 V222 H782 Z"/>
+
+    <!-- loose blocks -->
+    <path d="M772 686 L812 658 L852 686 L812 714 Z"/>
+    <path d="M772 686 V742 L812 770 V714"/>
+    <path d="M852 686 V742 L812 770"/>
+
+    <path d="M794 602 L822 582 L850 602 L822 622 Z"/>
+    <path d="M794 602 V638 L822 658 V622"/>
+    <path d="M850 602 V638 L822 658"/>
+  </g>
+</svg>

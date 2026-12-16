@@ -37,6 +37,13 @@
   --fire: #ef5f1d;
   --heart: #e23a30;
 
+  /* text-safe versions of the accent colours (>= 4.5:1 on paper) */
+  --ember-ink: #5c2aa8;
+  --fire-ink: #9c3a10;
+  --stamp: #9b1c16;
+  --ember-btn: #7c3aed;
+  --on-ember: #fff;
+
   --sky-1: #6fb9ee;
   --sky-2: #ffe2b5;
 
@@ -73,6 +80,12 @@
   --fire: #ff8a3d;
   --heart: #ff4d40;
 
+  --ember-ink: #d4b4ff;
+  --fire-ink: #ffab6b;
+  --stamp: #ff9d8c;
+  --ember-btn: #7a48d0;
+  --on-ember: #fff;
+
   --sky-1: #1a1030;
   --sky-2: #3a1f40;
 
@@ -107,8 +120,8 @@ a { color: inherit; }
 ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 
 .wrap { width: min(1160px, 100% - 2rem); margin-inline: auto; }
-.vs { color: var(--ember); }
-.gz { color: var(--fire); }
+.vs { color: var(--ember-ink); }
+.gz { color: var(--fire-ink); }
 
 /* ---------- controls ---------- */
 .btn {
@@ -134,7 +147,7 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 }
 .btn:hover { background: var(--panel-2); }
 .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--edge); }
-.btn.primary { background: var(--ember); color: #fff; }
+.btn.primary { background: var(--ember-btn); color: var(--on-ember); }
 .btn.primary:hover { background: var(--ember-2); color: #1b0f2e; }
 .btn.ghost { background: transparent; }
 .btn.ghost:hover { background: var(--panel-2); }
@@ -285,8 +298,8 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 }
 .hero-copy { padding-bottom: 2.2rem; }
 .hero h1 { color: #fff8ea; text-shadow: 4px 4px 0 #1a0f22, 8px 8px 0 rgba(0,0,0,0.3); }
-.hero .gz { color: #ff9d4d; text-shadow: 4px 4px 0 #3a1400, 0 0 24px rgba(255, 110, 20, 0.55); }
-.hero .vs { color: #c9a4ff; font-size: 0.6em; }
+.hero .gz { color: #ffb066; text-shadow: 4px 4px 0 #3a1400, 0 0 24px rgba(255, 110, 20, 0.55); }
+.hero .vs { color: #efe4ff; font-size: 0.6em; text-shadow: 2px 2px 0 #1a0f22; }
 .kicker {
   font-family: var(--font-pixel);
   font-size: 0.72rem;
@@ -310,7 +323,11 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
   font-family: var(--font-pixel);
   font-size: 0.72rem;
   text-transform: uppercase;
-  color: #f0ddc4;
+  color: #fff6ea;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
+  background: rgba(14, 9, 6, 0.62);
+  padding: 0.3rem 0.5rem;
+  width: fit-content;
   margin: 0;
 }
 
@@ -497,7 +514,7 @@ kbd {
 .story { font-size: clamp(1.02rem, 1.7vw, 1.15rem); }
 .story p { max-width: 68ch; }
 .story-open { font-size: 1.2em; font-weight: 700; }
-.chapter { margin-top: 2rem; font-family: var(--font-pixel); font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ember); border-left: 8px solid var(--ember); padding-left: 0.7rem; }
+.chapter { margin-top: 2rem; font-family: var(--font-pixel); font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ember-ink); border-left: 8px solid var(--ember); padding-left: 0.7rem; }
 .story-close { font-family: var(--font-pixel); font-size: 1.35rem; margin-top: 1.4rem; }
 
 .plate { margin: 1.6rem 0; border: 4px solid var(--edge); background: var(--panel); padding: 0.6rem; box-shadow: 8px 8px 0 var(--shadow); }
@@ -527,7 +544,7 @@ kbd {
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
 .sheet { background: var(--panel); border: 4px solid var(--edge); box-shadow: 6px 6px 0 var(--shadow); padding: 0.6rem; display: flex; flex-direction: column; }
 .sheet .zoom img { aspect-ratio: 1; object-fit: cover; }
-.sheet-no { margin: 0.6rem 0 0.2rem; font-family: var(--font-pixel); font-size: 0.66rem; letter-spacing: 0.16em; color: var(--ember); }
+.sheet-no { margin: 0.6rem 0 0.2rem; font-family: var(--font-pixel); font-size: 0.66rem; letter-spacing: 0.16em; color: var(--ember-ink); }
 .sheet h3 { font-size: 1rem; margin-bottom: 0.3rem; }
 .sheet-note { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 0.8rem; flex: 1; }
 .sheet-links { display: flex; }
@@ -547,7 +564,7 @@ kbd {
   .sheet.finished .sheet-note { grid-area: note; }
   .sheet.finished .sheet-links { grid-area: links; align-items: flex-end; }
 }
-.sheet.finished .sheet-no { color: var(--fire); }
+.sheet.finished .sheet-no { color: var(--fire-ink); }
 
 /* colour pad */
 .colour-pad { margin-top: 2rem; border: 4px dashed var(--edge); padding: 1rem; background: var(--panel); }
@@ -642,8 +659,8 @@ canvas#pad { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-a
   font-size: 1.25rem;
   line-height: 1.1;
   text-align: center;
-  color: #b3261e;
-  border: 5px double #b3261e;
+  color: var(--stamp);
+  border: 5px double var(--stamp);
   padding: 0.8rem;
   text-transform: uppercase;
 }

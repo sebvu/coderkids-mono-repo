@@ -310,7 +310,7 @@
     hpFill.style.width = ((state.player ? state.player.hp / state.player.maxHp : 1) * 100) + "%";
     const ready = state.honkCd <= 0;
     honkOut.textContent = ready ? "READY" : state.honkCd.toFixed(1) + "s";
-    honkOut.style.color = ready ? "var(--banana)" : "var(--muted)";
+    honkOut.style.color = ready ? "var(--banana-text)" : "var(--muted)";
     $$(".up").forEach((b) => {
       const key = b.dataset.up;
       let short = save.points < (key === "heal" ? 15 : c[key]);

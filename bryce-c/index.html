@@ -22,7 +22,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b1c'/%3E%3Cpath d='M16 5c5 0 7 4 7 9 0 6-4 12-7 12S9 20 9 14c0-5 2-9 7-9Z' fill='%23ffd93d'/%3E%3Cpath d='M16 5c2 0 3 1 4 3' stroke='%237a4a00' stroke-width='2' fill='none'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23111'/%3E%3Cpath d='M16 17l5 2-5 2Z' fill='%23ff8c1a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./color.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -41,6 +42,7 @@
       <a href="#game">Game</a>
       <a href="#songs">Songs</a>
       <a href="#coloring">Coloring</a>
+      <a href="#colouring">Draw</a>
       <a href="#gov">Government</a>
       <a href="#names">Names</a>
       <a href="#memories">Chat</a>
@@ -496,6 +498,17 @@
       </ul>
     </div>
   </section>
+
+  <section class="section band" id="colouring" aria-labelledby="colouringTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Blank lines · your colours</p>
+        <h2 id="colouringTitle">Colour it in</h2>
+        <p class="sub">Pick a colour and draw straight on the page. Save it or print it when you are done.</p>
+      </div>
+      <div class="paint" data-art="./media/art/banana-alligator.svg" data-key="bryce-c"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -522,6 +535,7 @@
   <a class="btn ghost" id="lbPrint" href="#" target="_blank" rel="noopener">🖨️ Open full size</a>
 </dialog>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script src="./color.js?v=1" defer></script>
 </body>
 </html>

@@ -1269,6 +1269,23 @@
     var drawing = false;
     var lastPoint = null;
 
+    function paintBackdrop(c, w, h) {
+      if (!lineArt || !lineArt.complete || !lineArt.naturalWidth) return;
+      var iw = lineArt.naturalWidth;
+      var ih = lineArt.naturalHeight;
+      var scale = Math.max(w / iw, h / ih);
+      var bw = iw * scale;
+      var bh = ih * scale;
+      c.drawImage(lineArt, (w - bw) / 2, (h - bh) / 2, bw, bh);
+    }
+    function drawBackdrop() {
+      try { paintBackdrop(pctx, PW, PH); } catch {}
+    }
+    if (lineArt) {
+      lineArt.addEventListener("load", drawBackdrop);
+      if (lineArt.complete) drawBackdrop();
+    }
+
     function point(e) {
       var rect = paint.getBoundingClientRect();
       return {
@@ -1345,6 +1362,7 @@
     });
     $("#clearColor").addEventListener("click", function () {
       pctx.clearRect(0, 0, PW, PH);
+      drawBackdrop();
       blip(440, 0.07, "sine", 0.02);
     });
 
@@ -1355,7 +1373,7 @@
       var c = out.getContext("2d");
       c.fillStyle = "#fff";
       c.fillRect(0, 0, PW, PH);
-      if (lineArt && lineArt.complete && lineArt.naturalWidth) { try { c.drawImage(lineArt, 0, 0, PW, PH); } catch {} }
+      try { paintBackdrop(c, PW, PH); } catch {}
       try { c.drawImage(paint, 0, 0); } catch {}
       return out;
     }

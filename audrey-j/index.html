@@ -30,9 +30,11 @@
       <a href="#songs">Song</a>
       <a href="#covers">Covers</a>
       <a href="#cobra">Cobra</a>
+      <a href="#color">Colour</a>
       <a href="#rather">Rather?</a>
     </div>
     <div class="nav-tools">
+      <button class="chip" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">🔇 <span>Sound off</span></button>
       <button class="chip" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Pumpkin Rock and Roll">
         <span id="musicIcon" aria-hidden="true">🔇</span><span id="musicWord">Music off</span>
       </button>
@@ -306,7 +308,7 @@
               <span class="sb"><i>Best</i><b id="landBest">0</b></span>
             </div>
             <div class="gstage">
-              <canvas id="landCanvas" width="740" height="360" tabindex="0" aria-label="Stick the Landing. Press Space or tap when the swinging gymnast is over the green mat.">Canvas needed for this game.</canvas>
+              <canvas id="landCanvas" width="740" height="430" tabindex="0" aria-label="Stick the Landing. Press Space or tap when the swinging gymnast is over the green mat.">Canvas needed for this game.</canvas>
               <div class="over" id="landOver">
                 <div class="over-card">
                   <h4>Chalk your hands</h4>
@@ -336,7 +338,7 @@
               <span class="sb"><i>Best</i><b id="horseBest">0</b></span>
             </div>
             <div class="gstage">
-              <canvas id="horseCanvas" width="740" height="360" tabindex="0" aria-label="Leaping Horse. Press Space, the up arrow, or tap to jump over hay bales and water jumps.">Canvas needed for this game.</canvas>
+              <canvas id="horseCanvas" width="740" height="430" tabindex="0" aria-label="Leaping Horse. Press Space, the up arrow, or tap to jump over hay bales and water jumps.">Canvas needed for this game.</canvas>
               <div class="over" id="horseOver">
                 <div class="over-card">
                   <h4>Over the first jump</h4>
@@ -366,7 +368,7 @@
               <span class="sb"><i>Best</i><b id="floorBest">0</b></span>
             </div>
             <div class="gstage">
-              <canvas id="floorCanvas" width="740" height="360" tabindex="0" aria-label="Floor Routine memory game. Watch the four floor mats light up, then repeat the order with keys 1 to 4, the pads, or by tapping the mats.">Canvas needed for this game.</canvas>
+              <canvas id="floorCanvas" width="740" height="430" tabindex="0" aria-label="Floor Routine memory game. Watch the four floor mats light up, then repeat the order with keys 1 to 4, the pads, or by tapping the mats.">Canvas needed for this game.</canvas>
               <div class="over" id="floorOver">
                 <div class="over-card">
                   <h4>The mat is set</h4>
@@ -1350,6 +1352,72 @@
     </div>
   </section>
 
+
+  <section class="section warm" id="color">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker pink">The colouring page</span>
+          <h2>Colour the <span class="accent-pink">cobra</span></h2>
+        </div>
+        <p>Pick a colour, pick a brush size, and fill him in. Save the picture to your computer or print it out. Your circus, your colours.</p>
+      </div>
+      <div class="color-layout">
+        <div class="color-stage">
+          <div class="color-wrap">
+            <img id="lineArt" src="./media/img/col-circus3.png" alt="Line drawing of a fat cobra in a top hat juggling three people in a circus." width="1024" height="1024" />
+            <canvas id="paintCanvas" width="1024" height="1024" tabindex="0" aria-label="Draw on the cobra colouring page with a finger or mouse"></canvas>
+          </div>
+        </div>
+        <div class="tools">
+          <div class="card">
+            <h3>Colours</h3>
+            <div class="swatches">
+              <button class="swatch" type="button" data-color="#e63946" style="background:#e63946" aria-pressed="true" aria-label="Red"></button>
+              <button class="swatch" type="button" data-color="#ff8fb1" style="background:#ff8fb1" aria-pressed="false" aria-label="Pink"></button>
+              <button class="swatch" type="button" data-color="#ffc94d" style="background:#ffc94d" aria-pressed="false" aria-label="Yellow"></button>
+              <button class="swatch" type="button" data-color="#79c98c" style="background:#79c98c" aria-pressed="false" aria-label="Green"></button>
+              <button class="swatch" type="button" data-color="#96d3f7" style="background:#96d3f7" aria-pressed="false" aria-label="Blue"></button>
+              <button class="swatch" type="button" data-color="#b8a6f0" style="background:#b8a6f0" aria-pressed="false" aria-label="Purple"></button>
+              <button class="swatch" type="button" data-color="#7c4f28" style="background:#7c4f28" aria-pressed="false" aria-label="Brown"></button>
+              <button class="swatch" type="button" data-color="#17324a" style="background:#17324a" aria-pressed="false" aria-label="Dark navy"></button>
+              <button class="swatch" type="button" data-color="#ffffff" style="background:#ffffff" aria-pressed="false" aria-label="White"></button>
+              <button class="swatch" type="button" data-color="#ff9f68" style="background:#ff9f68" aria-pressed="false" aria-label="Orange"></button>
+              <button class="swatch" type="button" data-color="#8f5bd6" style="background:#8f5bd6" aria-pressed="false" aria-label="Violet"></button>
+              <button class="swatch" type="button" data-color="#2f8f6f" style="background:#2f8f6f" aria-pressed="false" aria-label="Teal"></button>
+            </div>
+            <div class="sizes">
+              <button type="button" data-size="8" aria-pressed="false">Thin</button>
+              <button type="button" data-size="20" aria-pressed="true">Medium</button>
+              <button type="button" data-size="40" aria-pressed="false">Fat</button>
+            </div>
+            <div class="row">
+              <button class="btn small alt" id="eraserBtn" type="button" aria-pressed="false">Eraser</button>
+              <button class="btn small alt" id="surpriseColor" type="button">Surprise colour</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Finish it</h3>
+            <div class="row">
+              <a class="btn small" id="saveColor" href="#" download="audrey-cobra.png">Save my picture</a>
+              <button class="btn small blue" id="printColor" type="button">Print</button>
+              <button class="btn small alt" id="clearColor" type="button">Clear</button>
+            </div>
+            <p class="tip">Draw with a finger on the page, or hold the mouse button down and drag.</p>
+          </div>
+          <div class="showcase">
+            <img id="coloredThumb" src="./media/img/col-circus-color1.png" alt="A filled-in circus cobra page in green, purple and red" width="1024" height="1024" loading="lazy" />
+            <div>
+              <h3>One already filled in</h3>
+              <p>This is what your cobra page looks like when somebody else got to it first. Tap to see it big.</p>
+              <button class="btn small alt" id="showColored" type="button">See it big</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section warm" id="rather">
     <div class="wrap narrow">
       <div class="section-head">
@@ -1452,4 +1520,15 @@
   </figure>
 </dialog>
 
-<script src="./script.js?v=3"></script>
+
+<div id="printOnly"><img id="printImage" alt="Your coloured cobra page" /></div>
+
+<div class="modal" id="colorModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="A filled-in circus cobra page">
+    <button class="modal-close" id="colorClose" type="button">Close ✕</button>
+    <img id="colorBig" alt="" width="1024" height="1024" />
+    <div class="modal-bar"><span>A filled-in circus cobra page</span><button class="btn small alt" id="showColored2" type="button">Show</button></div>
+  </div>
+</div>
+
+<script src="./script.js?v=4"></script>

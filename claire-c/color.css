@@ -1,0 +1,142 @@
+/* Shared colouring canvas styles. Uses the host site's tokens where they
+   exist and falls back to neutral values, so it inherits either theme. */
+.paint {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.paint-stage {
+  position: relative;
+  border: 3px solid var(--line, #1f2933);
+  border-radius: var(--radius, 18px);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 6px 18px rgba(0, 0, 0, 0.15));
+  touch-action: none;
+}
+.paint-art,
+.paint-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+.paint-art {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  background: #fff;
+  pointer-events: none;
+}
+.paint-canvas {
+  position: relative;
+  background: transparent;
+  cursor: crosshair;
+}
+.paint-canvas:focus-visible {
+  outline: 3px solid var(--accent, #2f80ed);
+  outline-offset: -3px;
+}
+.paint-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.paint-swatches,
+.paint-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink, #1f2933) 8%, transparent);
+}
+.paint-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 30%, transparent);
+  background: var(--swatch);
+  cursor: pointer;
+  padding: 0;
+}
+.paint-swatch[aria-pressed="true"] {
+  outline: 3px solid var(--ink, #1f2933);
+  outline-offset: 2px;
+  transform: scale(1.08);
+}
+.paint-size {
+  width: 38px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 30%, transparent);
+  border-radius: 10px;
+  background: var(--white, #fff);
+  cursor: pointer;
+  padding: 0;
+}
+.paint-size::after {
+  content: "";
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--ink, #1f2933);
+}
+.paint-size[aria-pressed="true"] {
+  border-color: var(--ink, #1f2933);
+  box-shadow: 0 0 0 2px var(--ink, #1f2933) inset;
+}
+.paint-btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 35%, transparent);
+  background: var(--white, #fff);
+  color: var(--ink, #1f2933);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.paint-btn[aria-pressed="true"] {
+  background: var(--ink, #1f2933);
+  color: var(--white, #fff);
+}
+.paint-save {
+  background: var(--accent, #2f80ed);
+  border-color: var(--accent, #2f80ed);
+  color: #fff;
+}
+.paint-btn:hover {
+  transform: translateY(-1px);
+}
+.paint-print {
+  display: none;
+}
+@media print {
+  .paint-tools,
+  .nav,
+  .site-foot {
+    display: none !important;
+  }
+  .paint-print {
+    display: block;
+    width: 100%;
+  }
+  .paint-stage {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .paint-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  .paint-swatch {
+    width: 30px;
+    height: 30px;
+  }
+}

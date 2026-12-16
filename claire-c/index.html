@@ -21,6 +21,7 @@
     />
     <title>Claire's Crazy Studio 🐷✏️</title>
     <link rel="stylesheet" href="./style.css?v=3" />
+    <link rel="stylesheet" href="./color.css?v=1" />
   </head>
   <body id="top">
     <a class="skip" href="#draw">Skip to the drawing studio</a>
@@ -37,6 +38,7 @@
         <a href="#songs">Songs</a>
         <a href="#saga">The saga</a>
         <a href="#memories">Memories</a>
+        <a href="#colouring">Colour it in</a>
       </nav>
       <div class="head-controls">
         <button class="icon-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Play music">
@@ -764,6 +766,15 @@ START
           </li>
         </ul>
       </section>
+
+      <section class="section" id="colouring">
+        <div class="section-head">
+          <p class="section-num">08 / get the pens out</p>
+          <h2 id="colouring-title">Colour it in</h2>
+          <p class="section-sub">Pick a colour and draw on the page. Save or print it when you are done.</p>
+        </div>
+        <div class="paint" data-art="./media/art/reindeer-fox.svg" data-key="claire-c"></div>
+      </section>
     </main>
 
     <footer class="site-foot">
@@ -781,5 +792,6 @@ START
     </dialog>
 
     <script src="./script.js?v=3"></script>
+    <script src="./color.js?v=1" defer></script>
   </body>
 </html>

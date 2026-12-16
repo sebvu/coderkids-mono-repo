@@ -19,6 +19,10 @@
   --shadow: #12100e;
   --accent: #c2410c;
   --sky: #bfe8ff;
+  --solid: #12100e;
+  --solid-ink: #fffbe8;
+  --solid-pop: #ffd60a;
+  --on-leaf: #fffbe8;
 
   --font-display: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Bold", sans-serif;
   --font-body: ui-rounded, "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
@@ -45,6 +49,10 @@
   --brown: #a9713a;
   --accent: #ff8a3d;
   --sky: #16303a;
+  --solid: #16221a;
+  --solid-ink: #f2f7ec;
+  --solid-pop: #ffd60a;
+  --on-leaf: #eef6ea;
 }
 
 * { box-sizing: border-box; }
@@ -234,7 +242,7 @@ h1 .stroke {
 }
 .btn:hover { background: var(--banana-hot); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
-.btn-ink { background: var(--ink); color: var(--banana); border-color: var(--ink); }
+.btn-ink { background: var(--solid); color: var(--solid-pop); border-color: var(--solid); }
 .btn-ink:hover { background: var(--leaf); color: var(--banana); }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--card); }
@@ -286,7 +294,7 @@ h1 .stroke {
   padding: 8px 0;
 }
 .ticker-track { display: flex; gap: 34px; width: max-content; animation: slide 34s linear infinite; }
-.ticker-track span::after { content: "★"; margin-left: 34px; color: var(--paper); }
+.ticker-track span::after { content: "★"; margin-left: 34px; color: var(--on-leaf); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- layout ---------- */
@@ -324,8 +332,8 @@ h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; marg
   font-weight: 900;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  background: var(--ink);
-  color: var(--banana);
+  background: var(--solid);
+  color: var(--solid-pop);
   padding: 5px 10px;
   white-space: nowrap;
 }
@@ -379,6 +387,7 @@ h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; marg
   margin-top: 22px;
   color: var(--leaf);
 }
+:root[data-theme="dark"] .closer { color: var(--leaf-soft); }
 
 /* ---------- song ---------- */
 
@@ -386,7 +395,7 @@ h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; marg
   background:
     radial-gradient(circle at 12% 18%, #ffd60a1f, transparent 30%),
     var(--leaf);
-  color: var(--paper);
+  color: var(--on-leaf);
   max-width: none;
   border-top: var(--border);
   border-bottom: var(--border);
@@ -413,14 +422,14 @@ h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; marg
   margin: 0 0 4px;
   color: var(--accent);
 }
-.song-note { max-width: 34ch; font-size: 0.85rem; background: color-mix(in srgb, var(--banana) 34%, transparent); padding: 8px 10px; border: 2px solid var(--ink); margin: 0; }
+.song-note { max-width: 34ch; font-size: 0.85rem; background: color-mix(in srgb, var(--banana) 34%, var(--card)); padding: 8px 10px; border: 2px solid var(--ink); margin: 0; }
 .lyrics { font-size: 1rem; }
 .lyrics p { margin: 0 0 1.1em; }
 .chant { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.06em; color: var(--leaf); }
 :root[data-theme="dark"] .chant { color: var(--leaf-soft); }
 .shout { background: var(--banana); color: #12100e; padding: 0 4px; font-weight: 900; }
 .stage { font-style: italic; font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted); border-left: 3px solid var(--banana); padding-left: 10px; }
-.call { font-weight: 700; background: color-mix(in srgb, var(--sky) 45%, transparent); padding: 10px; border: 2px dashed var(--ink); }
+.call { font-weight: 700; background: color-mix(in srgb, var(--sky) 45%, var(--card)); padding: 10px; border: 2px dashed var(--ink); }
 .difficulty { margin: 0 0 1.2em; padding-left: 1.1em; columns: 2; column-gap: 24px; font-size: 0.92rem; }
 .difficulty li { margin-bottom: 4px; }
 
@@ -569,7 +578,8 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; }
 .purse { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
 .purse b { font-size: 1rem; }
 .rival b { color: var(--leaf-mid); }
-.game-status { font-weight: 700; background: color-mix(in srgb, var(--banana) 22%, transparent); padding: 8px 10px; border-left: 6px solid var(--banana); min-height: 2.6em; }
+:root[data-theme="dark"] .rival b { color: var(--leaf-soft); }
+.game-status { font-weight: 700; background: color-mix(in srgb, var(--banana) 22%, var(--card)); padding: 8px 10px; border-left: 6px solid var(--banana); min-height: 2.6em; }
 
 /* ---------- soccer ---------- */
 
@@ -655,18 +665,62 @@ canvas { display: block; width: 100%; height: auto; touch-action: none; }
 .mem-list li:nth-child(even) { transform: rotate(0.6deg); }
 .mem-list blockquote { margin: 0; font-weight: 700; font-size: 0.92rem; overflow-wrap: anywhere; }
 
+/* ---------- colouring ---------- */
+
+/* The drawing surface is always white paper, so the paint chrome keeps a
+   fixed dark ink in both themes instead of following --ink. */
+.paint { --paint-ink: #12100e; --paint-paper: #ffffff; }
+#colouring {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(34px, 6vw, 74px) clamp(14px, 4vw, 44px);
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.paint-stage { border: var(--border); background: var(--paint-paper); box-shadow: 5px 5px 0 color-mix(in srgb, var(--paint-ink) 30%, transparent); }
+.paint .paint-canvas { touch-action: none; }
+.paint .paint-canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.paint-tools { gap: 10px; }
+.paint-swatches, .paint-sizes { background: var(--paint-paper); border: 2px solid color-mix(in srgb, var(--paint-ink) 25%, transparent); }
+.paint-swatch { border-color: color-mix(in srgb, var(--paint-ink) 40%, transparent); }
+.paint-swatch[aria-pressed="true"] { outline-color: var(--paint-ink); }
+.paint-size { background: var(--paint-paper); border-color: color-mix(in srgb, var(--paint-ink) 40%, transparent); overflow: hidden; height: auto; min-height: 46px; padding: 4px; gap: 3px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paint-ink); }
+.paint-size::after { background: var(--paint-ink); width: min(var(--dot), 20px); height: min(var(--dot), 20px); }
+.paint-size[aria-pressed="true"] { border-color: var(--paint-ink); box-shadow: 0 0 0 2px var(--paint-ink) inset; }
+.paint-btn {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--paint-paper);
+  color: var(--paint-ink);
+  border: 2px solid var(--paint-ink);
+  border-radius: var(--radius);
+}
+.paint-btn:hover { background: var(--banana); }
+.paint-btn[aria-pressed="true"] { background: var(--paint-ink); color: var(--paint-paper); }
+.paint .paint-save { background: var(--banana); color: #12100e; border-color: var(--paint-ink); }
+.paint .paint-save:hover { background: var(--banana-hot); }
+
+@media (max-width: 520px) {
+  .paint-btn { font-size: 0.78rem; padding: 8px 11px; }
+  .paint-tools { gap: 8px; }
+}
+
 /* ---------- footer ---------- */
 
 .foot {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--solid);
+  color: var(--solid-ink);
   text-align: center;
   padding: clamp(30px, 6vw, 60px) 20px;
   border-top: var(--border);
 }
-.foot-brand { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2.4rem); letter-spacing: 0.05em; color: var(--banana); }
+.foot-brand { font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2.4rem); letter-spacing: 0.05em; color: var(--solid-pop); }
 .foot-small { font-size: 0.8rem; opacity: 0.7; }
-.foot .btn-ghost { color: var(--paper); border-color: var(--paper); margin-top: 12px; }
+.foot .btn-ghost { color: var(--solid-ink); border-color: var(--solid-ink); margin-top: 12px; }
 .foot .btn-ghost:hover { background: var(--banana); color: #12100e; border-color: var(--banana); }
 
 /* ---------- lightbox ---------- */
@@ -731,4 +785,6 @@ dialog p { font-size: 0.82rem; padding: 8px 12px; margin: 0; border-top: 1px sol
   .hero { display: block; border: 0; }
   .hero-fig { display: none; }
   .newspaper { box-shadow: none; border: 2px solid #000; }
+  #colouring .section-head p { display: none; }
+  .paint { max-width: none; }
 }

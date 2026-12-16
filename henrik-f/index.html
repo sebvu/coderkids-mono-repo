@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Henrik's Block Base — survive the night</title>
 <meta name="description" content="Henrik's Minecraft military base: survive skeleton and zombie waves, read the base story, colour a tank, and defend the banana castle.">
+<link rel="stylesheet" href="./color.css?v=1">
 <link rel="stylesheet" href="./style.css?v=3">
 <script>
   // FOUC guard: apply the saved theme before the stylesheet paints.
@@ -36,6 +37,7 @@
       <li><a href="#base">The Base</a></li>
       <li><a href="#poem">Poem</a></li>
       <li><a href="#colour">Colour Book</a></li>
+      <li><a href="#colouring">Colouring</a></li>
       <li><a href="#dinowar">Dino War</a></li>
       <li><a href="#song">Song</a></li>
       <li><a href="#memories">Memories</a></li>
@@ -470,6 +472,11 @@
       </ul>
     </div>
   </section>
+
+  <section class="section" id="colouring">
+    <div class="section-head"><h2>Colour the tank</h2><p>Pick a colour and draw on the page. Save or print it when you are done.</p></div>
+    <div class="paint" data-art="./media/art/block-tank.svg" data-key="henrik-f"></div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -490,5 +497,6 @@
 </dialog>
 
 <script src="./script.js?v=3"></script>
+<script src="./color.js?v=1" defer></script>
 </body>
 </html>

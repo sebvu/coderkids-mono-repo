@@ -2282,6 +2282,11 @@
 
   var PAGES = [
     {
+      name: "Four tiny animals",
+      src: "./media/img/four-tiny-animals.svg",
+      alt: "Line art of a pig, a goat, a duck and a cat on a little stage under a spotlight."
+    },
+    {
       name: "Ferris friends",
       svg: '<svg viewBox="0 0 900 620" role="img" aria-label="Two kids and a puppy under the ferris wheel with balloons."><rect width="900" height="620" fill="#fff"/>' +
         '<g fill="none" stroke="#2b1b33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
@@ -2386,7 +2391,37 @@
   var color = "#ffcf5c", size = 20, erasing = false, drawing = false, last = null;
   var page = 0;
 
-  function paint() { lineArt.innerHTML = PAGES[page].svg; }
+  /* the four tiny animals art sits under every stroke, so it survives clear, save and print */
+  var backdropSrc = "./media/img/four-tiny-animals.svg";
+  var backdrop = new Image();
+  backdrop.src = backdropSrc;
+  backdrop.addEventListener("load", function () {
+    if (PAGES[page].src === backdropSrc) drawBackdrop();
+  });
+
+  function drawBackdrop() {
+    if (!backdrop.complete || !backdrop.naturalWidth) return;
+    var s = Math.max(W / backdrop.naturalWidth, H / backdrop.naturalHeight);
+    var dw = backdrop.naturalWidth * s, dh = backdrop.naturalHeight * s;
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(backdrop, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.restore();
+  }
+
+  function paint() {
+    var pg = PAGES[page];
+    if (pg.src) {
+      var art = document.createElement("img");
+      art.src = pg.src; art.alt = pg.alt;
+      lineArt.replaceChildren(art);
+    } else {
+      var doc = new DOMParser().parseFromString(pg.svg, "image/svg+xml");
+      lineArt.replaceChildren(document.importNode(doc.documentElement, true));
+    }
+    ctx.clearRect(0, 0, W, H);
+    if (pg.src) drawBackdrop();
+  }
   function setColor(c, btn) {
     color = c; erasing = false;
     $("#eraserBtn").setAttribute("aria-pressed", "false");
@@ -2412,6 +2447,7 @@
   });
   $("#clearColor").addEventListener("click", function () {
     ctx.clearRect(0, 0, W, H);
+    if (PAGES[page].src) drawBackdrop();
     S.sfx(440, 0.1, "sine", 0.03);
   });
 
@@ -2448,7 +2484,6 @@
     b.addEventListener("click", function () {
       page = Number(b.dataset.page);
       paint();
-      ctx.clearRect(0, 0, W, H);
       S.$$("#colorTabs button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
       S.sfx(560, 0.06, "triangle", 0.02);
     });
@@ -2458,17 +2493,31 @@
     var out = document.createElement("canvas");
     out.width = W; out.height = H;
     var c = out.getContext("2d");
+    var pg = PAGES[page];
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
     var img = new Image();
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PAGES[page].svg.replace("<rect width=\"900\" height=\"620\" fill=\"#fff\"/>", "<rect width=\"900\" height=\"620\" fill=\"#fff\"/>"));
+    img.src = pg.svg ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pg.svg) : pg.src;
+    var settled = false;
     return new Promise(function (res) {
-      img.onload = function () {
-        c.drawImage(img, 0, 0, W, H);
+      function done() {
+        if (settled) return;
+        settled = true;
+        if (pg.svg) {
+          c.drawImage(img, 0, 0, W, H);
+        } else {
+          var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+          var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+          c.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        }
         if (!blank) { try { c.drawImage(canvas, 0, 0); } catch (e) {} }
         res(out);
-      };
-      img.onerror = function () { res(out); };
-      setTimeout(function () { res(out); }, 150);
+      }
+      if (img.complete && img.naturalWidth) done();
+      else {
+        img.onload = done;
+        img.onerror = function () { res(out); };
+        setTimeout(function () { if (!settled) done(); }, 400);
+      }
     });
   }
   $("#saveColor").addEventListener("click", function () {
@@ -2488,7 +2537,7 @@
   });
 
   paint();
-  window.__sarahColor = { page: function () { return page; }, choose: function (n) { page = n; paint(); ctx.clearRect(0, 0, W, H); }, painted: function () { var d = ctx.getImageData(0, 0, W, H).data; var n = 0; for (var i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }, clear: function () { ctx.clearRect(0, 0, W, H); } };
+  window.__sarahColor = { page: function () { return page; }, choose: function (n) { page = n; paint(); }, painted: function () { var d = ctx.getImageData(0, 0, W, H).data; var n = 0; for (var i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }, clear: function () { ctx.clearRect(0, 0, W, H); } };
 
   /* pet band */
   function animalSound(kind) {

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="A banana-shaped alligator riding a rocket through space">
+  <rect width="900" height="900" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- stars -->
+    <path d="M120 130 l10 24 l24 10 l-24 10 l-10 24 l-10 -24 l-24 -10 l24 -10 z"/>
+    <path d="M788 138 l9 21 l21 9 l-21 9 l-9 21 l-9 -21 l-21 -9 l21 -9 z"/>
+    <path d="M806 690 l8 19 l19 8 l-19 8 l-8 19 l-8 -19 l-19 -8 l19 -8 z"/>
+    <path d="M96 620 l8 19 l19 8 l-19 8 l-8 19 l-8 -19 l-19 -8 l19 -8 z"/>
+    <path d="M694 812 l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7 l16 -7 z"/>
+    <path d="M186 800 l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7 l16 -7 z"/>
+
+    <!-- rocket body -->
+    <path d="M450 100 C395 150 350 240 336 340 L336 520 C336 548 372 566 450 566 C528 566 564 548 564 520 L564 340 C550 240 505 150 450 100 Z"/>
+    <path d="M410 168 C424 156 476 156 490 168"/>
+
+    <!-- fins -->
+    <path d="M336 478 L262 598 L336 566"/>
+    <path d="M564 478 L638 598 L564 566"/>
+
+    <!-- nozzle and flame -->
+    <path d="M392 566 L508 566 L524 620 L376 620 Z"/>
+    <path d="M410 578 L410 606"/>
+    <path d="M490 578 L490 606"/>
+    <path d="M400 640 C388 690 420 740 450 775 C480 740 512 690 500 640"/>
+    <path d="M430 652 C424 690 440 716 450 736 C460 716 476 690 470 652"/>
+
+    <!-- window -->
+    <circle cx="450" cy="310" r="100"/>
+    <circle cx="450" cy="310" r="90"/>
+    <circle cx="450" cy="200" r="6"/>
+    <circle cx="364" cy="268" r="6"/>
+    <circle cx="536" cy="268" r="6"/>
+
+    <!-- banana alligator peeking out of the window -->
+    <path d="M455 244 C420 232 395 236 378 250 C350 272 320 292 305 306"/>
+    <path d="M370 252 C378 244 392 242 404 248"/>
+    <circle cx="392" cy="262" r="13"/>
+    <circle cx="390" cy="262" r="4"/>
+    <circle cx="318" cy="296" r="4"/>
+    <path d="M305 318 C305 340 335 356 372 358 C400 360 425 356 440 348"/>
+    <path d="M312 318 l10 9 l9 -9 l10 9 l9 -9 l10 9 l9 -9 l10 9"/>
+    <path d="M440 346 C462 352 480 356 486 372"/>
+    <path d="M455 356 C500 362 520 395 512 430 C506 454 484 464 464 456"/>
+    <path d="M480 378 C490 404 484 424 478 442 C472 450 462 448 456 440"/>
+    <path d="M482 386 l10 8"/>
+    <path d="M494 408 l12 4"/>
+    <path d="M488 432 l12 -6"/>
+    <path d="M460 456 C452 470 438 472 430 464"/>
+    <path d="M492 402 C508 398 520 404 522 414"/>
+    <path d="M420 400 l-14 14 l16 4"/>
+    <path d="M470 404 l10 16 l-16 2"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="A cartoon chameleon curled on a branch, catching a fly with its tongue.">
+  <rect width="900" height="900" fill="#fff" />
+  <g fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- branch -->
+    <path d="M60 700 C220 672 320 708 470 700 C620 692 740 712 840 690 L840 732 C740 754 640 728 470 738 C320 748 200 714 60 742 Z" />
+    <path d="M250 706 C258 726 262 748 258 768" />
+
+    <!-- leaves -->
+    <path d="M150 700 C128 660 120 624 134 596 C162 612 176 644 168 680 Z" />
+    <path d="M150 698 C145 662 140 632 136 612" />
+    <path d="M776 706 C792 664 818 644 846 646 C842 682 816 708 784 714 Z" />
+    <path d="M782 710 C800 684 818 668 838 656" />
+    <path d="M520 736 C500 770 470 792 444 790 C452 758 480 740 508 734 Z" />
+    <path d="M512 740 C496 760 476 776 452 784" />
+
+    <!-- back leg -->
+    <path d="M398 626 C406 646 412 664 416 682 L388 706 L402 718 L428 696 C422 672 418 650 414 632 Z" />
+
+    <!-- front leg -->
+    <path d="M505 586 C520 610 534 638 544 662 L596 700 L610 684 L562 652 C552 630 540 606 528 588 Z" />
+
+    <!-- tail curling in -->
+    <path d="M330 628 C300 664 245 676 200 650 C160 626 150 578 176 540 C200 506 246 500 278 524 C303 542 310 577 290 600 C274 618 248 617 236 598 C226 582 234 561 252 554" />
+
+    <!-- body -->
+    <path d="M618 400 C575 350 505 326 430 334 C360 343 300 390 276 462 C258 525 275 585 320 620 C360 650 430 655 480 628 C520 605 545 565 555 520 C560 485 580 450 600 432 Z" />
+
+    <!-- crest bumps -->
+    <path d="M448 330 C454 307 468 307 474 330" />
+    <path d="M486 330 C492 305 506 305 512 330" />
+    <path d="M524 342 C530 319 544 319 550 342" />
+
+    <!-- scales -->
+    <circle cx="392" cy="392" r="9" />
+    <circle cx="452" cy="372" r="8" />
+    <circle cx="504" cy="398" r="9" />
+    <circle cx="432" cy="452" r="10" />
+    <circle cx="496" cy="468" r="8" />
+    <circle cx="380" cy="500" r="9" />
+
+    <!-- head -->
+    <path d="M612 388 C630 350 668 330 696 350 C716 366 720 398 706 424 C728 430 748 440 752 452 C756 466 742 478 720 484 C700 490 676 496 656 488 C632 478 614 458 610 436 C606 414 604 400 612 388 Z" />
+    <path d="M748 452 C730 464 704 470 690 464" />
+    <circle cx="676" cy="424" r="22" />
+    <circle cx="680" cy="426" r="7" />
+
+    <!-- tongue -->
+    <path d="M752 452 C790 440 820 420 844 400" />
+    <circle cx="850" cy="395" r="9" />
+
+    <!-- flies -->
+    <g>
+      <ellipse cx="866" cy="366" rx="10" ry="6" />
+      <ellipse cx="854" cy="352" rx="9" ry="4" transform="rotate(-32 854 352)" />
+      <ellipse cx="872" cy="350" rx="9" ry="4" transform="rotate(28 872 350)" />
+      <path d="M862 357 C858 348 858 344 860 340" />
+    </g>
+    <g>
+      <ellipse cx="792" cy="300" rx="10" ry="6" />
+      <ellipse cx="780" cy="286" rx="9" ry="4" transform="rotate(-32 780 286)" />
+      <ellipse cx="798" cy="284" rx="9" ry="4" transform="rotate(28 798 284)" />
+      <path d="M788 291 C784 282 784 278 786 274" />
+    </g>
+    <g>
+      <ellipse cx="686" cy="256" rx="10" ry="6" />
+      <ellipse cx="674" cy="242" rx="9" ry="4" transform="rotate(-32 674 242)" />
+      <ellipse cx="692" cy="240" rx="9" ry="4" transform="rotate(28 692 240)" />
+      <path d="M682 247 C678 238 678 234 680 230" />
+    </g>
+  </g>
+</svg>

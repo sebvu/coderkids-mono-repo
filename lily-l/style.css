@@ -18,6 +18,7 @@
   --bg-2: #f6efd8;
   --panel: #fffdf4;
   --panel-2: #f3eed9;
+  --accent-text: #8a6200;
   --chrome-a: #ffffff;
   --chrome-b: #e8ecdf;
   --line: #262c1e;
@@ -49,6 +50,7 @@
   --line-soft: #3f4832;
   --shadow: #000000;
   --focus: #ffe14d;
+  --accent-text: #ffd21f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -72,6 +74,7 @@
     --line-soft: #3f4832;
     --shadow: #000000;
     --focus: #ffe14d;
+    --accent-text: #ffd21f;
   }
 }
 
@@ -444,6 +447,7 @@ h1 .hl {
 }
 
 .btn.ghost {
+  color: var(--ink);
   background: var(--panel);
 }
 
@@ -495,7 +499,7 @@ h1 .hl {
   top: 16%;
   right: 4%;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
-  color: var(--green);
+  color: var(--green-deep);
   animation-delay: -4s;
 }
 
@@ -863,7 +867,7 @@ kbd {
   font-size: clamp(2.4rem, 9vw, 4.6rem);
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--yellow-hot);
+  color: var(--accent-text);
   -webkit-text-stroke: 2px var(--line);
   text-shadow: 4px 4px 0 var(--line);
   rotate: -2deg;
@@ -902,7 +906,7 @@ kbd {
   font-family: var(--mono);
   font-size: 0.76rem;
   text-align: left;
-  color: var(--ink);
+  color: #1b1f16;
   background: var(--yellow);
   border-top: 3px solid var(--line);
 }
@@ -1502,7 +1506,7 @@ figcaption {
 }
 
 #strikeDots {
-  color: var(--yellow-hot);
+  color: var(--accent-text);
   letter-spacing: 0.12em;
   -webkit-text-stroke: 0.6px var(--line);
 }
@@ -1535,7 +1539,7 @@ figcaption {
   height: 18%;
   display: grid;
   place-items: center;
-  background: color-mix(in oklab, var(--yellow) 30%, transparent);
+  background: color-mix(in oklab, var(--yellow) 22%, #0e141d);
   border: 2px dashed var(--yellow-hot);
   border-radius: 8px;
 }
@@ -1544,7 +1548,7 @@ figcaption {
   font-family: var(--mono);
   font-size: 0.62rem;
   letter-spacing: 0.16em;
-  color: var(--yellow-pale);
+  color: #fff4c2;
   opacity: 0.85;
 }
 

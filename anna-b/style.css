@@ -485,6 +485,9 @@
   --fern: #b9dda0;
   --ink-2: #050706;
   --soft-ink: var(--ink-soft);
+  /* text on fixed black stages (both themes) */
+  --on-dark: #f3efe2;
+  --on-dark-soft: #c9d3c4;
   --shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
@@ -508,7 +511,7 @@
   --cream: #fbf7ec;
   --moss: #1d4429;
   --leaf: #2f6b3a;
-  --fern: #16301f;
+  --fern: #b7d79f;
   --soft-ink: #3f473d;
   --shadow: 0 12px 28px rgba(10, 13, 11, 0.18);
 }
@@ -603,7 +606,7 @@ h1 .zap { color: var(--gold); }
 .sub { color: var(--ink-soft); }
 h2 { letter-spacing: -0.015em; }
 .section.dark h2, .section.dark h3 { color: var(--cream); }
-.section.dark .sub { color: #c9d3c4; }
+.section.dark .sub, .section.dark .game-tip, .section.dark .game-keys { color: var(--on-dark-soft); }
 
 /* ---------- cards ---------- */
 .char, .reader, .spa-card, .panel, .care-btn, .songcard, .stagebox {
@@ -638,7 +641,7 @@ h2 { letter-spacing: -0.015em; }
 
 /* ---------- games ---------- */
 .hud .score { background: var(--surface); color: var(--ink); border: 2px solid var(--edge); }
-.stagebox { border: 3px solid var(--edge); background: #050706; }
+.stagebox { border: 3px solid var(--edge); background: #050706; color: var(--on-dark); }
 .touchpad button { background: var(--surface); color: var(--ink); border: 3px solid var(--edge); min-height: 48px; }
 .touchpad button:active { background: var(--gold); color: var(--gold-ink); }
 .game-overlay { background: rgba(5, 7, 6, 0.9); }
@@ -654,6 +657,7 @@ h2 { letter-spacing: -0.015em; }
 /* ---------- comic ---------- */
 .panel { background: var(--surface); }
 .panel svg { background: #0d1410; }
+.panel svg text { fill: var(--on-dark-soft); }
 .panel figcaption { color: var(--ink); }
 .panel .say { background: var(--gold); color: var(--gold-ink); border: 3px solid var(--hard); border-radius: 10px; }
 
@@ -662,6 +666,7 @@ h2 { letter-spacing: -0.015em; }
 .pledge { border: 3px dashed var(--edge); background: #0b0f0c; }
 .pledge strong { color: var(--gold); }
 .foot .made { color: #9fb89a; }
+.foot a { color: var(--fern); }
 
 /* ==========================================================================
    MOVIE
