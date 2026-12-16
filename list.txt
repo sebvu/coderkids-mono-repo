@@ -17,7 +17,8 @@ Claire
 Anna:
 	- CUPCAKE: https://makerworld.com/en/models/3727807-christmas-cupcake-fidget-clicker-keychain
 Kaia:
-	- STARFISH CLICKER: (redo)
+	- KIWI SLICE CLICKER KEYCHAIN: https://makerworld.com/en/models/2991417-clicker-kiwi
+	  (she is all kiwi dragons, fruit creatures and soccer - print the fruit in green/brown)
 Bridger:
 	- CHAMELEON TREE FLEXI TOY: https://makerworld.com/en/models/2702284-chameleon-sitting-on-a-tree-branch-flexi-toy?from=search#profileId-2995769
 Bryce:
@@ -31,8 +32,9 @@ Sarah:
 Lily:
 	- KNITTED ARTICULATED DOG (scale to the biggest the bed takes): https://makerworld.com/en/models/1517934-knitted-articulated-dog
 -- kids who did not ask --
-Jay: 
-	- BUBBLE POPPER: (redo)
+Jay:
+	- FLEXI RAT (articulated desk rat, no AMS needed): https://makerworld.com/en/models/3420899-cute-flexi-rat-articulated-desk-buddy-no-ams
+	  (his portfolio is about his pet rat Bob - print it grey with a pink tail/nose/ears like Bob)
 Oliver:
 	- CLICKY BALL: https://makerworld.com/en/models/3076423-clicky-ball-12x
 Braden:
@@ -48,3 +50,4 @@ Ella:
 sarah: wants the theater backgrounds to be different, not atual 'theater' backgrounds
 anna: wants her movie with voice
 audrey: make the 'chalk up, three more events' game sections bigger
+jay: do fucking website
