@@ -72,7 +72,7 @@
     var sizeRow = el("div", { class: "paint-sizes", role: "group", "aria-label": "Brush size" });
     var sizeBtns = SIZES.map(function (pair, i) {
       var b = el("button", { class: "paint-size", type: "button", text: pair[1], "aria-label": pair[1] + " brush" });
-      b.style.setProperty("--dot", pair[0] + "px");
+      b.style.setProperty("--dot", Math.min(18, Math.max(6, Math.round(pair[0] * 0.45))) + "px");
       b.setAttribute("aria-pressed", i === 1 ? "true" : "false");
       b.addEventListener("click", function () {
         size = pair[0];
@@ -82,7 +82,7 @@
       return b;
     });
 
-    var eraserBtn = el("button", { class: "paint-btn", type: "button", id: "eraserBtn", text: "Eraser" });
+    var eraserBtn = el("button", { class: "paint-btn paint-eraser", type: "button", text: "Eraser" });
     eraserBtn.setAttribute("aria-pressed", "false");
     eraserBtn.addEventListener("click", function () {
       erasing = !erasing;
@@ -109,16 +109,31 @@
     save.href = "#";
     save.addEventListener("click", function (e) {
       e.preventDefault();
-      save.href = flatten().toDataURL("image/png");
-      save.download = "colouring-" + (root.dataset.key || "page") + ".png";
-      save.click();
+      var url = flatten().toDataURL("image/png");
+      var name = "colouring-" + (root.dataset.key || "page") + ".png";
+      save.href = url;
+      save.download = name;
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
     var print = el("button", { class: "paint-btn", type: "button", text: "Print" });
     print.addEventListener("click", function () {
       var frame = document.getElementById("paintPrint");
-      if (!frame) return;
+      if (!frame) { window.print(); return; }
+      var printed = false;
+      var go = function () {
+        if (printed) return;
+        printed = true;
+        frame.onload = null;
+        window.print();
+      };
+      frame.onload = go;
       frame.src = flatten().toDataURL("image/png");
-      window.print();
+      setTimeout(go, 250);
     });
 
     toolbar.appendChild(swatchRow);
@@ -142,12 +157,15 @@
         y: (e.clientY - box.top) * (H / box.height)
       };
     }
-    function segment(from, to, pressed) {
+    function segment(from, to, style) {
+      var er = style && "erasing" in style ? style.erasing : erasing;
+      var col = style && style.colour ? style.colour : colour;
+      var sz = style && style.size ? style.size : size;
       ctx.save();
-      ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
-      ctx.strokeStyle = colour;
-      ctx.fillStyle = colour;
-      ctx.lineWidth = erasing ? size * 2.2 : size;
+      ctx.globalCompositeOperation = er ? "destination-out" : "source-over";
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = er ? sz * 2.2 : sz;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       if (pressed.w === 0 || (from.x === to.x && from.y === to.y)) {
@@ -196,16 +214,11 @@
       var stroke = undoStack.pop();
       if (!stroke) return;
       paintArt();
+      var style = { erasing: stroke.erasing, colour: stroke.colour, size: stroke.size };
       stroke.points.forEach(function (p, i) {
         if (!i) return;
-        var was = erasing;
-        erasing = stroke.erasing;
-        colour = stroke.colour;
-        size = stroke.size;
-        segment(stroke.points[i - 1], p, { w: 0 });
-        erasing = was;
+        segment(stroke.points[i - 1], p, style);
       });
-      colour = colour;
     }
     function clear() {
       ctx.clearRect(0, 0, W, H);
@@ -217,6 +230,13 @@
       out.width = W;
       out.height = H;
       var c = out.getContext("2d");
+      c.fillStyle = "#ffffff";
+      c.fillRect(0, 0, W, H);
+      if (art.complete && art.naturalWidth) {
+        var scale = Math.max(W / art.naturalWidth, H / art.naturalHeight);
+        var w = art.naturalWidth * scale, h = art.naturalHeight * scale;
+        c.drawImage(art, (W - w) / 2, (H - h) / 2, w, h);
+      }
       c.drawImage(canvas, 0, 0);
       return out;
     }
@@ -226,6 +246,7 @@
     /* --- keyboard: arrow keys draw, space lifts --- */
     var kmap = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     canvas.addEventListener("keydown", function (e) {
+      if (e.key === " ") { e.preventDefault(); last = null; return; }
       var move = kmap[e.key];
       if (!move) return;
       e.preventDefault();

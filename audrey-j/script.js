@@ -1,5 +1,34 @@
 (function () {
   "use strict";
+  /* Read long passages in sentence-sized chunks so browsers do not cut them off. */
+  function speakLong(text, rate, pitch, isLive, done) {
+    var parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+    var chunks = [], buf = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (buf && buf.length + part.length + 1 > 170) { chunks.push(buf); buf = part; }
+      else buf = buf ? buf + " " + part : part;
+    });
+    if (buf) chunks.push(buf);
+    var i = 0;
+    function next() {
+      if (!isLive()) return;
+      if (i >= chunks.length) { done(); return; }
+      var u = new window.SpeechSynthesisUtterance(chunks[i++]);
+      u.rate = rate;
+      u.pitch = pitch;
+      u.lang = "en-US";
+      u.onend = next;
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (err === "interrupted" || err === "canceled") return;
+        done();
+      };
+      try { window.speechSynthesis.speak(u); } catch { done(); }
+    }
+    next();
+  }
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1434,19 +1463,15 @@
       stop();
       var my = ++token;
       var text = bookPages[page].querySelector(".page-text").textContent.replace(/\s+/g, " ").trim();
-      var utter = new window.SpeechSynthesisUtterance(text);
-      utter.rate = 0.95;
-      utter.pitch = 1.05;
-      utter.onend = utter.onerror = function () {
+      speaking = true;
+      readBtn.setAttribute("aria-pressed", "true");
+      readBtn.textContent = "⏹ Stop";
+      speakLong(text, 0.95, 1.05, function () { return my === token; }, function () {
         if (my !== token) return;
         speaking = false;
         readBtn.setAttribute("aria-pressed", "false");
         readBtn.textContent = "🔊 Read to me";
-      };
-      speaking = true;
-      readBtn.setAttribute("aria-pressed", "true");
-      readBtn.textContent = "⏹ Stop";
-      window.speechSynthesis.speak(utter);
+      });
     }
     function render() {
       pages.forEach(function (p) {

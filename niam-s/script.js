@@ -1,5 +1,34 @@
 (function () {
   "use strict";
+  /* Read long passages in sentence-sized chunks so browsers do not cut them off. */
+  function speakLong(text, rate, pitch, isLive, done) {
+    var parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+    var chunks = [], buf = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (buf && buf.length + part.length + 1 > 170) { chunks.push(buf); buf = part; }
+      else buf = buf ? buf + " " + part : part;
+    });
+    if (buf) chunks.push(buf);
+    var i = 0;
+    function next() {
+      if (!isLive()) return;
+      if (i >= chunks.length) { done(); return; }
+      var u = new window.SpeechSynthesisUtterance(chunks[i++]);
+      u.rate = rate;
+      u.pitch = pitch;
+      u.lang = "en-US";
+      u.onend = next;
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (err === "interrupted" || err === "canceled") return;
+        done();
+      };
+      try { window.speechSynthesis.speak(u); } catch { done(); }
+    }
+    next();
+  }
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1074,19 +1103,16 @@
       if (!window.SpeechSynthesisUtterance || !window.speechSynthesis) { readBtn.textContent = "Reading unavailable"; return; }
       stop();
       var myToken = ++token;
-      var utter = new window.SpeechSynthesisUtterance(chapters[page].textContent.replace(/\s+/g, " ").trim());
-      utter.rate = 0.95;
-      utter.pitch = 1.02;
-      utter.onend = utter.onerror = function () {
+      var text = chapters[page].textContent.replace(/\s+/g, " ").trim();
+      speaking = true;
+      readBtn.setAttribute("aria-pressed", "true");
+      readBtn.textContent = "⏹ Stop";
+      speakLong(text, 0.95, 1.02, function () { return myToken === token; }, function () {
         if (myToken !== token) return;
         speaking = false;
         readBtn.setAttribute("aria-pressed", "false");
         readBtn.textContent = "🔊 Read to me";
-      };
-      speaking = true;
-      readBtn.setAttribute("aria-pressed", "true");
-      readBtn.textContent = "⏹ Stop";
-      window.speechSynthesis.speak(utter);
+      });
     }
 
     function show(i) {
@@ -1177,48 +1203,141 @@
     var clapBtn = $("#clapBtn");
     if (!padBox) return;
     var NOTES = [
-      { n: 261.63, label: "Red", emoji: "🟥" },
-      { n: 293.66, label: "Orange", emoji: "🟧" },
-      { n: 329.63, label: "Yellow", emoji: "🟨" },
-      { n: 392, label: "Green", emoji: "🟩" },
-      { n: 440, label: "Blue", emoji: "🟦" },
-      { n: 523.25, label: "Indigo", emoji: "🟪" },
-      { n: 587.33, label: "Violet", emoji: "🟣" },
-      { n: 659.25, label: "Rainbow", emoji: "🌈" }
+      { label: "Red", emoji: "🟥", name: "bongo" },
+      { label: "Orange", emoji: "🟧", name: "ukulele" },
+      { label: "Yellow", emoji: "🟨", name: "sunshine bell" },
+      { label: "Green", emoji: "🟩", name: "marimba" },
+      { label: "Blue", emoji: "🟦", name: "ocean bubbles" },
+      { label: "Indigo", emoji: "🟪", name: "steel drum" },
+      { label: "Violet", emoji: "🟣", name: "sparkle chime" },
+      { label: "Rainbow", emoji: "🌈", name: "rainbow chord" }
     ];
     var timer = 0;
     var stepPos = 0;
+    var LOOP = [0, 2, 4, 6, 1, 3, 5, 7];
 
-    function ping(freq) {
-      ensureAudio();
+    function wakeAudio() {
       if (!soundOn) {
         soundOn = true;
         updateSound();
         store.set("niam.sound", "on");
       }
-      var ac = ensureAudio();
-      if (!ac) return;
-      tone(freq, ac.currentTime + 0.01, 0.3, "triangle", 0.05);
-      tone(freq * 2, ac.currentTime + 0.01, 0.12, "sine", 0.02);
+      return ensureAudio();
     }
 
-    NOTES.forEach(function (note) {
+    function noise(ac, when, dur, vol, freq, q) {
+      var len = Math.max(1, Math.floor(ac.sampleRate * dur));
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      var src = ac.createBufferSource();
+      src.buffer = buf;
+      var filter = ac.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(freq || 1200, when);
+      filter.Q.setValueAtTime(q || 1, when);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(vol || 0.05, when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ac.destination);
+      src.start(when);
+    }
+
+    /* Each rainbow brick is its own instrument. */
+    function playPad(i, when) {
+      var ac = wakeAudio();
+      if (!ac) return;
+      var t = when || ac.currentTime + 0.01;
+      var kind = ((i % 8) + 8) % 8;
+      if (kind === 0) {
+        /* Red: bongo drum */
+        tone(98, t, 0.2, "sine", 0.08);
+        tone(196, t + 0.005, 0.09, "triangle", 0.025);
+        noise(ac, t, 0.03, 0.02, 220, 0.7);
+      } else if (kind === 1) {
+        /* Orange: ukulele pluck */
+        tone(261.63, t, 0.35, "triangle", 0.05);
+        tone(392, t + 0.01, 0.22, "sine", 0.02);
+        tone(523.25, t + 0.015, 0.14, "sine", 0.012);
+      } else if (kind === 2) {
+        /* Yellow: sunshine bell */
+        tone(523.25, t, 0.6, "sine", 0.045);
+        tone(1046.5, t, 0.35, "sine", 0.018);
+        tone(1568, t + 0.02, 0.2, "triangle", 0.01);
+      } else if (kind === 3) {
+        /* Green: marimba */
+        tone(329.63, t, 0.18, "sine", 0.07);
+        tone(659.25, t, 0.09, "triangle", 0.02);
+        tone(988, t + 0.01, 0.06, "sine", 0.01);
+      } else if (kind === 4) {
+        /* Blue: ocean bubbles */
+        tone(392, t, 0.08, "sine", 0.05);
+        tone(330, t + 0.07, 0.08, "sine", 0.045);
+        tone(261.63, t + 0.14, 0.12, "sine", 0.04);
+        noise(ac, t, 0.25, 0.015, 600, 0.7);
+      } else if (kind === 5) {
+        /* Indigo: steel drum */
+        tone(392, t, 0.35, "triangle", 0.055);
+        tone(587.33, t, 0.2, "sine", 0.02);
+        tone(784, t + 0.03, 0.12, "triangle", 0.015);
+      } else if (kind === 6) {
+        /* Violet: sparkle chime */
+        tone(783.99, t, 0.45, "sine", 0.045);
+        tone(1174.66, t + 0.05, 0.3, "sine", 0.02);
+        tone(1567.98, t + 0.1, 0.2, "sine", 0.012);
+      } else {
+        /* Rainbow: full chord and a shimmer */
+        tone(261.63, t, 0.4, "triangle", 0.04);
+        tone(329.63, t + 0.05, 0.35, "triangle", 0.035);
+        tone(392, t + 0.1, 0.3, "sine", 0.03);
+        tone(523.25, t + 0.15, 0.35, "sine", 0.03);
+        tone(659.25, t + 0.2, 0.3, "sine", 0.025);
+        noise(ac, t + 0.05, 0.2, 0.015, 5200, 1.2);
+      }
+    }
+
+    NOTES.forEach(function (note, i) {
       var pad = document.createElement("button");
       pad.type = "button";
       pad.className = "pad";
-      pad.setAttribute("aria-label", note.label + " note");
+      pad.setAttribute("aria-label", note.label + " " + note.name);
       var emoji = document.createElement("span");
       emoji.setAttribute("aria-hidden", "true");
       emoji.textContent = note.emoji;
       pad.append(emoji, note.label);
       pad.addEventListener("click", function () {
-        ping(note.n);
+        playPad(i);
         pad.classList.add("hit");
         window.setTimeout(function () { pad.classList.remove("hit"); }, 140);
-        if (loopBtn.getAttribute("aria-pressed") === "true") stepPos = (stepPos + 1) % NOTES.length;
+        if (loopBtn.getAttribute("aria-pressed") === "true") stepPos = (stepPos + 1) % 16;
       });
       padBox.appendChild(pad);
     });
+
+    function loopStep() {
+      var ac = wakeAudio();
+      if (!ac) return;
+      var t = ac.currentTime + 0.01;
+      var s = stepPos % 16;
+      if (s % 4 === 0) {
+        tone(62, t, 0.14, "sine", 0.08);
+        noise(ac, t, 0.03, 0.015, 180, 0.6);
+      }
+      if (s === 4 || s === 12) noise(ac, t, 0.07, 0.03, 1400, 0.9);
+      if (s % 2 === 1) noise(ac, t, 0.03, 0.015, 7000, 0.8);
+      if (s % 2 === 0) {
+        var who = LOOP[(s / 2) % LOOP.length];
+        playPad(who, t);
+        var pad = padBox.children[who];
+        if (pad) {
+          pad.classList.add("hit");
+          window.setTimeout(function () { pad.classList.remove("hit"); }, 120);
+        }
+      }
+      stepPos += 1;
+    }
 
     loopBtn.addEventListener("click", function () {
       var on = loopBtn.getAttribute("aria-pressed") === "true";
@@ -1229,28 +1348,27 @@
         loopBtn.textContent = "▶ Loop the rainbow";
         return;
       }
-      ping(NOTES[stepPos].n);
-      stepPos = (stepPos + 1) % NOTES.length;
-      timer = window.setInterval(function () {
-        ping(NOTES[stepPos].n);
-        var pad = padBox.children[stepPos];
-        if (pad) {
-          pad.classList.add("hit");
-          window.setTimeout(function () { pad.classList.remove("hit"); }, 120);
-        }
-        stepPos = (stepPos + 1) % NOTES.length;
-      }, 340);
+      wakeAudio();
+      stepPos = 0;
+      loopStep();
+      timer = window.setInterval(loopStep, 150);
       loopBtn.setAttribute("aria-pressed", "true");
       loopBtn.textContent = "⏹ Stop the loop";
     });
 
     clapBtn.addEventListener("click", function () {
-      if (!soundOn) { soundOn = true; updateSound(); store.set("niam.sound", "on"); }
-      var ac = ensureAudio();
+      var ac = wakeAudio();
       if (!ac) return;
-      for (var i = 0; i < 5; i++) tone(1200 + Math.random() * 500, ac.currentTime + i * 0.06, 0.06, "square", 0.03);
+      var now = ac.currentTime;
+      for (var i = 0; i < 9; i++) {
+        var when = 0.01 + Math.random() * 0.35;
+        noise(ac, now + when, 0.05 + Math.random() * 0.04, 0.03 + Math.random() * 0.015, 900 + Math.random() * 1800, 1.4);
+      }
+      tone(196, now + 0.02, 0.3, "sine", 0.03);
       confetti(8);
     });
+
+    window.addEventListener("pagehide", function () { if (timer) window.clearInterval(timer); });
   })();
 
   /* ---------- coloring ---------- */
@@ -1746,6 +1864,7 @@
       var u = new SpeechSynthesisUtterance(text);
       u.rate = 0.98;
       u.pitch = 1.15;
+      u.lang = "en-US";
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(u);
     } catch {}

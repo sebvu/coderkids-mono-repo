@@ -1,5 +1,34 @@
 (function () {
   "use strict";
+  /* Read long passages in sentence-sized chunks so browsers do not cut them off. */
+  function speakLong(text, rate, pitch, isLive, done) {
+    var parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+    var chunks = [], buf = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (buf && buf.length + part.length + 1 > 170) { chunks.push(buf); buf = part; }
+      else buf = buf ? buf + " " + part : part;
+    });
+    if (buf) chunks.push(buf);
+    var i = 0;
+    function next() {
+      if (!isLive()) return;
+      if (i >= chunks.length) { done(); return; }
+      var u = new window.SpeechSynthesisUtterance(chunks[i++]);
+      u.rate = rate;
+      u.pitch = pitch;
+      u.lang = "en-US";
+      u.onend = next;
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (err === "interrupted" || err === "canceled") return;
+        done();
+      };
+      try { window.speechSynthesis.speak(u); } catch { done(); }
+    }
+    next();
+  }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- fireflies ---------- */
@@ -70,6 +99,7 @@
   const readBtn = document.getElementById("readBtn");
   const startLink = document.getElementById("startStory");
   let page = 0;
+  let readToken = 0;
 
   chapters.forEach(function (ch, i) {
     const b = document.createElement("button");
@@ -81,6 +111,7 @@
   });
 
   function stopSpeech() {
+    readToken += 1;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     readBtn.setAttribute("aria-pressed", "false");
     readBtn.textContent = "🔊 Read to me";
@@ -110,20 +141,22 @@
   });
 
   readBtn.addEventListener("click", function () {
-    if (!("speechSynthesis" in window)) {
+    if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
       readBtn.textContent = "Reading is not supported here";
       return;
     }
     if (readBtn.getAttribute("aria-pressed") === "true") { stopSpeech(); return; }
     const text = chapters[page].textContent.replace(/\s+/g, " ").trim();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.9;
-    u.pitch = 1.05;
-    u.onend = stopSpeech;
+    const token = ++readToken;
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
     readBtn.setAttribute("aria-pressed", "true");
     readBtn.textContent = "⏹ Stop reading";
+    speakLong(text, 0.9, 1.05, function () { return token === readToken; }, function () {
+      if (token !== readToken) return;
+      readToken += 1;
+      readBtn.setAttribute("aria-pressed", "false");
+      readBtn.textContent = "🔊 Read to me";
+    });
   });
   window.addEventListener("pagehide", stopSpeech);
 

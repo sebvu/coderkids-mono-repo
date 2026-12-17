@@ -1,14 +1,19 @@
-/* Shared colouring canvas styles. Uses the host site's tokens where they
-   exist and falls back to neutral values, so it inherits either theme. */
+/* Shared colouring canvas styles.
+   The drawing surface is always white paper, so the paint chrome keeps a
+   fixed dark ink and white paper in both light and dark themes. */
 .paint {
+  --paint-ink: #1f2933;
+  --paint-paper: #ffffff;
+  --paint-edge: color-mix(in srgb, var(--paint-ink) 35%, transparent);
+  --paint-soft: color-mix(in srgb, var(--paint-ink) 8%, var(--paint-paper));
   max-width: 760px;
   margin: 0 auto;
 }
 .paint-stage {
   position: relative;
-  border: 3px solid var(--line, #1f2933);
+  border: 3px solid var(--paint-edge);
   border-radius: var(--radius, 18px);
-  background: #fff;
+  background: var(--paint-paper);
   overflow: hidden;
   box-shadow: var(--shadow-sm, 0 6px 18px rgba(0, 0, 0, 0.15));
   touch-action: none;
@@ -24,7 +29,7 @@
   position: absolute;
   inset: 0;
   object-fit: contain;
-  background: #fff;
+  background: var(--paint-paper);
   pointer-events: none;
 }
 .paint-canvas {
@@ -50,71 +55,103 @@
   gap: 6px;
   padding: 6px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--ink, #1f2933) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--paint-ink) 14%, transparent);
+  background: var(--paint-soft);
 }
 .paint-swatch {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 30%, transparent);
+  border: 2px solid color-mix(in srgb, var(--paint-ink) 30%, transparent);
   background: var(--swatch);
   cursor: pointer;
   padding: 0;
 }
 .paint-swatch[aria-pressed="true"] {
-  outline: 3px solid var(--ink, #1f2933);
+  outline: 3px solid var(--paint-ink);
   outline-offset: 2px;
   transform: scale(1.08);
 }
 .paint-size {
-  width: 38px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 30%, transparent);
+  min-width: 44px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 2px solid color-mix(in srgb, var(--paint-ink) 30%, transparent);
   border-radius: 10px;
-  background: var(--white, #fff);
+  background: var(--paint-paper);
+  color: var(--paint-ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  white-space: nowrap;
   cursor: pointer;
-  padding: 0;
 }
 .paint-size::after {
   content: "";
+  flex: none;
   width: var(--dot);
   height: var(--dot);
+  max-width: 18px;
+  max-height: 18px;
   border-radius: 50%;
-  background: var(--ink, #1f2933);
+  background: var(--paint-ink);
 }
 .paint-size[aria-pressed="true"] {
-  border-color: var(--ink, #1f2933);
-  box-shadow: 0 0 0 2px var(--ink, #1f2933) inset;
+  border-color: var(--paint-ink);
+  box-shadow: 0 0 0 2px var(--paint-ink) inset;
 }
 .paint-btn {
   font: inherit;
   font-weight: 700;
   font-size: 0.95rem;
+  min-height: 44px;
   padding: 9px 16px;
   border-radius: 999px;
-  border: 2px solid color-mix(in srgb, var(--ink, #1f2933) 35%, transparent);
-  background: var(--white, #fff);
-  color: var(--ink, #1f2933);
+  border: 2px solid var(--paint-edge);
+  background: var(--paint-paper);
+  color: var(--paint-ink);
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 .paint-btn[aria-pressed="true"] {
-  background: var(--ink, #1f2933);
-  color: var(--white, #fff);
+  background: var(--paint-ink);
+  color: var(--paint-paper);
 }
 .paint-save {
   background: var(--accent, #2f80ed);
   border-color: var(--accent, #2f80ed);
-  color: #fff;
+  color: var(--accent-ink, #fff);
 }
 .paint-btn:hover {
   transform: translateY(-1px);
 }
+.paint-swatch:focus-visible,
+.paint-size:focus-visible,
+.paint-btn:focus-visible {
+  outline: 3px solid var(--accent, #2f80ed);
+  outline-offset: 2px;
+}
 .paint-print {
   display: none;
+}
+@media (pointer: coarse) {
+  .paint-swatch {
+    width: 40px;
+    height: 40px;
+  }
+  .paint-size {
+    min-height: 44px;
+  }
 }
 @media print {
   .paint-tools,
@@ -138,5 +175,10 @@
   .paint-swatch {
     width: 30px;
     height: 30px;
+  }
+  .paint-size {
+    min-width: 40px;
+    padding: 0 7px;
+    font-size: 0.68rem;
   }
 }

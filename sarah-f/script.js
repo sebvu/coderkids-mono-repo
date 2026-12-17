@@ -1,5 +1,34 @@
 (function () {
   "use strict";
+  /* Read long passages in sentence-sized chunks so browsers do not cut them off. */
+  function speakLong(text, rate, pitch, isLive, done) {
+    var parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+    var chunks = [], buf = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (buf && buf.length + part.length + 1 > 170) { chunks.push(buf); buf = part; }
+      else buf = buf ? buf + " " + part : part;
+    });
+    if (buf) chunks.push(buf);
+    var i = 0;
+    function next() {
+      if (!isLive()) return;
+      if (i >= chunks.length) { done(); return; }
+      var u = new window.SpeechSynthesisUtterance(chunks[i++]);
+      u.rate = rate;
+      u.pitch = pitch;
+      u.lang = "en-US";
+      u.onend = next;
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (err === "interrupted" || err === "canceled") return;
+        done();
+      };
+      try { window.speechSynthesis.speak(u); } catch { done(); }
+    }
+    next();
+  }
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var store = {
@@ -30,6 +59,55 @@
     osc.connect(g); g.connect(ac.destination);
     osc.start(t); osc.stop(t + (dur || 0.14) + 0.03);
   }
+  function noise(dur, vol, freq, q, when) {
+    var ac = ensureAudio();
+    if (!ac) return;
+    var t = ac.currentTime + (when || 0);
+    var len = Math.max(1, Math.floor(ac.sampleRate * dur));
+    var buf = ac.createBuffer(1, len, ac.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+    var filter = ac.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(freq || 1200, t);
+    filter.Q.setValueAtTime(q || 1, t);
+    var g = ac.createGain();
+    g.gain.setValueAtTime(vol || 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(ac.destination);
+    src.start(t);
+  }
+  function sweep(f0, f1, dur, type, gain, when, vibRate, vibDepth) {
+    var ac = ensureAudio();
+    if (!ac) return;
+    var t = ac.currentTime + (when || 0);
+    var osc = ac.createOscillator();
+    var g = ac.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    if (vibRate) {
+      var lfo = ac.createOscillator();
+      var lfoGain = ac.createGain();
+      lfo.frequency.setValueAtTime(vibRate, t);
+      lfoGain.gain.setValueAtTime(vibDepth || 20, t);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      lfo.start(t);
+      lfo.stop(t + dur + 0.02);
+    }
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
   function confetti(n) {
     var colors = ["#f4624f", "#ffcf5c", "#1f8a83", "#ff9bb5", "#5b2a6e", "#8cc06d"];
     for (var i = 0; i < (n || 30); i++) {
@@ -43,14 +121,17 @@
       (function (el) { setTimeout(function () { el.remove(); }, 2400); })(bit);
     }
   }
+  var speechToken = 0;
   function speak(text, btn, done) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
     window.speechSynthesis.cancel();
-    var u = new window.SpeechSynthesisUtterance(text);
-    u.rate = 0.92; u.pitch = 1.06;
-    u.onend = function () { if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = btn.dataset.label || "🔊 Read"; } if (done) done(); };
-    btn && (btn.dataset.label = btn.textContent);
-    window.speechSynthesis.speak(u);
+    var my = ++speechToken;
+    if (btn && !btn.dataset.label) btn.dataset.label = btn.textContent;
+    speakLong(text, 0.92, 1.06, function () { return my === speechToken; }, function () {
+      if (my !== speechToken) return;
+      if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = btn.dataset.label || "🔊 Read"; }
+      if (done) done();
+    });
     return true;
   }
   function printHTML(html) {
@@ -442,7 +523,7 @@
     sfx(700, 0.1, "sine", 0.02);
   });
 
-  window.__sarahShared = { $: $, $$: $$, store: store, blip: blip, sfx: sfx, speak: speak, confetti: confetti, printHTML: printHTML, sound: function () { return soundOn; } };
+  window.__sarahShared = { $: $, $$: $$, store: store, blip: blip, noise: noise, sweep: sweep, sfx: sfx, speak: speak, confetti: confetti, printHTML: printHTML, sound: function () { return soundOn; } };
 })();
 
 (function () {
@@ -2542,20 +2623,57 @@
   /* pet band */
   function animalSound(kind) {
     if (!S.sound()) return;
-    var steps = {
-      meow: [[520, 0.18, "sawtooth"], [640, 0.22, "sine"]],
-      woof: [[230, 0.09, "square"], [180, 0.14, "square"]],
-      quack: [[820, 0.08, "square"], [700, 0.11, "square"]],
-      thump: [[180, 0.07, "triangle"]],
-      oink: [[150, 0.16, "sawtooth"]],
-      maa: [[420, 0.24, "sawtooth"]],
-      neigh: [[330, 0.3, "triangle"], [280, 0.28, "sawtooth"]],
-      hoot: [[300, 0.12, "sine"], [250, 0.18, "sine"]]
-    }[kind] || [[440, 0.1, "sine"]];
-    steps.forEach(function (s, i) { setTimeout(function () { S.blip(s[0], s[1], s[2], 0.05); }, i * 130); });
+    var now = 0.01;
+    if (kind === "meow") {
+      /* Marmalade: "me-ow", a rise then a falling purr */
+      S.sweep(620, 980, 0.13, "triangle", 0.055, now, 6, 18);
+      S.sweep(980, 480, 0.32, "triangle", 0.05, now + 0.13, 7, 28);
+      S.blip(1560, 0.12, "sine", 0.012, now + 0.02);
+    } else if (kind === "woof") {
+      /* Biscuit: two low, growly woofs */
+      S.sweep(250, 110, 0.13, "square", 0.06, now, 0, 0);
+      S.noise(0.08, 0.035, 320, 0.8, now + 0.01);
+      S.sweep(210, 95, 0.15, "square", 0.05, now + 0.2, 0, 0);
+      S.noise(0.09, 0.03, 280, 0.8, now + 0.21);
+    } else if (kind === "quack") {
+      /* Pip: buzzy two-part quack */
+      S.sweep(820, 640, 0.1, "sawtooth", 0.05, now, 26, 55);
+      S.sweep(700, 560, 0.12, "sawtooth", 0.045, now + 0.14, 24, 50);
+    } else if (kind === "thump") {
+      /* Clover: soft bunny foot thumps */
+      S.sweep(95, 52, 0.18, "sine", 0.09, now, 0, 0);
+      S.noise(0.03, 0.02, 500, 0.8, now + 0.005);
+      S.sweep(85, 48, 0.14, "sine", 0.07, now + 0.24, 0, 0);
+    } else if (kind === "oink") {
+      /* Poppy: snorty oink with a wobbly pitch */
+      S.sweep(190, 140, 0.13, "sawtooth", 0.05, now, 18, 32);
+      S.noise(0.1, 0.025, 380, 0.9, now + 0.02);
+      S.sweep(175, 130, 0.13, "sawtooth", 0.045, now + 0.17, 16, 28);
+    } else if (kind === "maa") {
+      /* Button: long wobbly goat bleat */
+      S.sweep(430, 370, 0.55, "sawtooth", 0.045, now, 7, 45);
+      S.sweep(860, 740, 0.4, "triangle", 0.015, now + 0.02, 7, 30);
+    } else if (kind === "neigh") {
+      /* Pepper: a real whinny with fast vibrato */
+      S.sweep(720, 300, 0.5, "sawtooth", 0.045, now, 12, 60);
+      S.sweep(620, 260, 0.38, "triangle", 0.03, now + 0.16, 14, 40);
+      S.noise(0.35, 0.02, 900, 0.9, now + 0.05);
+    } else if (kind === "hoot") {
+      /* Tilly: two soft, breathy hoots */
+      S.sweep(370, 330, 0.24, "sine", 0.055, now, 0, 0);
+      S.noise(0.22, 0.012, 320, 0.8, now);
+      S.sweep(325, 290, 0.32, "sine", 0.045, now + 0.32, 0, 0);
+      S.noise(0.3, 0.01, 300, 0.8, now + 0.32);
+    } else {
+      S.blip(440, 0.12, "sine", 0.05);
+    }
   }
   S.$$("#bandPads button").forEach(function (b) {
-    b.addEventListener("click", function () { animalSound(b.dataset.sound); });
+    b.addEventListener("click", function () {
+      animalSound(b.dataset.sound);
+      b.classList.add("playing");
+      setTimeout(function () { b.classList.remove("playing"); }, 450);
+    });
   });
 })();
 (function () {

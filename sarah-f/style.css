@@ -283,7 +283,8 @@ p { margin: 0; }
 .band-art svg { display: block; width: 100%; }
 .pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; max-width: 420px; }
 .pads button { border: 2px solid #ffe9c9; border-radius: 10px; background: rgba(255,255,255,0.08); color: #ffe9c9; padding: 8px 3px; font-size: 0.64rem; font-weight: 800; }
-.pads button:hover { background: var(--butter); color: var(--ink); }
+.pads button:hover, .pads button.playing { background: var(--butter); color: var(--ink); }
+.pads button.playing { transform: translateY(-2px); }
 .band-note { font-size: 0.74rem; color: #c9a7bb; margin-top: 9px; }
 
 /* footer */

@@ -1,5 +1,34 @@
 (function () {
   "use strict";
+  /* Read long passages in sentence-sized chunks so browsers do not cut them off. */
+  function speakLong(text, rate, pitch, isLive, done) {
+    var parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+    var chunks = [], buf = "";
+    parts.forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      if (buf && buf.length + part.length + 1 > 170) { chunks.push(buf); buf = part; }
+      else buf = buf ? buf + " " + part : part;
+    });
+    if (buf) chunks.push(buf);
+    var i = 0;
+    function next() {
+      if (!isLive()) return;
+      if (i >= chunks.length) { done(); return; }
+      var u = new window.SpeechSynthesisUtterance(chunks[i++]);
+      u.rate = rate;
+      u.pitch = pitch;
+      u.lang = "en-US";
+      u.onend = next;
+      u.onerror = function (ev) {
+        var err = ev && ev.error;
+        if (err === "interrupted" || err === "canceled") return;
+        done();
+      };
+      try { window.speechSynthesis.speak(u); } catch { done(); }
+    }
+    next();
+  }
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -152,21 +181,15 @@
       }
       try { window.speechSynthesis.cancel(); } catch (e) {}
       var token = ++readToken;
-      var utter = new window.SpeechSynthesisUtterance(chapterText());
-      utter.rate = 0.95;
-      utter.pitch = 1.05;
-      utter.lang = "en-US";
-      utter.onend = function () {
+      speaking = true;
+      readBtn.setAttribute("aria-pressed", "true");
+      readBtn.textContent = "⏹ Stop reading";
+      speakLong(chapterText(), 0.95, 1.05, function () { return token === readToken; }, function () {
         if (token !== readToken) return;
         speaking = false;
         readBtn.setAttribute("aria-pressed", "false");
         readBtn.textContent = "🔊 Read to me";
-      };
-      utter.onerror = utter.onend;
-      speaking = true;
-      readBtn.setAttribute("aria-pressed", "true");
-      readBtn.textContent = "⏹ Stop reading";
-      window.speechSynthesis.speak(utter);
+      });
     }
 
     function bookmarkLabel() {
@@ -1379,7 +1402,78 @@
     var beatStep = 0;
     var beatOn = false;
     var danceOn = false;
-    var NOTES = [130.81, 130.81, 196.0, 130.81, 164.81, 130.81, 196.0, 174.61];
+    var chars = $$(".brainrot", stage);
+    var MELODY = [0, 1, 2, 3, 4, 5, 0, 4];
+
+    function wakeAudio() {
+      if (!soundOn) {
+        soundOn = true;
+        updateSoundButton();
+        store.set("kaia.sound", "on");
+      }
+      return ensureAudio();
+    }
+
+    function noise(ac, when, dur, vol, freq, q) {
+      var len = Math.max(1, Math.floor(ac.sampleRate * dur));
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      var src = ac.createBufferSource();
+      src.buffer = buf;
+      var filter = ac.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(freq || 1200, when);
+      filter.Q.setValueAtTime(q || 1, when);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(vol || 0.05, when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ac.destination);
+      src.start(when);
+    }
+
+    /* Every brainrot character plays its own instrument. */
+    function playCharacter(i, when) {
+      var ac = wakeAudio();
+      if (!ac) return;
+      var t = when || ac.currentTime + 0.01;
+      var kind = ((i % 6) + 6) % 6;
+      if (kind === 0) {
+        /* Tralalero: bubbly shark bass */
+        tone(98, t, 0.24, "sine", 0.075);
+        tone(196, t + 0.02, 0.12, "triangle", 0.03);
+        tone(330, t + 0.1, 0.07, "sine", 0.025);
+        tone(440, t + 0.16, 0.05, "sine", 0.02);
+      } else if (kind === 1) {
+        /* Cappuccina: music-box celesta */
+        tone(659.25, t, 0.5, "triangle", 0.05);
+        tone(1318.5, t, 0.28, "sine", 0.02);
+        tone(1975.5, t + 0.04, 0.16, "sine", 0.012);
+      } else if (kind === 2) {
+        /* Bombardiro: bomber horn */
+        tone(130.81, t, 0.42, "sawtooth", 0.05);
+        tone(65.4, t, 0.42, "square", 0.035);
+        tone(196, t + 0.02, 0.2, "triangle", 0.02);
+      } else if (kind === 3) {
+        /* Lirili: desert marimba */
+        tone(523.25, t, 0.16, "sine", 0.06);
+        tone(783.99, t + 0.005, 0.12, "triangle", 0.025);
+        tone(1046.5, t + 0.03, 0.08, "sine", 0.012);
+      } else if (kind === 4) {
+        /* Patapim: leaf shaker and log thump */
+        noise(ac, t, 0.16, 0.04, 4200, 1.2);
+        tone(146.83, t, 0.18, "triangle", 0.055);
+        noise(ac, t + 0.12, 0.1, 0.025, 5200, 1.5);
+      } else {
+        /* Tung Tung Tung Sahur: wooden log drum, double tap */
+        tone(220, t, 0.09, "square", 0.05);
+        tone(110, t, 0.14, "sine", 0.06);
+        tone(220, t + 0.11, 0.09, "square", 0.04);
+        tone(110, t + 0.11, 0.12, "sine", 0.05);
+      }
+    }
 
     function stopBeat() {
       beatOn = false;
@@ -1390,18 +1484,24 @@
     }
 
     function playBeatStep() {
-      var freq = NOTES[beatStep % NOTES.length];
-      var ac = ensureAudio();
-      if (ac && soundOn) {
-        tone(freq, ac.currentTime + 0.01, 0.18, "triangle", 0.035);
-        if (beatStep % 2 === 0) tone(freq * 2, ac.currentTime + 0.01, 0.08, "square", 0.015);
+      var ac = wakeAudio();
+      if (!ac) return;
+      var t = ac.currentTime + 0.01;
+      var s = beatStep % 16;
+      if (s % 4 === 0) {
+        tone(62, t, 0.14, "sine", 0.085);
+        noise(ac, t, 0.03, 0.015, 180, 0.6);
       }
-      var chars = $$(".brainrot", stage);
-      if (chars.length) {
-        var el = chars[beatStep % chars.length];
-        el.classList.remove("pop");
-        void el.offsetWidth;
-        el.classList.add("pop");
+      if (s === 4 || s === 12) noise(ac, t, 0.08, 0.035, 1500, 0.9);
+      if (s % 2 === 1) noise(ac, t, 0.035, 0.018, 7000, 0.8);
+      if (s % 2 === 0) {
+        var who = MELODY[(s / 2) % MELODY.length];
+        playCharacter(who, t);
+        if (chars[who]) {
+          chars[who].classList.remove("pop");
+          void chars[who].offsetWidth;
+          chars[who].classList.add("pop");
+        }
       }
       beatStep += 1;
     }
@@ -1411,13 +1511,13 @@
         stopBeat();
         return;
       }
-      ensureAudio();
+      wakeAudio();
       beatOn = true;
       beatStep = 0;
       beatBtn.setAttribute("aria-pressed", "true");
       beatBtn.textContent = "⏹ Stop the beat";
       playBeatStep();
-      beatTimer = window.setInterval(playBeatStep, 300);
+      beatTimer = window.setInterval(playBeatStep, 130);
       chirp(520, 0.1, "square", 0.04);
     });
 
@@ -1429,19 +1529,23 @@
       if (danceOn) {
         burstConfetti(20);
         twinkle();
+        wakeAudio();
+        var ac = ensureAudio();
+        if (ac) noise(ac, ac.currentTime + 0.02, 0.22, 0.03, 2400, 0.8);
       }
     });
 
-    $$(".brainrot", stage).forEach(function (button) {
+    chars.forEach(function (button, i) {
       button.addEventListener("click", function () {
         button.classList.remove("pop");
         void button.offsetWidth;
         button.classList.add("pop");
-        var freq = parseFloat(button.getAttribute("data-note")) || 523.25;
-        chirp(freq, 0.12, "triangle", 0.04);
+        playCharacter(i);
         if (danceOn) burstConfetti(4);
       });
     });
+
+    window.addEventListener("pagehide", stopBeat);
   })();
 
   /* ---------------- coloring ---------------- */
