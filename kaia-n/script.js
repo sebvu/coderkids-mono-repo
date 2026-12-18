@@ -1839,8 +1839,8 @@
     if (playBtn) playBtn.addEventListener("click", toggle);
     var prev = $("#trackPrev");
     var next = $("#trackNext");
-    if (prev) prev.addEventListener("click", function () { load(index - 1); if (!player.paused) player.play(); });
-    if (next) next.addEventListener("click", function () { load(index + 1); if (!player.paused) player.play(); });
+    if (prev) prev.addEventListener("click", function () { var wasPlaying = !player.paused; load(index - 1); if (wasPlaying) player.play().catch(function () {}); });
+    if (next) next.addEventListener("click", function () { var wasPlaying = !player.paused; load(index + 1); if (wasPlaying) player.play().catch(function () {}); });
     $$(".track-pick").forEach(function (pick) {
       pick.addEventListener("click", function () {
         var want = parseInt(pick.getAttribute("data-track"), 10) - 1;
@@ -1886,7 +1886,7 @@
         alt: "Comic page four: eleven geese line up against twenty kiwi dragons, with the goose defender, striker, and midfielder named." },
       { src: "media/img/comic5.png", goose: 2, dragon: 0, cap: "Then it goes one on one. Just the goose, just the dragon, and a whole field of nobody else.",
         alt: "Comic page five: a one against one between the goose and the kiwi dragon on an empty pitch." },
-      { src: "media/img/comic6.png", goose: 10, dragon: 0, cap: "First to ten. The goose gets there, and the scoreboard says exactly what Kaia asked for.",
+      { src: "media/img/comic6.png", goose: 10, dragon: 9, cap: "First to ten. The goose gets there, and the scoreboard says exactly what Kaia asked for.",
         alt: "Comic page six: the score climbs to ten and the goose wins the match ten nine." }
     ];
     var page = 0;
@@ -1997,18 +1997,26 @@
     var last = 0;
     var keys = { left: false, right: false };
     var jumpHeld = false;
+    var lastSafe = null;
+
+    function floorOf(y) {
+      return Math.max(0, Math.min(FLOORS, Math.floor(-(y + player.h) / 58)));
+    }
 
     function buildTower() {
       platforms = [];
       coins = [];
       var ground = { x: 0, y: 0, w: W, h: 60 };
       platforms.push(ground);
+      var lastX = 40;
       for (var i = 1; i <= FLOORS; i++) {
         var w = i > 54 ? 74 : 96;
-        var x = 40 + ((i * 137) % (W - 80 - w));
+        var drift = ((i * 53) % 161) - 80;
+        var x = clamp(lastX + drift, 40, W - 40 - w);
+        lastX = x;
         var y = -i * 58;
         platforms.push({ x: x, y: y, w: w, h: 14 });
-        if (i % 3 === 0 || i === 7 || i === 67) coins.push({ x: x + w / 2, y: y - 26, got: false });
+        coins.push({ x: x + w / 2, y: y - 26, got: false });
       }
     }
 
@@ -2023,12 +2031,13 @@
       robux = 0;
       timeLeft = TIME;
       won = false;
+      lastSafe = platforms[0];
       updateHud();
     }
 
     function updateHud() {
       canvas._tower = { platforms: platforms, player: player };
-      var floor = Math.max(0, Math.min(FLOORS, Math.round(-player.y / 58)));
+      var floor = floorOf(player.y);
       heightEl.textContent = floor + " / " + FLOORS;
       coinsEl.textContent = coinsGot + " / 67";
       timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)));
@@ -2051,7 +2060,7 @@
         twinkle();
       } else {
         title.textContent = "Out of time ⏰";
-        text.textContent = "Sixty-seven seconds, gone. You were on floor " + Math.round(-player.y / 58) + " with " + coinsGot + " coins. The flag is still up there.";
+        text.textContent = "Sixty-seven seconds, gone. You were on floor " + floorOf(player.y) + " with " + coinsGot + " coins. The flag is still up there.";
         startBtn.textContent = "Try again";
         chirp(180, 0.25, "triangle", 0.05);
       }
@@ -2071,14 +2080,13 @@
     }
 
     function respawn() {
-      var best = platforms[1];
-      for (var i = 0; i < platforms.length; i++) {
-        if (platforms[i].y < player.y + 40 && platforms[i].y > best.y) best = platforms[i];
-      }
-      player.x = best.x + best.w / 2;
+      var best = lastSafe || platforms[0];
+      player.x = best.x + best.w / 2 - player.w / 2;
       player.y = best.y - player.h - 2;
       player.vx = 0;
       player.vy = 0;
+      player.onGround = true;
+      if (best.y - H * 0.62 < camY) camY = best.y - H * 0.62;
       timeLeft = Math.max(1, timeLeft - 2);
       chirp(200, 0.18, "triangle", 0.04);
       hint.textContent = "Fell. Two seconds gone. Keep going.";
@@ -2110,6 +2118,7 @@
           player.y = p.y - player.h;
           player.vy = 0;
           player.onGround = true;
+          lastSafe = p;
         }
       }
 
