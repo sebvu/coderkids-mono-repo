@@ -91,7 +91,7 @@
     if (!soundBtn) return;
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
-    soundBtn.innerHTML = (soundOn ? "🔊" : "🔇") + " <span>" + (soundOn ? "Sound on" : "Sound off") + "</span>";
+    soundBtn.textContent = (soundOn ? "🔊 " : "🔇 ") + (soundOn ? "Sound on" : "Sound off");
   }
   updateSound();
   if (soundBtn) {
@@ -1534,13 +1534,13 @@
 
   /* ---------- songs ---------- */
   (function songs() {
-    var playing = { november: false, pumpkin: false };
+    var playing = { pumpkin: false };
     var timers = {};
     function stopSong(which) {
       playing[which] = false;
       if (timers[which]) { window.clearInterval(timers[which]); timers[which] = 0; }
       var btn = $("#play" + which.charAt(0).toUpperCase() + which.slice(1));
-      if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = which === "pumpkin" ? "▶ Play Pumpkin Rock" : "▶ Play the tune"; }
+      if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play Pumpkin Rock"; }
     }
     function startSong(which) {
       if (playing[which]) { stopSong(which); return; }
@@ -1551,25 +1551,18 @@
       var btn = $("#play" + which.charAt(0).toUpperCase() + which.slice(1));
       if (btn) { btn.setAttribute("aria-pressed", "true"); btn.textContent = "⏹ Stop the tune"; }
       var step = 0;
-      var november = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23, 261.63, 329.63, 392, 523.25, 493.88, 392, 329.63, 293.66];
       var pumpkin = [164.81, 164.81, 196, 164.81, 220, 196, 164.81, 246.94, 164.81, 164.81, 196, 220, 246.94, 220, 196, 164.81];
       function tick() {
         if (!playing[which]) return;
         var t = ac.currentTime + 0.02;
-        if (which === "november") {
-          var n = november[step % november.length];
-          tone(n, t, 0.5, "triangle", 0.035);
-          if (step % 4 === 0) tone(n * 0.5, t, 0.9, "sine", 0.03);
-        } else {
-          var p = pumpkin[step % pumpkin.length];
-          tone(p, t, 0.16, "square", 0.035);
-          tone(p * 2, t, 0.1, "sawtooth", 0.012);
-          if (step % 2 === 0) tone(82.41, t, 0.1, "triangle", 0.05);
-        }
+        var p = pumpkin[step % pumpkin.length];
+        tone(p, t, 0.16, "square", 0.035);
+        tone(p * 2, t, 0.1, "sawtooth", 0.012);
+        if (step % 2 === 0) tone(82.41, t, 0.1, "triangle", 0.05);
         step += 1;
       }
       tick();
-      timers[which] = window.setInterval(tick, which === "november" ? 430 : 210);
+      timers[which] = window.setInterval(tick, 210);
     }
     var playPumpkin = $("#playPumpkin");
     if (playPumpkin) playPumpkin.addEventListener("click", function () { startSong("pumpkin"); });

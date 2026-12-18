@@ -34,7 +34,8 @@
       radial-gradient(circle at 88% 26%, rgba(184,166,240,0.18) 0 10%, transparent 10.5%),
       radial-gradient(circle at 28% 74%, rgba(150,211,247,0.2) 0 14%, transparent 14.5%);
   }
-  img, svg { max-width: 100%; }
+  img { max-width: 100%; height: auto; }
+  svg { max-width: 100%; }
   button, input { font: inherit; }
   button { cursor: pointer; }
   h1, h2, h3, h4 { font-family: var(--display); line-height: 1.03; margin: 0; letter-spacing: -0.02em; }
