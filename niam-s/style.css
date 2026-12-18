@@ -213,7 +213,8 @@
   .color-wrap { position: relative; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
   .color-wrap img, .color-wrap canvas { display: block; width: 100%; height: auto; }
   .color-wrap img { user-select: none; -webkit-user-drag: none; object-fit: cover; height: 100%; }
-  #paintCanvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+  #paintCanvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; z-index: 1; }
+  #lineArt { position: relative; z-index: 2; pointer-events: none; }
   .tools { display: flex; flex-direction: column; gap: 11px; }
   .card { background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 13px; box-shadow: var(--shadow-sm); }
   .card h3 { font-size: 0.95rem; text-transform: uppercase; margin-bottom: 7px; }

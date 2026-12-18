@@ -175,12 +175,19 @@
     state.time = 0;
     state.target = null;
     state.sparkles = [];
+    state.running = false;
+    state.keys = {};
+    state.godzillaWave = 0;
+    state.stomp = 0;
     planHouse();
     state.niam.x = 190;
     state.niam.y = 448;
     state.niam.face = 1;
+    state.niam.walk = 0;
     state.ari.x = 130;
     state.ari.y = 462;
+    state.ari.face = 1;
+    state.ari.walk = 0;
     resetBricks();
     buildBtn.disabled = true;
     buildNote.textContent = "";
@@ -1015,17 +1022,22 @@
   document.addEventListener("keydown", function (e) {
     var dir = keyMap[e.key];
     if (!dir) return;
-    var stageVisible = canvas.getBoundingClientRect().bottom > 0;
+    var rect = canvas.getBoundingClientRect();
+    var stageVisible = rect.bottom > 0 && rect.top < (window.innerHeight || 800);
     if (!stageVisible) return;
-    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || "")) return;
+    var active = document.activeElement;
+    var tag = (active && active.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT|A/.test(tag)) return;
+    if (tag === "BUTTON" && !(active.closest && active.closest(".game-shell"))) return;
     e.preventDefault();
-    if (!state.running && !state.built) start();
+    if (!state.running && !state.built && !overlay.classList.contains("hide")) start();
     state.keys[dir] = true;
   });
   document.addEventListener("keyup", function (e) {
     var dir = keyMap[e.key];
     if (dir) state.keys[dir] = false;
   });
+  window.addEventListener("blur", function () { state.keys = {}; });
 
   function point(e) {
     var rect = canvas.getBoundingClientRect();
@@ -1153,13 +1165,19 @@
     var openers = [$("#comicOpen"), $("#comicOpen2")];
     var modal = $("#comicModal");
     var big = $("#comicBig");
-    var thumb = $("#comicThumb");
     var closeBtn = $("#comicClose");
     var prev = $("#comicPrev");
     var next = $("#comicNext");
     var label = $("#comicLabel");
     var index = 0;
-    var pages = [{ src: thumb ? thumb.getAttribute("src") : "", alt: thumb ? thumb.getAttribute("alt") : "", title: "Battle of Rainbow Bay" }];
+    var pages = $$(".page-thumb img").map(function (img, i) {
+      return {
+        src: img.getAttribute("src") || "",
+        alt: img.getAttribute("alt") || "",
+        title: "Page " + (i + 1)
+      };
+    });
+    if (!pages.length) pages = [{ src: "", alt: "Battle of Rainbow Bay", title: "Battle of Rainbow Bay" }];
     var lastFocus = null;
 
     function show(i) {
@@ -1246,8 +1264,8 @@
     }
 
     /* Each rainbow brick is its own instrument. */
-    function playPad(i, when) {
-      var ac = wakeAudio();
+    function playPad(i, when, fromLoop) {
+      var ac = fromLoop ? (soundOn ? ensureAudio() : null) : wakeAudio();
       if (!ac) return;
       var t = when || ac.currentTime + 0.01;
       var kind = ((i % 8) + 8) % 8;
@@ -1317,8 +1335,8 @@
     });
 
     function loopStep() {
-      var ac = wakeAudio();
-      if (!ac) return;
+      var ac = ensureAudio();
+      if (!ac || !soundOn) { stepPos += 1; return; }
       var t = ac.currentTime + 0.01;
       var s = stepPos % 16;
       if (s % 4 === 0) {
@@ -1329,7 +1347,7 @@
       if (s % 2 === 1) noise(ac, t, 0.03, 0.015, 7000, 0.8);
       if (s % 2 === 0) {
         var who = LOOP[(s / 2) % LOOP.length];
-        playPad(who, t);
+        playPad(who, t, true);
         var pad = padBox.children[who];
         if (pad) {
           pad.classList.add("hit");
@@ -1395,13 +1413,6 @@
       var bw = iw * scale;
       var bh = ih * scale;
       c.drawImage(lineArt, (w - bw) / 2, (h - bh) / 2, bw, bh);
-    }
-    function drawBackdrop() {
-      try { paintBackdrop(pctx, PW, PH); } catch {}
-    }
-    if (lineArt) {
-      lineArt.addEventListener("load", drawBackdrop);
-      if (lineArt.complete) drawBackdrop();
     }
 
     function point(e) {
@@ -1480,7 +1491,6 @@
     });
     $("#clearColor").addEventListener("click", function () {
       pctx.clearRect(0, 0, PW, PH);
-      drawBackdrop();
       blip(440, 0.07, "sine", 0.02);
     });
 
@@ -1491,8 +1501,8 @@
       var c = out.getContext("2d");
       c.fillStyle = "#fff";
       c.fillRect(0, 0, PW, PH);
-      try { paintBackdrop(c, PW, PH); } catch {}
       try { c.drawImage(paint, 0, 0); } catch {}
+      try { paintBackdrop(c, PW, PH); } catch {}
       return out;
     }
     var saveLink = $("#saveColor");
@@ -1613,9 +1623,10 @@
     }
     if (wantMusic) {
       playMusic();
-      document.addEventListener("pointerdown", function once() {
-        if (music.paused && store.get("niam.music") === "on") playMusic();
+      document.addEventListener("pointerdown", function once(e) {
         document.removeEventListener("pointerdown", once);
+        if (e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+        if (music.paused && store.get("niam.music") === "on") playMusic();
       });
     }
   }
@@ -1693,6 +1704,12 @@
       beep(520, 0.08, "triangle", 0.03);
     });
     $("#readerClose").addEventListener("click", function () { reader.close(); });
+    var comicStart = $("#comicStart");
+    if (comicStart) comicStart.addEventListener("click", function () {
+      showPage(0);
+      if (reader.showModal && !reader.open) reader.showModal();
+      beep(520, 0.08, "triangle", 0.03);
+    });
     $("#readerPrev").addEventListener("click", function () { showPage(pageIdx - 1); });
     $("#readerNext").addEventListener("click", function () { showPage(pageIdx + 1); });
     reader.addEventListener("keydown", function (e) {
@@ -1857,6 +1874,7 @@
   var doneLine = $("#lessonDone");
   var scoreEl = $("#lessonScore");
   var totalEl = $("#lessonTotal");
+  var lessonTimer = 0;
   function say(text) { if (robotLine) robotLine.textContent = text; }
   function speak(text) {
     if (!("speechSynthesis" in window) || !soundOn()) return;
@@ -1914,7 +1932,7 @@
       speak(hint);
     }
     if (scoreEl) scoreEl.textContent = score;
-    window.setTimeout(function () {
+    lessonTimer = window.setTimeout(function () {
       answered = 0;
       qi += 1;
       renderQ();
@@ -1922,6 +1940,8 @@
   }
   $$("[data-subject]").forEach(function (b) {
     b.addEventListener("click", function () {
+      window.clearTimeout(lessonTimer);
+      lessonTimer = 0;
       qs = (bank[b.getAttribute("data-subject")] || []).slice();
       qi = 0;
       score = 0;
@@ -1937,13 +1957,19 @@
   });
   var restart = $("#lessonRestart");
   if (restart) restart.addEventListener("click", function () {
+    window.clearTimeout(lessonTimer);
+    lessonTimer = 0;
     qs = [];
     qi = 0;
     score = 0;
+    answered = 0;
+    if (scoreEl) scoreEl.textContent = "0";
+    if (totalEl) totalEl.textContent = "0";
     if (doneLine) doneLine.textContent = "";
     if (qEl) qEl.textContent = "Pick a subject to start.";
     if (answers) answers.textContent = "";
     if (countLine) countLine.textContent = "Question 1 of 6";
+    if ($("#certBox")) $("#certBox").hidden = true;
     say(lines.start);
   });
 
@@ -2050,13 +2076,20 @@
       window.clearInterval(tick);
       var title = $("#towerTitle");
       var text = $("#towerText");
-      if (won && blocksVal > 0) {
-        if (title) title.textContent = "Castle held!";
-        if (text) text.textContent = "Sixty seconds of dragons and you kept " + blocksVal + " blocks standing. Score " + scoreVal + ".";
-        say2("The castle held.");
-        beep(660, 0.12, "sine", 0.05);
-        beep(880, 0.14, "sine", 0.05, 0.12);
-        beep(1180, 0.2, "sine", 0.05, 0.26);
+      if (won) {
+        if (title) title.textContent = blocksVal > 0 ? "Castle held!" : "Time's up!";
+        if (text) text.textContent = blocksVal > 0
+          ? "Sixty seconds of dragons and you kept " + blocksVal + " blocks standing. Score " + scoreVal + "."
+          : "Sixty seconds passed, but no blocks were standing. Score " + scoreVal + ". Stack some blocks next time.";
+        if (blocksVal > 0) {
+          say2("The castle held.");
+          beep(660, 0.12, "sine", 0.05);
+          beep(880, 0.14, "sine", 0.05, 0.12);
+          beep(1180, 0.2, "sine", 0.05, 0.26);
+        } else {
+          say2("Time's up. Build some blocks next time.");
+          beep(330, 0.18, "sine", 0.04);
+        }
       } else {
         if (title) title.textContent = "Castle down!";
         if (text) text.textContent = "The dragons got every block. Score " + scoreVal + ". Build wider next time.";
@@ -2102,7 +2135,7 @@
       dragons.forEach(function (d) {
         d.x += d.speed * d.dir * dt;
         var col = Math.floor(d.x / COLW);
-        if (col >= 0 && col < COLS && !d.hit) {
+        if (running && col >= 0 && col < COLS && !d.hit) {
           var stack = stacks[col];
           if (stack.length > d.row) {
             var color = stack.pop();
