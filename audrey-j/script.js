@@ -41,6 +41,11 @@
   };
   var reduce = false;
   try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
+  function onScreen(el) {
+    if (!el || !el.getClientRects().length) return false;
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
 
   /* ---------- sound ---------- */
   var audio = null;
@@ -343,12 +348,13 @@
     }
     function finish() {
       state.on = false;
+      var prevBest = parseInt(store.get("audrey.ribbonBest"), 10) || 0;
       var b = best("audrey.ribbonBest", state.score);
       bestEl.textContent = String(b);
       over.classList.remove("hide");
       over.querySelector("h4").textContent = "Routine complete!";
       over.querySelector("p").textContent = stars() + " You scored " + state.score + "."
-        + (state.score >= b && state.score > 0 ? " That's a new best!" : " Best so far: " + b + ".");
+        + (state.score > prevBest && state.score > 0 ? " That's a new best!" : " Best so far: " + b + ".");
       startBtn.textContent = "Try the routine again";
       if (state.score >= 70) confetti(40);
     }
@@ -423,7 +429,7 @@
         ctx.lineWidth = 7;
         ctx.strokeStyle = "#fff";
         ctx.strokeText(state.label, W / 2, 92);
-        ctx.fillStyle = state.label.indexOf("Perfect") === 0 || state.label.indexOf("Nice") === 0 ? "#4f9e64" : "#e63946";
+        ctx.fillStyle = /^(PERFECT|NICE)/.test(state.label.toUpperCase()) ? "#4f9e64" : "#e63946";
         ctx.fillText(state.label, W / 2, 92);
         ctx.restore();
       }
@@ -435,7 +441,7 @@
       var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
       last = now;
       state.spin += dt;
-      if (state.on) {
+      if (state.on && onScreen(canvas)) {
         if (state.hold > 0) {
           state.hold -= dt;
           if (state.hold <= 0) { state.angle = 0; state.dir = Math.random() < 0.5 ? -1 : 1; targetAngle(); }
@@ -595,7 +601,7 @@
     function loop(now) {
       var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
       last = now;
-      if (state.on) {
+      if (state.on && onScreen($("#paneBeam"))) {
         state.time -= dt;
         if (state.time <= 0) { state.time = 0; finish(true); }
         var difficulty = 1 + (30 - state.time) * 0.045;
@@ -615,16 +621,27 @@
       draw();
       raf = requestAnimationFrame(loop);
     }
+    function releasePush() { state.push = 0; }
     [leftBtn, rightBtn].forEach(function (btn, i) {
       var dir = i === 0 ? -1 : 1;
       btn.addEventListener("pointerdown", function (e) { e.preventDefault(); push(dir); });
+      btn.addEventListener("pointerup", releasePush);
+      btn.addEventListener("pointercancel", releasePush);
+      btn.addEventListener("pointerleave", releasePush);
     });
+    window.addEventListener("pointerup", releasePush);
+    window.addEventListener("pointercancel", releasePush);
+    window.addEventListener("blur", releasePush);
     steadyBtn.addEventListener("click", function () { state.vel *= 0.4; blip(540, 0.06, "sine", 0.02); });
     startBtn.addEventListener("click", start);
     document.addEventListener("keydown", function (e) {
       if (!$("#paneBeam") || $("#paneBeam").hidden) return;
+      if (e.repeat) return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { push(-1); e.preventDefault(); }
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { push(1); e.preventDefault(); }
+    });
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "ArrowRight" || e.key === "d" || e.key === "D") releasePush();
     });
     reset();
     raf = requestAnimationFrame(loop);
@@ -668,11 +685,12 @@
     function finish() {
       state.on = false;
       over.classList.remove("hide");
+      var prevBest = parseInt(store.get("audrey.soccerBest"), 10) || 0;
       var b = best("audrey.soccerBest", state.goals);
       bestEl.textContent = String(b);
       over.querySelector("h4").textContent = state.goals === 8 ? "Perfect cup!" : state.goals >= 5 ? "What a striker!" : "Good hustle!";
       over.querySelector("p").textContent = state.goals + " goal" + (state.goals === 1 ? "" : "s") + " out of 8."
-        + (state.goals > b - 1 && state.goals > 0 && b === state.goals ? " New best!" : " Best so far: " + b + ".");
+        + (state.goals > prevBest && state.goals > 0 ? " New best!" : " Best so far: " + b + ".");
       startBtn.textContent = "Take eight more";
       if (state.goals >= 5) confetti(40);
     }
@@ -859,7 +877,7 @@
     function loop(now) {
       var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
       last = now;
-      if (state.on) {
+      if (state.on && onScreen(canvas)) {
         state.keeper += state.keeperDir * state.keeperSpeed * dt;
         if (state.keeper > 0.92) { state.keeper = 0.92; state.keeperDir = -1; }
         if (state.keeper < 0.08) { state.keeper = 0.08; state.keeperDir = 1; }
@@ -1007,7 +1025,7 @@
     function loop(now) {
       var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
       last = now;
-      if (state.on) {
+      if (state.on && onScreen(canvas)) {
         state.angle += state.dir * state.speed * dt;
         if (state.angle > 1.15) { state.angle = 1.15; state.dir = -1; }
         if (state.angle < -1.15) { state.angle = -1.15; state.dir = 1; }
@@ -1020,7 +1038,7 @@
     canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); press(); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== " " && e.code !== "Space") return;
-      if (!state.on) return;
+      if (!state.on || !onScreen(canvas)) return;
       e.preventDefault(); press();
     });
     startBtn.addEventListener("click", start);
@@ -1144,18 +1162,19 @@
     function loop(now) {
       var dt = Math.min(0.05, (now - last) / 1000) || 0.016;
       last = now;
-      if (state.on) {
-        state.vy += 0.62;
-        state.y += state.vy;
+      if (state.on && onScreen(canvas)) {
+        var step = dt * 60;
+        state.vy += 0.62 * step;
+        state.y += state.vy * step;
         if (state.y > 0) { state.y = 0; state.vy = 0; state.jumping = false; }
         state.speed += dt * 0.22;
-        state.world += state.speed;
-        state.dist += state.speed * 0.16;
+        state.world += state.speed * step;
+        state.dist += state.speed * 0.16 * step;
         distEl.textContent = String(Math.floor(state.dist));
         if (state.invuln > 0) state.invuln -= dt;
         if (state.msgLife > 0) state.msgLife -= dt;
         ground.forEach(function (o) {
-          o.x -= state.speed;
+          o.x -= state.speed * step;
           var hitBox = state.y > -26;
           if (!o.hit && hitBox && o.x < EDGE + 30 && o.x + 34 > EDGE - 26) {
             o.hit = true;
@@ -1178,7 +1197,7 @@
     canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
     document.addEventListener("keydown", function (e) {
       if (e.key !== " " && e.code !== "Space" && e.key !== "ArrowUp" && e.code !== "ArrowUp") return;
-      if (!state.on) return;
+      if (!state.on || !onScreen(canvas)) return;
       e.preventDefault(); jump();
     });
     startBtn.addEventListener("click", start);
@@ -1329,7 +1348,7 @@
     document.addEventListener("keydown", function (e) {
       var n = ["1", "2", "3", "4"].indexOf(e.key);
       if (n < 0) return;
-      if (!state.on) return;
+      if (!state.on || !onScreen(canvas)) return;
       e.preventDefault(); hit(n);
     });
     pads.forEach(function (pad) {
@@ -1383,7 +1402,9 @@
     $("#ratherNext").addEventListener("click", function () { idx += 1; paint(); });
     $("#ratherReset").addEventListener("click", function () { idx = 0; a = 0; b = 0; paint(); });
     document.addEventListener("keydown", function (e) {
-      if (!say.offsetParent) return;
+      if (!onScreen($("#rather"))) return;
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
       var k = e.key.toLowerCase();
       if (k === "a") choose("A");
       else if (k === "b") choose("B");
@@ -1437,7 +1458,7 @@
   (function books() {
     var pages = $$(".page");
     if (!pages.length) return;
-    var shelf = $$("[data-book]");
+    var shelf = $$(".shelf [data-book]");
     var prev = $("#bookPrev");
     var next = $("#bookNext");
     var readBtn = $("#bookRead");
@@ -1446,8 +1467,9 @@
     var speaking = false;
     var token = 0;
     var book = parseInt(store.get("audrey.book"), 10) || 0;
-    var page = parseInt(store.get("audrey.page"), 10) || 0;
     if (book < 0 || book > 2) book = 0;
+    var page = parseInt(store.get("audrey.page." + book), 10);
+    if (isNaN(page)) page = parseInt(store.get("audrey.page"), 10) || 0;
     var bookPages = pages.filter(function (p) { return Number(p.dataset.book) === book; });
     if (page >= bookPages.length || page < 0) page = 0;
 
@@ -1486,6 +1508,7 @@
       mark.textContent = "Saved · book " + (book + 1) + ", page " + (page + 1);
       store.set("audrey.book", String(book));
       store.set("audrey.page", String(page));
+      store.set("audrey.page." + book, String(page));
       stop();
     }
     function choose(i) {
@@ -1517,7 +1540,7 @@
       playing[which] = false;
       if (timers[which]) { window.clearInterval(timers[which]); timers[which] = 0; }
       var btn = $("#play" + which.charAt(0).toUpperCase() + which.slice(1));
-      if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play the tune"; }
+      if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = which === "pumpkin" ? "▶ Play Pumpkin Rock" : "▶ Play the tune"; }
     }
     function startSong(which) {
       if (playing[which]) { stopSong(which); return; }

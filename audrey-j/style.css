@@ -300,9 +300,9 @@
     .over-card { padding: 10px; border-width: 2px; }
     .over-card h4 { font-size: 0.98rem; margin-bottom: 2px; }
     .over-card p { font-size: 0.72rem; line-height: 1.3; margin-bottom: 7px; }
-    .keys { display: none; }
+    .keys { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-size: 0.62rem; }
     .over-card .btn { padding: 6px 10px; font-size: 0.72rem; border-width: 2px; }
-    .over-card p, .over-card .keys { display: none; }
+    .over-card p { display: block; font-size: 0.68rem; }
     .over-card h4 { font-size: 0.85rem; }
     .page-art { height: 160px; }
     .song-head { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px; }
