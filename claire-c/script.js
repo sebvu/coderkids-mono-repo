@@ -126,6 +126,8 @@
     b.addEventListener("click", function () {
       color = c;
       erasing = false;
+      selectedStamp = null;
+      $$(".stamp-btn", tray).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
       $("#eraser").setAttribute("aria-pressed", "false");
       $$(".swatch", swatches).forEach(function (s) { s.setAttribute("aria-pressed", String(s === b)); });
       status.textContent = "Colour " + (i + 1) + " of 16 · " + size + "px brush";
@@ -142,6 +144,12 @@
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", "Stamp " + s);
     b.addEventListener("click", function () {
+      if (selectedStamp === s) {
+        selectedStamp = null;
+        b.setAttribute("aria-pressed", "false");
+        status.textContent = "Stamp off — draw with the brush";
+        return;
+      }
       selectedStamp = s;
       $$(".stamp-btn", tray).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       status.textContent = "Stamp " + s + " selected — click the drawing to place it";
@@ -153,8 +161,16 @@
     pick.click();
   });
 
+  var stampLayer = $("#stampLayer");
+
+  function stampState() {
+    return $$(".placed", stampLayer).map(function (s) {
+      return { text: s.textContent, left: s.style.left, top: s.style.top };
+    });
+  }
+
   function snapshot() {
-    undoStack.push(canvas.toDataURL());
+    undoStack.push({ img: canvas.toDataURL(), stamps: stampState() });
     if (undoStack.length > 25) undoStack.shift();
   }
   ctx.fillStyle = "#ffffff";
@@ -170,6 +186,7 @@
   }
   function mark() { stageEmpty.hidden = true; }
   function down(e) {
+    if (selectedStamp) return;
     e.preventDefault();
     snapshot();
     drawing = true;
@@ -218,6 +235,8 @@
   var eraser = $("#eraser");
   eraser.addEventListener("click", function () {
     erasing = !erasing;
+    selectedStamp = null;
+    $$(".stamp-btn", tray).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     eraser.setAttribute("aria-pressed", String(erasing));
     status.textContent = erasing ? "Eraser on" : "Eraser off";
   });
@@ -226,7 +245,10 @@
     if (!data) return;
     var img = new Image();
     img.onload = function () { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
-    img.src = data;
+    img.src = data.img || data;
+    stampLayer.innerHTML = "";
+    (data.stamps || []).forEach(function (s) { addStamp(s.text, s.left, s.top, false); });
+    if (data.stamps && data.stamps.length) mark();
   });
   $("#clear").addEventListener("click", function () {
     snapshot();
@@ -257,18 +279,14 @@
   });
 
   /* stamps placed on the layer */
-  var stampLayer = $("#stampLayer");
-  stage.addEventListener("click", function (e) {
-    if (!selectedStamp || e.target === canvas) return;
-    if (e.target.classList.contains("placed-stamp")) return;
-    var r = stage.getBoundingClientRect();
+  function addStamp(text, left, top, focus) {
     var el = document.createElement("button");
     el.type = "button";
-    el.className = "placed-stamp";
-    el.textContent = selectedStamp;
-    el.setAttribute("aria-label", "Stamp " + selectedStamp + ", drag to move, Delete to remove");
-    el.style.left = ((e.clientX - r.left) / r.width) * 100 + "%";
-    el.style.top = ((e.clientY - r.top) / r.height) * 100 + "%";
+    el.className = "placed";
+    el.textContent = text;
+    el.setAttribute("aria-label", "Stamp " + text + ", drag to move, Delete to remove");
+    el.style.left = left;
+    el.style.top = top;
     el.style.position = "absolute";
     el.style.fontSize = "clamp(1.4rem, 5vw, 2.6rem)";
     el.style.background = "none";
@@ -302,11 +320,22 @@
         el.style.left = Math.max(0, Math.min(100, x)) + "%";
         el.style.top = Math.max(0, Math.min(100, y)) + "%";
       }
-      if (ev.key === "Delete" || ev.key === "Backspace") el.remove();
+      if (ev.key === "Delete" || ev.key === "Backspace") { snapshot(); el.remove(); }
     });
     stampLayer.appendChild(el);
+    if (focus) el.focus();
+  }
+
+  stage.addEventListener("click", function (e) {
+    if (!selectedStamp) return;
+    if (e.target.closest && e.target.closest(".placed")) return;
+    var r = stage.getBoundingClientRect();
+    snapshot();
+    addStamp(selectedStamp, ((e.clientX - r.left) / r.width) * 100 + "%", ((e.clientY - r.top) / r.height) * 100 + "%", true);
     mark();
-    el.focus();
+    selectedStamp = null;
+    $$(".stamp-btn", tray).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    status.textContent = "Stamp placed — pick another stamp or draw.";
   });
 
   /* keyboard pencil */
@@ -366,14 +395,43 @@
     { name: "Grumble the Mud Goblin", emoji: "👺", hp: 26, dmg: 6 },
     { name: "THE SOCK KING", emoji: "🧦", hp: 34, dmg: 8 }
   ];
-  var battle = { you: null, weapon: null, foe: 0, hp: 0, foeHp: 0, potions: 3, defending: false, over: false };
+  var battle = { you: null, weapon: null, foe: 0, hp: 0, foeHp: 0, potions: 3, defending: false, over: false, busy: false, timer: 0 };
+  function battleButtons(disabled) {
+    ["#attackBtn", "#defendBtn", "#healBtn"].forEach(function (id) {
+      var b = $(id);
+      if (b) b.disabled = disabled;
+    });
+  }
+  function setBattleBusy(on) {
+    battle.busy = on;
+    battleButtons(on);
+  }
+  function clearBattleTimer() {
+    clearTimeout(battle.timer);
+    battle.timer = 0;
+  }
+  function battleLater(fn, ms) {
+    clearBattleTimer();
+    battle.timer = setTimeout(function () {
+      battle.timer = 0;
+      setBattleBusy(false);
+      fn();
+    }, ms);
+  }
   var fighterList = $("#fighterList");
   var weaponList = $("#weaponList");
   FIGHTERS.forEach(function (f) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "pick";
-    b.innerHTML = '<span aria-hidden="true">' + f.emoji + "</span><strong>" + f.name + "</strong><small>" + f.hp + " HP</small>";
+    var emoji = document.createElement("span");
+    emoji.setAttribute("aria-hidden", "true");
+    emoji.textContent = f.emoji;
+    var fname = document.createElement("strong");
+    fname.textContent = f.name;
+    var fhp = document.createElement("small");
+    fhp.textContent = f.hp + " HP";
+    b.append(emoji, fname, fhp);
     b.addEventListener("click", function () {
       battle.you = f;
       $$(".pick", fighterList).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -385,7 +443,11 @@
     var b = document.createElement("button");
     b.type = "button";
     b.className = "pick";
-    b.innerHTML = '<strong>' + w.name + "</strong><small>" + w.dmg + " dmg</small>";
+    var wname = document.createElement("strong");
+    wname.textContent = w.name;
+    var wdmg = document.createElement("small");
+    wdmg.textContent = w.dmg + " dmg";
+    b.append(wname, wdmg);
     b.addEventListener("click", function () {
       battle.weapon = w;
       $$(".pick", weaponList).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -395,9 +457,12 @@
   });
   function ready() {
     if (!battle.you || !battle.weapon) return;
+    clearBattleTimer();
+    setBattleBusy(false);
     battle.foe = 0;
     battle.potions = 3;
     battle.over = false;
+    battle.defending = false;
     $("#picker").hidden = true;
     $("#fight").hidden = false;
     $("#battleActions").hidden = false;
@@ -426,6 +491,7 @@
   function log(t) { $("#battleLog").textContent = t; }
   function foeTurn() {
     if (battle.over) return;
+    setBattleBusy(false);
     var f = FOES[battle.foe];
     var dmg = f.dmg + Math.floor(Math.random() * 4);
     if (battle.defending) { dmg = Math.max(1, Math.round(dmg / 2)); battle.defending = false; }
@@ -435,13 +501,14 @@
     log(f.name + " hits back for " + dmg + ". Your move.");
   }
   function attack() {
-    if (battle.over || !battle.you) return;
+    if (battle.over || !battle.you || battle.busy) return;
     var dmg = battle.weapon.dmg + Math.floor(Math.random() * 4);
     battle.foeHp -= dmg;
     paintHp();
     if (battle.foeHp <= 0) {
       if (battle.foe < FOES.length - 1) {
         battle.foe += 1;
+        setBattleBusy(false);
         startFoe();
         log("Down! Next: " + FOES[battle.foe].name + ". It gets worse from here.");
       } else {
@@ -449,25 +516,30 @@
       }
     } else {
       log("You swing the " + battle.weapon.name + " for " + dmg + " damage.");
-      setTimeout(foeTurn, 420);
+      setBattleBusy(true);
+      battleLater(foeTurn, 420);
     }
   }
   function defend() {
-    if (battle.over || !battle.you) return;
+    if (battle.over || !battle.you || battle.busy) return;
     battle.defending = true;
     log("Cardboard shield up. That should take the edge off.");
-    setTimeout(foeTurn, 380);
+    setBattleBusy(true);
+    battleLater(foeTurn, 380);
   }
   function heal() {
-    if (battle.over || !battle.you) return;
+    if (battle.over || !battle.you || battle.busy) return;
     if (!battle.potions) { log("No potions left. Cardboard only."); return; }
     battle.potions -= 1;
     battle.hp = Math.min(battle.you.hp, battle.hp + 12);
     paintHp();
     log("You drink a potion. +12 HP.");
-    setTimeout(foeTurn, 380);
+    setBattleBusy(true);
+    battleLater(foeTurn, 380);
   }
   function win() {
+    clearBattleTimer();
+    setBattleBusy(false);
     battle.over = true;
     paintHp();
     $("#battleRestart").hidden = false;
@@ -476,6 +548,8 @@
     confetti(24);
   }
   function lose() {
+    clearBattleTimer();
+    setBattleBusy(false);
     battle.over = true;
     paintHp();
     $("#battleRestart").hidden = false;
@@ -486,6 +560,8 @@
   $("#defendBtn").addEventListener("click", defend);
   $("#healBtn").addEventListener("click", heal);
   $("#battleRestart").addEventListener("click", function () {
+    clearBattleTimer();
+    setBattleBusy(false);
     $("#picker").hidden = false;
     $("#fight").hidden = true;
     $("#battleActions").hidden = true;
@@ -498,6 +574,10 @@
   });
   document.addEventListener("keydown", function (e) {
     if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (e.key !== "1" && e.key !== "2" && e.key !== "3") return;
+    if (!battle.you || battle.over || battle.busy) return;
+    var br = $("#battle").getBoundingClientRect();
+    if (br.bottom < 0 || br.top > window.innerHeight) return;
     if (e.key === "1") attack();
     if (e.key === "2") defend();
     if (e.key === "3") heal();
@@ -639,14 +719,14 @@
     cctx.textAlign = "left";
     cctx.fillText("🍬 " + catchRun.score, 12, 28);
     cctx.textAlign = "right";
-    cctx.fillText(catchRun.t + "s", catchC.width - 12, 28);
+    cctx.fillText(Math.ceil(catchRun.t) + "s", catchC.width - 12, 28);
     catchRun.raf = requestAnimationFrame(catchLoop);
   }
   function startCatch() {
     catchRun = { on: true, t: 30, score: 0, x: catchC.width / 2, drops: [], timer: null, raf: null };
     catchLoop();
     catchRun.timer = setInterval(function () {
-      catchRun.t -= 1;
+      catchRun.t -= 0.45;
       catchRun.drops.push({ x: 20 + Math.random() * (catchC.width - 40), y: 0, v: 2 + Math.random() * 2, e: CANDY[Math.floor(Math.random() * CANDY.length)] });
       if (catchRun.t <= 0) endCatch();
     }, 450);

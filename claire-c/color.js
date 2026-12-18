@@ -168,7 +168,7 @@
       ctx.lineWidth = er ? sz * 2.2 : sz;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      if (pressed.w === 0 || (from.x === to.x && from.y === to.y)) {
+      if (from.x === to.x && from.y === to.y) {
         ctx.beginPath();
         ctx.arc(to.x, to.y, ctx.lineWidth / 2, 0, Math.PI * 2);
         ctx.fill();
@@ -211,13 +211,15 @@
     });
 
     function undo() {
-      var stroke = undoStack.pop();
-      if (!stroke) return;
+      if (!undoStack.length) return;
+      undoStack.pop();
       paintArt();
-      var style = { erasing: stroke.erasing, colour: stroke.colour, size: stroke.size };
-      stroke.points.forEach(function (p, i) {
-        if (!i) return;
-        segment(stroke.points[i - 1], p, style);
+      undoStack.forEach(function (stroke) {
+        var style = { erasing: stroke.erasing, colour: stroke.colour, size: stroke.size };
+        stroke.points.forEach(function (p, i) {
+          if (!i) return;
+          segment(stroke.points[i - 1], p, style);
+        });
       });
     }
     function clear() {
@@ -254,10 +256,13 @@
       var from = last || { x: W / 2, y: H / 2 };
       var to = { x: Math.max(0, Math.min(W, from.x + move[0] * step)), y: Math.max(0, Math.min(H, from.y + move[1] * step)) };
       segment(from, to, { w: 0 });
+      var live = last ? undoStack[undoStack.length - 1] : null;
+      if (live) {
+        live.points.push(to);
+      } else {
+        undoStack.push({ points: [from, to], colour: colour, size: size, erasing: erasing });
+      }
       last = to;
-      var live = undoStack[undoStack.length - 1];
-      if (live) live.points.push(to);
-      else undoStack.push({ points: [to], colour: colour, size: size, erasing: erasing });
     });
     canvas.addEventListener("blur", function () { last = null; });
 
