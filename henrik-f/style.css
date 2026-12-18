@@ -422,7 +422,7 @@ kbd {
   cursor: pointer;
   touch-action: none;
 }
-.dpad button:active, .dpad button.held { background: var(--green); color: #fff; }
+.dpad button:active, .dpad button.held { background: var(--green); color: var(--on-green); }
 .dpad-u { grid-column: 2; }
 .dpad-l { grid-column: 1; grid-row: 2; }
 .dpad-d { grid-column: 2; grid-row: 2; }

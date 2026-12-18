@@ -418,32 +418,31 @@
       img.src = url;
     };
 
-    if (sheetBg.hidden || !sheetBg.complete || !sheetBg.naturalWidth) {
-      finish();
-      return out;
-    }
-    octx.drawImage(sheetBg, 0, 0, out.width, out.height);
     finish();
     return out;
   }
 
   function currentComposite(callback) {
+    delete sheetNote.dataset.ready;
+    let done = false;
+    let timer = 0;
     const out = compositeSheet(true);
     // If line-art is still rasterising, wait for the composited event.
     if (!sheetLines.querySelector('svg')) { callback(out.toDataURL('image/png')); return; }
-    const handler = (e) => {
+    const finishOnce = (data) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
       sheetNote.removeEventListener('composited', handler);
-      callback(e.detail);
+      delete sheetNote.dataset.ready;
+      callback(data);
     };
+    const handler = (e) => finishOnce(e.detail);
     sheetNote.addEventListener('composited', handler);
     // Safety net for browsers that never fire the image onload.
-    setTimeout(() => {
-      if (sheetNote.dataset.ready) {
-        sheetNote.removeEventListener('composited', handler);
-        callback(sheetNote.dataset.ready);
-        sheetNote.dataset.ready = '';
-      }
-    }, 700);
+    timer = setTimeout(() => {
+      if (!done && sheetNote.dataset.ready) finishOnce(sheetNote.dataset.ready);
+    }, 1500);
   }
 
   $('#save-sheet').addEventListener('click', () => {
@@ -821,7 +820,12 @@
       sStart.textContent = 'Resume';
     } else {
       sOverlay.hidden = true;
+      sCanvas.focus({ preventScroll: true });
     }
+  }
+
+  function focusSurvive() {
+    try { sCanvas.focus({ preventScroll: true }); } catch { sCanvas.focus(); }
   }
 
   sStart.addEventListener('click', () => {
@@ -830,6 +834,7 @@
       game.running = true;
       game.over = false;
       sOverlay.hidden = true;
+      focusSurvive();
       startWave();
       runSurviveLoop();
       return;
@@ -837,6 +842,7 @@
     if (game.paused) {
       game.paused = false;
       sOverlay.hidden = true;
+      focusSurvive();
       runSurviveLoop();
       return;
     }
@@ -844,6 +850,7 @@
       resetGame();
       game.running = true;
       sOverlay.hidden = true;
+      focusSurvive();
       startWave();
       runSurviveLoop();
     }
@@ -854,18 +861,24 @@
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'audio') return;
     const key = e.key.toLowerCase();
-    keys[key] = true;
-    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
-      if (document.activeElement === sCanvas) e.preventDefault();
+    const onCanvas = document.activeElement === sCanvas;
+    if (onCanvas && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
+      e.preventDefault();
     }
-    if (document.activeElement === sCanvas) {
-      if (key === ' ') swordSwing();
-      if (key === 'f') shootBow();
-      if (key === 'e') ride();
-      if (key === 'p') pauseGame();
+    if (onCanvas && game.running) {
+      if (key === 'p') { pauseGame(); return; }
+      if (game.paused) return;
+      if (key === ' ') { swordSwing(); return; }
+      if (key === 'f') { shootBow(); return; }
+      if (key === 'e') { ride(); return; }
     }
+    if (!game.paused) keys[key] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+  window.addEventListener('blur', () => {
+    for (const k in keys) keys[k] = false;
+    for (const k in touchMove) touchMove[k] = false;
+  });
 
   sCanvas.addEventListener('pointerdown', (e) => {
     if (!game.running || game.paused) return;
@@ -893,6 +906,7 @@
   function bindHold(btn, prop) {
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      if (!game.running || game.paused) return;
       touchMove[prop] = true;
       btn.classList.add('held');
     });
@@ -904,9 +918,9 @@
   bindHold($('.dpad-d'), 'down');
   bindHold($('.dpad-l'), 'left');
   bindHold($('.dpad-r'), 'right');
-  $('#touch-sword').addEventListener('click', () => { if (game.running) { swordSwing(); } });
-  $('#touch-bow').addEventListener('click', () => { if (game.running) shootBow(); });
-  $('#touch-ride').addEventListener('click', () => { if (game.running) ride(); });
+  $('#touch-sword').addEventListener('click', () => { if (game.running && !game.paused) swordSwing(); });
+  $('#touch-bow').addEventListener('click', () => { if (game.running && !game.paused) shootBow(); });
+  $('#touch-ride').addEventListener('click', () => { if (game.running && !game.paused) ride(); });
 
   function updateSurvive(dt) {
     const p = game.player;
@@ -929,8 +943,9 @@
     }
     p.inBase = p.x < SAFE.x + SAFE.w && p.y > SAFE.y && p.y < SAFE.y + SAFE.h;
     if (p.inBase) {
+      const before = game.health;
       game.health = Math.min(game.maxHealth, game.health + 96 * dt / 10);
-      syncHud();
+      if (game.health !== before) syncHud();
     }
 
     if (game.vehicleTimer > 0) {
@@ -996,7 +1011,7 @@
       a.x += a.vx * dt;
       a.y += a.vy * dt;
       a.life -= dt;
-      const list = game.boss ? game.enemies.concat(game.boss) : game.enemies;
+      const list = (game.boss ? game.enemies.concat(game.boss) : game.enemies).slice();
       let hit = false;
       for (const e of list) {
         if (Math.hypot(e.x - a.x, e.y - a.y) < e.r + 6) {
@@ -1015,12 +1030,12 @@
       sh.y += sh.vy * dt;
       sh.life -= dt;
       let hit = false;
-      const list = game.boss ? game.enemies.concat(game.boss) : game.enemies;
+      const list = (game.boss ? game.enemies.concat(game.boss) : game.enemies).slice();
       for (const e of list) {
         if (Math.hypot(e.x - sh.x, e.y - sh.y) < e.r + 7) { hit = true; break; }
       }
       if (hit || sh.life <= 0) {
-        const list2 = game.boss ? game.enemies.concat(game.boss) : game.enemies;
+        const list2 = (game.boss ? game.enemies.concat(game.boss) : game.enemies).slice();
         list2.forEach((e) => {
           if (Math.hypot(e.x - sh.x, e.y - sh.y) < sh.radius + e.r) damageEnemy(e, sh.dmg, 6, 6);
         });
@@ -1451,7 +1466,11 @@
     syncWarHud();
   }
 
-  function syncWarHud() {
+  let warHudKey = '';
+  function syncWarHud(force) {
+    const key = [Math.round(war.gate), war.wave, war.score, war.reload > 0].join('|');
+    if (!force && key === warHudKey) return;
+    warHudKey = key;
     gateBar.style.width = `${clamp(war.gate, 0, 100)}%`;
     gateBar.parentElement.classList.toggle('crit', war.gate <= 30);
     warWaveEl.textContent = `${war.wave} / ${WAR_WAVES}`;
@@ -1486,6 +1505,7 @@
   }
 
   function endWar(won) {
+    if (!war.running) return;
     war.running = false;
     war.over = true;
     wOverlay.hidden = false;
