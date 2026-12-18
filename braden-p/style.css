@@ -639,6 +639,7 @@ canvas#pad { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-a
 .poll-result { margin: 0.8rem 0 0.4rem; font-family: var(--font-pixel); font-size: 0.76rem; font-weight: 700; }
 .poll-bars { display: grid; gap: 4px; }
 .poll-bar { display: block; box-sizing: border-box; height: 12px; width: 2%; background: #6b4320; border: 2px solid #241300; transition: width 250ms steps(4); }
+.poll-bar[hidden] { display: none; }
 .poll-bar.no { background: #a878ff; }
 .poll-foot { margin: 0.6rem 0 0; font-size: 0.68rem; }
 

@@ -408,7 +408,7 @@
           <p>Pick a colour, drag on the dragon, then keep it. The lines stay under your colouring, like a real colour book.</p>
         </div>
         <div class="pad-stage">
-          <canvas id="pad" width="640" height="640" aria-label="Colouring pad showing the dragon line art. Draw with the pointer or arrow keys plus space."></canvas>
+          <canvas id="pad" width="640" height="640" tabindex="0" aria-label="Colouring pad showing the dragon line art. Draw with the pointer or arrow keys plus space."></canvas>
         </div>
         <div class="pad-tools">
           <div class="swatches" role="group" aria-label="Colours">
@@ -622,7 +622,7 @@
 <dialog id="lightbox" closedby="any" aria-labelledby="lightboxTitle">
   <form method="dialog" class="lightbox-bar">
     <h2 id="lightboxTitle">Picture</h2>
-    <button class="btn tiny" type="button" value="close">✕ Close</button>
+    <button class="btn tiny" type="submit" value="close">✕ Close</button>
   </form>
   <div class="lightbox-body">
     <img id="lightboxImg" src="./media/img/col-color.png" alt="" width="1024" height="1024" loading="lazy" />

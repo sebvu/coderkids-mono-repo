@@ -220,6 +220,7 @@
   var lastPad = null;
   pad.addEventListener("pointerdown", function (e) {
     pad.setPointerCapture(e.pointerId);
+    pad.focus({ preventScroll: true });
     padDrawing = true;
     lastPad = padPoint(e);
     padCursor = lastPad;
@@ -341,6 +342,7 @@
   var shake = 0;
   var stage = 1;
   var cutscene = 0;
+  var stageTimer = 0;
   var kills = 0;
   var toastTimer = 0;
   var keys = {};
@@ -455,6 +457,8 @@
     kills = 0;
     shake = 0;
     cutscene = 0;
+    clearTimeout(stageTimer);
+    stageTimer = 0;
     keys = {};
     pointer.down = false;
     elBossName.textContent = "ENDER DRAGON";
@@ -533,10 +537,10 @@
     updateHud();
   }
 
-  function breakBlock() {
+  function breakBlock(silent) {
     if (mode !== "playing" || cutscene > 0) return -1;
     var t = frontTile();
-    if (!tileBlocked(t.x, t.y) || world[t.y][t.x] === 2) { toast("Nothing to break there"); return -1; }
+    if (!tileBlocked(t.x, t.y) || world[t.y][t.x] === 2) { if (!silent) toast("Nothing to break there"); return -1; }
     world[t.y][t.x] = 0;
     player.blocks++;
     burst(t.x * TILE + TILE / 2, t.y * TILE + TILE / 2, "#a4703f", 8);
@@ -567,7 +571,7 @@
     player.cooldown = 0.32;
     player.swing = 0.22;
     if (!reduceMotion) shake = Math.max(shake, 2);
-    breakBlock();
+    breakBlock(true);
     var boss = stage === 1 ? dragon : godzilla;
     if (!boss || !boss.alive) return;
 
@@ -617,8 +621,11 @@
     elBossFill.style.width = "100%";
     elBossFill.style.background = "linear-gradient(90deg,#ff7a1a,#ffd54a)";
     dragon = dragon; /* keep for the corpse drawing */
-    setTimeout(function () {
-      if (mode !== "playing") return;
+    clearTimeout(stageTimer);
+    stageTimer = setTimeout(function () {
+      stageTimer = 0;
+      if (stage !== 2 || godzilla) return;
+      cutscene = 0;
       godzilla = newGodzilla();
       overlayKicker.textContent = "Stage two";
       overlayTitle.textContent = "GODZILLA RISES";
@@ -772,10 +779,10 @@
       var ty = Math.floor(py / TILE);
       if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) break;
       if (world[ty][tx] === 1) {
-        world[ty][tx] = 0;
         burst(tx * TILE + TILE / 2, ty * TILE + TILE / 2, "#b26bff", 4);
+        return;
       }
-      if (Math.hypot(player.x - px, player.y - py) < 16) playerHurt(2, px, py);
+      if (Math.hypot(player.x - px, player.y - py) < 16) { playerHurt(2, px, py); return; }
     }
   }
 
@@ -1140,8 +1147,15 @@
     var ox = godzilla.x;
     var oy = godzilla.y + 26;
     var a = godzilla.beamAngle;
-    var ex = ox + Math.cos(a) * 900;
-    var ey = oy + Math.sin(a) * 900;
+    var len = 900;
+    for (var step = 30; step < 900; step += 18) {
+      var bx = Math.floor((ox + Math.cos(a) * step) / TILE);
+      var by = Math.floor((oy + Math.sin(a) * step) / TILE);
+      if (bx < 0 || by < 0 || bx >= COLS || by >= ROWS) break;
+      if (world[by][bx] === 1) { len = step; break; }
+    }
+    var ex = ox + Math.cos(a) * len;
+    var ey = oy + Math.sin(a) * len;
     ctx.save();
     ctx.strokeStyle = "rgba(178, 107, 255, 0.35)";
     ctx.lineWidth = 34;
@@ -1332,7 +1346,7 @@
     pointer.x = ((e.clientX - r.left) / r.width) * W;
     pointer.y = ((e.clientY - r.top) / r.height) * H;
     pointer.down = true;
-    if (e.button === 2) { placeBlock(); return; }
+    if (e.button === 2) return;
     var fdx = pointer.x - player.x;
     var fdy = pointer.y - player.y;
     var fl = Math.hypot(fdx, fdy) || 1;
