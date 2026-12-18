@@ -1319,7 +1319,12 @@
       saveLink.href = canvas.toDataURL("image/png");
     });
 
-    $("#printColor").addEventListener("click", function () { window.print(); });
+    $("#printColor").addEventListener("click", function () {
+      document.body.classList.add("printing-color");
+      window.print();
+      setTimeout(function () { document.body.classList.remove("printing-color"); }, 500);
+    });
+    window.addEventListener("afterprint", function () { document.body.classList.remove("printing-color"); });
 
     drawLineArt();
     paintBase();
@@ -1618,8 +1623,10 @@
       back: function () { eraseChar(); }
     });
 
+    var inView = true;
     function reset() {
-      state = { running: false, over: false, score: 0, lives: 3, level: 1, typed: "", items: [], spawnIn: 0.5, last: 0, raf: 0, sparkles: [], shake: 0 };
+      if (state && state.raf) cancelAnimationFrame(state.raf);
+      state = { running: false, over: false, paused: false, score: 0, lives: 3, level: 1, typed: "", items: [], spawnIn: 0.5, last: 0, raf: 0, sparkles: [], shake: 0 };
       scoreEl.textContent = "0";
       livesEl.textContent = "❤️❤️❤️";
       levelEl.textContent = "1";
@@ -1656,6 +1663,17 @@
       canvas.focus();
       fb.textContent = "Catch the first envelope!";
       kb.next("");
+      if (!state.raf) state.raf = window.requestAnimationFrame(loop);
+    }
+
+    function resume() {
+      if (!state || !state.paused) { start(); return; }
+      state.paused = false;
+      state.running = true;
+      state.last = 0;
+      overlay.classList.add("hide");
+      canvas.focus();
+      fb.textContent = "Carry on!";
       if (!state.raf) state.raf = window.requestAnimationFrame(loop);
     }
 
@@ -1701,6 +1719,7 @@
         return;
       }
       state.typed += ch;
+      state.items.forEach(function (item) { item.good = !!state.typed && item.word.indexOf(state.typed) === 0; });
       candidate.good = true;
       chirp(420 + state.typed.length * 24, 0.04, "square", 0.02);
       if (state.typed === candidate.word) {
@@ -1780,6 +1799,7 @@
 
     function loop(now) {
       if (!state || !state.running) { if (state) state.raf = 0; return; }
+      if (!inView) { state.last = 0; state.raf = window.requestAnimationFrame(loop); return; }
       var dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0.016;
       state.last = now;
       state.spawnIn -= dt;
@@ -1814,9 +1834,10 @@
 
     function onKey(event) {
       var tag = (event.target && event.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A" || tag === "SELECT") return;
+      if (!inView) return;
       if (event.key === "Enter") {
-        if (!state.running) { event.preventDefault(); start(); }
+        if (!state.running) { event.preventDefault(); if (state.paused) resume(); else start(); }
         return;
       }
       if (event.key === "Backspace") {
@@ -1830,10 +1851,13 @@
 
     document.addEventListener("keydown", onKey);
     canvas.addEventListener("click", function () {
-      if (!state.running) { start(); return; }
+      if (!state.running) { if (state.paused) resume(); else start(); return; }
       canvas.focus();
     });
-    startBtn.addEventListener("click", start);
+    startBtn.addEventListener("click", function () { if (state.paused) resume(); else start(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0 }).observe(card);
+    }
     $("#postRestart").addEventListener("click", function () {
       if (state.running) { start(); return; }
       reset();
@@ -1845,6 +1869,8 @@
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden || !state || !state.running) return;
       state.running = false;
+      state.paused = true;
+      if (state.raf) cancelAnimationFrame(state.raf);
       state.raf = 0;
       fb.textContent = "Paused while you were away — press Enter to keep catching.";
       title.textContent = "Paused";
@@ -1879,7 +1905,9 @@
       back: function () { eraseChar(); }
     });
 
+    var inView = true;
     function reset() {
+      if (state && state.raf) cancelAnimationFrame(state.raf);
       state = { running: false, over: false, you: 0, snail: 0, word: "", done: 0, typed: "", last: 0, raf: 0, sparkles: [], shake: 0 };
       hud();
       renderWord();
@@ -2034,6 +2062,7 @@
 
     function loop(now) {
       if (!state || !state.running) { if (state) state.raf = 0; return; }
+      if (!inView) { state.last = 0; state.raf = window.requestAnimationFrame(loop); return; }
       var dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0.016;
       state.last = now;
       state.snail = Math.min(100, state.snail + (0.75 + state.done * 0.035) * dt);
@@ -2048,7 +2077,8 @@
 
     function onKey(event) {
       var tag = (event.target && event.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A" || tag === "SELECT") return;
+      if (!inView) return;
       if (event.key === "Enter") {
         if (!state.running) { event.preventDefault(); start(); }
         return;
@@ -2068,6 +2098,9 @@
       canvas.focus();
     });
     startBtn.addEventListener("click", start);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0 }).observe(card);
+    }
     $("#raceRestart").addEventListener("click", function () {
       reset();
       title.textContent = "On your marks…";
@@ -2118,6 +2151,15 @@
         out.push(bag.splice(rand(bag.length), 1)[0]);
       }
       return out.join(" ") + ".";
+    }
+
+    function retryLine() {
+      state.typed = 0;
+      state.start = 0;
+      state.correct = 0;
+      state.typedTotal = 0;
+      render();
+      fb.textContent = "Try that line again — nice and steady.";
     }
 
     function newLine() {
@@ -2196,13 +2238,14 @@
       if (event.key === "Enter") { event.preventDefault(); newLine(); return; }
       if (event.key === "Backspace") { event.preventDefault(); eraseChar(); return; }
       if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === " ") event.preventDefault();
       typeChar(event.key);
     }
 
     stage.addEventListener("keydown", onKey);
     stage.addEventListener("click", function () { stage.focus(); });
     document.addEventListener("focusin", render);
-    $("#kindAgain").addEventListener("click", function () { newLine(); stage.focus(); });
+    $("#kindAgain").addEventListener("click", function () { retryLine(); stage.focus(); });
     $("#kindRestart").addEventListener("click", function () { newLine(); stage.focus(); });
     homeBtn.addEventListener("click", function () {
       state.home = !state.home;
@@ -2337,10 +2380,10 @@
       [/everything.*(true|real)|is that true|you sure/, lore.truth],
       [/joke|funny|laugh|silly/, lore.jokes],
       [/homework|maths?|spell|spelling|reading|school|test|exam|a\+/, lore.homework],
+      [/story|chapter|tale|read to me/, lore.story],
       [/puppy|puppies|dog|bark|rosie|woof/, lore.puppies],
       [/kitten|kitty|cat\b|cats\b|mittens|purr/, lore.kittens],
       [/glitter|sparkle|sequin/, lore.glitter],
-      [/story|chapter|tale|read to me/, lore.story],
       [/colou?r|palette|pastel|pink|purple|mint/, lore.colours],
       [/love|luv|cuddle|snuggle/, lore.love],
       [/sad|nervous|scared|worried|hard|stress|tired|hate|dumb/, lore.reassure],

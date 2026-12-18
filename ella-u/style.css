@@ -782,6 +782,7 @@
   }
   @media print {
     #typing, #chat, .nav-tools { display: none !important; }
+    body.printing-color > .nav, body.printing-color > .foot, body.printing-color main > :not(#coloring) { display: none !important; }
   }
   .lightbox-stage img.col-0 { left: 0; }
   .lightbox-stage img.col-1 { left: -100%; }
