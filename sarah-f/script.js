@@ -137,7 +137,22 @@
   function printHTML(html) {
     var area = $("#printArea");
     area.innerHTML = html;
-    setTimeout(function () { window.print(); }, 90);
+    var imgs = Array.prototype.slice.call(area.querySelectorAll("img"));
+    var pending = imgs.filter(function (img) { return !img.complete || !img.naturalWidth; });
+    var printed = false;
+    function go() {
+      if (printed) return;
+      printed = true;
+      window.print();
+    }
+    if (!pending.length) { setTimeout(go, 30); return; }
+    var left = pending.length;
+    pending.forEach(function (img) {
+      function done() { if (--left === 0) setTimeout(go, 30); }
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    });
+    setTimeout(go, 1200);
   }
   function reduceMotion() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
@@ -235,6 +250,7 @@
     dots.appendChild(d);
   });
   function stopSpeech() {
+    speechToken += 1;
     if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
     readBtn.setAttribute("aria-pressed", "false");
     readBtn.textContent = "🔊 Read";
@@ -263,7 +279,7 @@
   readBtn.addEventListener("click", function () {
     if (speechBusy) { stopSpeech(); return; }
     var text = CHAPTERS[chapterIndex].body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    if (speak(text, readBtn)) {
+    if (speak(text, readBtn, function () { speechBusy = false; })) {
       speechBusy = true;
       readBtn.setAttribute("aria-pressed", "true");
       readBtn.textContent = "■ Stop";
@@ -483,9 +499,12 @@
   $("#slidePrev").addEventListener("click", function () { showSlide(slideIndex - 1); });
   $("#slideNext").addEventListener("click", function () { if (slideIndex < SLIDES.length - 1) { showSlide(slideIndex + 1); if (slideIndex === SLIDES.length - 1) { sfx(880, 0.2, "triangle", 0.03); confetti(30); } } });
   document.addEventListener("keydown", function (e) {
-    if (e.target.matches("input, select, textarea")) return;
-    if (e.key === "ArrowLeft" && document.activeElement === document.body) showSlide(slideIndex - 1);
-    if (e.key === "ArrowRight" && document.activeElement === document.body) showSlide(slideIndex + 1);
+    var r = slideBox.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= (window.innerHeight || 800)) return;
+    if (e.target && e.target.matches && e.target.matches("input, select, textarea")) return;
+    if (document.activeElement !== document.body) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); showSlide(slideIndex - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); showSlide(slideIndex + 1); }
   });
   var touchX = null;
   slideBox.addEventListener("pointerdown", function (e) { touchX = e.clientX; });
@@ -505,6 +524,7 @@
   var poemBusy = false;
   poemRead.addEventListener("click", function () {
     if (poemBusy) {
+      speechToken += 1;
       window.speechSynthesis.cancel();
       poemRead.setAttribute("aria-pressed", "false");
       poemRead.textContent = "🔊 Read it to me";
@@ -512,7 +532,7 @@
       return;
     }
     var text = $("#poemCard").innerText;
-    if (speak(text, poemRead)) {
+    if (speak(text, poemRead, function () { poemBusy = false; })) {
       poemBusy = true;
       poemRead.setAttribute("aria-pressed", "true");
       poemRead.textContent = "■ Stop";
@@ -862,8 +882,9 @@
   var toastTimer = 0;
   var player = { x: 19.5 * TILE, y: 34.5 * TILE, dir: -Math.PI / 2, speed: 165, radius: 15 };
   var keys = {};
+  var fairSounds = S.store.get("sarah.fairSounds") !== "off";
 
-  function sfx(a, b, c, d) { S.sfx(a, b, c, d); }
+  function sfx(a, b, c, d) { if (fairSounds) S.sfx(a, b, c, d); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function tileAt(x, y) {
     var tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
@@ -1431,7 +1452,7 @@
       var mw = 108, mh = 108, ox = W - mw - 12, oy = 12;
       ctx.fillStyle = "rgba(43,27,51,0.78)"; ctx.fillRect(ox, oy, mw, mh);
       ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.strokeRect(ox, oy, mw, mh);
-      var sc = mw / (MAPW * 2);
+      var sc = mw / MAPW;
       for (var myy = 0; myy < MAPH; myy += 2) for (var mxx = 0; mxx < MAPW; mxx += 2) {
         var vv = map[myy][mxx];
         if (vv === 1) ctx.fillStyle = "#b6865a";
@@ -1505,6 +1526,10 @@
     $("#heartCount").textContent = hearts;
     $("#goldCount").textContent = gold + "/3";
   }
+  function paintMazeBadge() {
+    var b = $("#mazeBadge");
+    if (b) b.hidden = S.store.get("sarah.mazeDone") !== "1";
+  }
 
   function act() {
     var target = currentTarget || nearest();
@@ -1574,6 +1599,7 @@
         toast("You made it out with every golden pumpkin! Maze master! 🏆");
         S.confetti(70); sfx(880, 0.2, "triangle", 0.04);
         store_set("sarah.mazeDone", "1");
+        paintMazeBadge();
       } else if (gold > hadGold) {
         toast("Out of the maze. Three golden pumpkins are waiting inside.");
       }
@@ -1610,7 +1636,8 @@
 
   /* ---------- input ---------- */
   window.addEventListener("keydown", function (e) {
-    if (e.target.matches("input, select, textarea")) return;
+    if (document.activeElement !== canvas) return;
+    if (e.target && e.target.matches && e.target.matches("input, select, textarea")) return;
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (["w", "a", "s", "d", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Shift"].indexOf(k) >= 0) {
       if (!started) startWorld();
@@ -1619,6 +1646,8 @@
     }
     if ((k === "e" || k === "Enter" || k === " ") && started && !paused) { e.preventDefault(); act(); }
   });
+  canvas.addEventListener("pointerdown", function () { try { canvas.focus({ preventScroll: true }); } catch { canvas.focus(); } });
+  canvas.addEventListener("blur", function () { keys = {}; });
   window.addEventListener("keyup", function (e) {
     var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     keys[k] = false;
@@ -1680,31 +1709,42 @@
   function startWorld() {
     if (started) return;
     started = true;
-    $("#worldStart").textContent = "Paused";
+    $("#worldStart").textContent = "Pause walking";
     $("#worldStart").setAttribute("aria-pressed", "true");
+    try { canvas.focus({ preventScroll: true }); } catch { canvas.focus(); }
     sfx(520, 0.1, "sine", 0.03);
     toast("Drag to look. Walk with the stick or W A S D.");
   }
   $("#worldStart").addEventListener("click", function () {
     if (!started) { startWorld(); return; }
     started = !started;
-    this.textContent = started ? "Paused" : "Start walking";
-    this.setAttribute("aria-pressed", started ? "false" : "true");
+    this.textContent = started ? "Pause walking" : "Start walking";
+    this.setAttribute("aria-pressed", started ? "true" : "false");
+    if (started) { try { canvas.focus({ preventScroll: true }); } catch { canvas.focus(); } }
   });
   $("#worldMapBtn").addEventListener("click", function () {
     mapOn = !mapOn;
     this.setAttribute("aria-pressed", mapOn ? "true" : "false");
     sfx(600, 0.05, "triangle", 0.02);
   });
-  $("#worldSoundBtn").addEventListener("click", function () {
-    var on = this.getAttribute("aria-pressed") !== "true";
-    this.setAttribute("aria-pressed", on ? "true" : "false");
-    if (on) sfx(700, 0.08, "sine", 0.02);
+  var fairBtn = $("#worldSoundBtn");
+  function paintFairSounds() {
+    if (!fairBtn) return;
+    fairBtn.setAttribute("aria-pressed", fairSounds ? "true" : "false");
+    fairBtn.textContent = fairSounds ? "Fair sounds" : "Fair sounds off";
+  }
+  if (fairBtn) fairBtn.addEventListener("click", function () {
+    fairSounds = !fairSounds;
+    S.store.set("sarah.fairSounds", fairSounds ? "on" : "off");
+    paintFairSounds();
+    if (fairSounds) S.sfx(700, 0.08, "sine", 0.02);
   });
+  paintFairSounds();
   $("#actionBtn").addEventListener("click", function () { act(); if (!started) startWorld(); });
 
   buildMap();
   updateCounters();
+  paintMazeBadge();
   paintPrompt();
   render();
   last = 0; raf = requestAnimationFrame(loop);
@@ -2578,26 +2618,30 @@
     c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
     var img = new Image();
     img.src = pg.svg ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pg.svg) : pg.src;
-    var settled = false;
     return new Promise(function (res) {
-      function done() {
+      var settled = false;
+      function finish() {
         if (settled) return;
         settled = true;
-        if (pg.svg) {
-          c.drawImage(img, 0, 0, W, H);
-        } else {
-          var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-          var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-          c.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        }
         if (!blank) { try { c.drawImage(canvas, 0, 0); } catch (e) {} }
+        if (img.complete && img.naturalWidth) {
+          c.save();
+          c.globalCompositeOperation = "multiply";
+          if (pg.svg) {
+            c.drawImage(img, 0, 0, W, H);
+          } else {
+            var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+            var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+            c.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          }
+          c.restore();
+        }
         res(out);
       }
-      if (img.complete && img.naturalWidth) done();
+      if (img.complete && img.naturalWidth) finish();
       else {
-        img.onload = done;
-        img.onerror = function () { res(out); };
-        setTimeout(function () { if (!settled) done(); }, 400);
+        img.onload = finish;
+        img.onerror = function () { if (settled) return; settled = true; res(out); };
       }
     });
   }
@@ -2689,14 +2733,14 @@
       who: ["dog", "pig"],
       caption: "A bag of popcorn goes missing. Poppy is very calm about it.",
       lines: [
-        { s: "right", a: "hide", t: "Hff hff hff. I can smell popcorn and I can smell a pig." },
-        { s: "left", a: "walkin", t: "You cannot prove anything. I have been here the whole time." },
-        { s: "right", a: "gesture", t: "You are standing IN the bag, Poppy." },
-        { s: "left", a: "bounce", t: "I am standing near the bag. There is a difference." },
-        { s: "right", a: "bump", t: "Look behind you! A kernel!" },
-        { s: "left", a: "gesture", t: "I am not falling for that aga—" },
-        { s: "right", a: "dance", t: "And now the popcorn is mine. Thank you and goodnight." },
-        { s: "left", a: "shiver", t: "Next year I am bringing a lid." }
+        { s: "left", a: "hide", t: "Hff hff hff. I can smell popcorn and I can smell a pig." },
+        { s: "right", a: "walkin", t: "You cannot prove anything. I have been here the whole time." },
+        { s: "left", a: "gesture", t: "You are standing IN the bag, Poppy." },
+        { s: "right", a: "bounce", t: "I am standing near the bag. There is a difference." },
+        { s: "left", a: "bump", t: "Look behind you! A kernel!" },
+        { s: "right", a: "gesture", t: "I am not falling for that aga—" },
+        { s: "left", a: "dance", t: "And now the popcorn is mine. Thank you and goodnight." },
+        { s: "right", a: "shiver", t: "Next year I am bringing a lid." }
       ]
     },
     {
@@ -2721,14 +2765,14 @@
       who: ["goat", "bunny"],
       caption: "Button eats the map. Clover has to guide forty people anyway.",
       lines: [
-        { s: "left", a: "gesture", t: "Button, hand me the maze map." },
-        { s: "right", a: "hide", t: "Mmm. About the map." },
-        { s: "left", a: "shiver", t: "Button. Where is the map." },
-        { s: "right", a: "bounce", t: "In a much more useful place now." },
-        { s: "left", a: "point", t: "You ate the map." },
-        { s: "right", a: "dance", t: "I ATE the maze. It was made of very good decisions." },
-        { s: "left", a: "gesture", t: "Then you can lead the whole parade. From the front." },
-        { s: "right", a: "shiver", t: "Oh no. Which way is left?" }
+        { s: "right", a: "gesture", t: "Button, hand me the maze map." },
+        { s: "left", a: "hide", t: "Mmm. About the map." },
+        { s: "right", a: "shiver", t: "Button. Where is the map." },
+        { s: "left", a: "bounce", t: "In a much more useful place now." },
+        { s: "right", a: "point", t: "You ate the map." },
+        { s: "left", a: "dance", t: "I ATE the maze. It was made of very good decisions." },
+        { s: "right", a: "gesture", t: "Then you can lead the whole parade. From the front." },
+        { s: "left", a: "shiver", t: "Oh no. Which way is left?" }
       ]
     },
     {
@@ -2816,6 +2860,11 @@
     return card ? card.outerHTML : "";
   }
 
+  function nameFor(kind) {
+    var card = document.querySelector('.pet-card[data-pet="' + kind + '"] h3');
+    return card ? card.textContent : kind;
+  }
+
   function makeEngine(card, act, big) {
     var stage = card.querySelector(".stage");
     var actors = { left: card.querySelector(".actor.left"), right: card.querySelector(".actor.right") };
@@ -2836,7 +2885,11 @@
         el.className = "actor " + side;
         if (side === line.s) el.classList.add(line.a);
       });
-      bubble.innerHTML = "<b>" + act.who[line.s === "left" ? 1 : 0] + "</b>" + line.t;
+      bubble.replaceChildren();
+      var speaker = document.createElement("b");
+      speaker.textContent = nameFor(act.who[line.s === "left" ? 0 : 1]);
+      bubble.appendChild(speaker);
+      bubble.appendChild(document.createTextNode(line.t));
       bubble.classList.remove("on");
       void bubble.offsetWidth;
       bubble.classList.add("on");
@@ -2850,6 +2903,7 @@
     function stopTimer() { clearInterval(timer); timer = null; }
 
     function play() {
+      if (i >= act.lines.length - 1) i = 0;
       stage.classList.add("open");
       running = true;
       playBtn.textContent = "▶ Playing";

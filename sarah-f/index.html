@@ -231,8 +231,8 @@
       </div>
 
       <div class="world-frame">
-        <canvas id="worldCanvas" width="720" height="450" aria-label="3D carnival. Use arrow keys or WASD to walk, drag to look, and E to ride or pick."></canvas>
-        <div class="hud" aria-hidden="true">
+        <canvas id="worldCanvas" width="720" height="450" tabindex="0" aria-label="3D carnival. Use arrow keys or WASD to walk, drag to look, and E to ride or pick."></canvas>
+        <div class="hud">
           <div class="hud-top">
             <span class="hud-chip" id="zoneName">Carnival gate</span>
             <span class="hud-chip gold" id="worldScore">Pumpkins 0 · Gold 0/3</span>
@@ -245,12 +245,13 @@
       </div>
 
       <div class="world-hudbar">
-        <button class="btn small teal" id="worldStart" type="button">Start walking</button>
+        <button class="btn small teal" id="worldStart" type="button" aria-pressed="false">Start walking</button>
         <button class="btn small ghost" id="worldMapBtn" type="button" aria-pressed="false">Minimap</button>
         <button class="btn small ghost" id="worldSoundBtn" type="button" aria-pressed="true">Fair sounds</button>
         <span class="chip">Pumpkins <b id="pumpkinCount">0</b></span>
         <span class="chip">Hearts <b id="heartCount">0</b></span>
         <span class="chip">Gold <b id="goldCount">0/3</b></span>
+        <span class="chip" id="mazeBadge" hidden>🏆 Maze master</span>
       </div>
       <div class="world-legend">
         <span>Ferris wheel</span><span>Carousel</span><span>Giant swing</span><span>Slide</span><span>Corn maze</span><span>Pumpkin patch</span><span>Petting yard</span>

@@ -306,6 +306,8 @@ p { margin: 0; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .parade-track { animation: none; }
 }
+#printArea { display: none; }
+#worldCanvas:focus-visible { outline: 3px solid var(--butter); outline-offset: -3px; }
 @media print {
   body > * { display: none !important; }
   #printArea { display: block !important; }
