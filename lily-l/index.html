@@ -10,19 +10,23 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("lily-theme");
+          var rawTheme = localStorage.getItem("lily-theme");
+          var t = rawTheme;
+          try { t = JSON.parse(rawTheme); } catch (e) {}
           if (t === "light" || t === "dark") {
             document.documentElement.dataset.theme = t;
             document.querySelector('meta[name="color-scheme"]').content = t;
           }
-          if (localStorage.getItem("lily-xmas") === "on") {
+          var rawXmas = localStorage.getItem("lily-xmas");
+          var xmas = rawXmas;
+          try { xmas = JSON.parse(rawXmas); } catch (e) {}
+          if (xmas === "on") {
             document.documentElement.classList.add("xmas");
           }
         } catch (e) {}
       })();
     </script>
     <link rel="stylesheet" href="./style.css?v=3" />
-    <link rel="stylesheet" href="./color.css?v=2" />
     <script src="./script.js?v=3" defer></script>
   </head>
   <body>
@@ -452,8 +456,6 @@
             Save it as a picture or print it for the fridge.
           </p>
 
-          <div class="paint" data-art="./media/art/robot-smoothie.svg" data-key="lily-l"></div>
-
           <div class="colour-tools chrome">
             <div class="swatches" role="group" aria-label="Colours">
               <button class="swatch" type="button" data-colour="#ffd23f" style="--sw:#ffd23f" aria-label="Yellow" aria-pressed="true"></button>
@@ -650,11 +652,10 @@
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
       <form method="dialog">
-        <button class="lightbox-close" type="button" aria-label="Close picture">✕</button>
+        <button class="lightbox-close" type="submit" aria-label="Close picture">✕</button>
       </form>
       <img id="lightboxImg" alt="" width="1024" height="1024" />
       <p id="lightboxCaption"></p>
     </dialog>
-    <script src="./color.js?v=2" defer></script>
   </body>
 </html>

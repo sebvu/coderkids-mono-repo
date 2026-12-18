@@ -1556,7 +1556,6 @@ figcaption {
   position: absolute;
   top: -14%;
   left: 50%;
-  translate: -50% 0;
   font-size: clamp(1.5rem, 5vw, 2.2rem);
   filter: drop-shadow(0 0 8px #fff6);
   will-change: transform;

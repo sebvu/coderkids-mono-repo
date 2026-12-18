@@ -737,12 +737,23 @@
     }
   }
 
+  let nextTimer = 0;
+  let pitchTimer = 0;
+
+  function clearTimers() {
+    window.clearTimeout(nextTimer);
+    window.clearTimeout(pitchTimer);
+    nextTimer = 0;
+    pitchTimer = 0;
+  }
+
   function zoneCentre() {
-    return lane.clientHeight * 0.69;
+    return lane.clientHeight * 0.69 - pitch.offsetTop - pitch.offsetHeight / 2;
   }
 
   function newPitch() {
     if (strikes >= 3) return;
+    clearTimers();
     ball.live = true;
     ball.start = performance.now();
     pitch.style.transform = "translate(-50%, 0)";
@@ -771,6 +782,7 @@
   function strike(text) {
     ball.live = false;
     cancelAnimationFrame(ball.raf);
+    clearTimers();
     strikes += 1;
     paintScore();
     swingCall.textContent = text;
@@ -781,10 +793,10 @@
       swingBtn.disabled = true;
       return;
     }
-    window.setTimeout(() => {
+    nextTimer = window.setTimeout(() => {
       if (strikes < 3) {
         swingCall.textContent = "Next pitch coming…";
-        window.setTimeout(newPitch, 550);
+        pitchTimer = window.setTimeout(newPitch, 550);
       }
     }, 700);
   }
@@ -831,16 +843,18 @@
   }
 
   function nextAfterSwing() {
-    window.setTimeout(() => {
+    clearTimers();
+    nextTimer = window.setTimeout(() => {
       if (strikes >= 3) return;
       swingCall.textContent = "Next pitch coming…";
-      window.setTimeout(newPitch, 600);
+      pitchTimer = window.setTimeout(newPitch, 600);
     }, 700);
   }
 
   function newInning() {
     ball.live = false;
     cancelAnimationFrame(ball.raf);
+    clearTimers();
     ball.start = 0;
     strikes = 0;
     score = 0;
@@ -850,7 +864,6 @@
     pitch.classList.remove("hit");
     pitch.style.transform = "translate(-50%, -20px)";
     swingCall.textContent = "New inning. Press SWING or SPACE to see a pitch.";
-    newPitch();
   }
 
   swingBtn.addEventListener("click", swing);
@@ -862,7 +875,7 @@
     const tag = (e.target.tagName || "").toLowerCase();
     if (tag === "button" || tag === "input" || tag === "a") return;
     const rect = lane.getBoundingClientRect();
-    if (rect.top > window.innerHeight || rect.bottom < 0) return;
+    if (rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > window.innerWidth) return;
     e.preventDefault();
     swing();
   });
