@@ -48,7 +48,7 @@
   const nowPlaying = $("#nowPlaying");
   const nowSub = $("#nowSub");
 
-  function paintMusic(on) {
+  function paintMusic(on, initial) {
     musicBtn.setAttribute("aria-pressed", String(on));
     musicBtn.setAttribute("aria-label", on ? "Pause the music" : "Play the Banana Rocket Ride music");
     musicLabel.textContent = on ? "Music on" : "Music off";
@@ -59,10 +59,10 @@
       nowSub.textContent = "Original backing track · looped";
     } else {
       nowPlaying.textContent = "The Banana Rocket Ride";
-      nowSub.textContent = "Paused. The pond can wait.";
+      if (!initial) nowSub.textContent = "Paused. The pond can wait.";
     }
   }
-  paintMusic(false);
+  paintMusic(false, true);
 
   async function toggleMusic() {
     if (audio.paused) {
@@ -94,6 +94,7 @@
     if (!storyCloned && sourceStory) {
       const clone = sourceStory.cloneNode(true);
       clone.removeAttribute("id");
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
       readerBody.replaceChildren(clone);
       storyCloned = true;
     }
@@ -1134,6 +1135,9 @@
       return;
     }
     if (k === "Enter" && !overlay.hidden) {
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === "BUTTON" || ae.tagName === "A")) return;
+      e.preventDefault();
       if (state.mode === "intermission") {
         hideOverlay();
         state.waveTimer = 0;
@@ -1197,6 +1201,7 @@
         return;
       }
       if (key === "heal") {
+        if (state.mode === "lost") { shopMsg.textContent = "Star snacks are for between waves — retry first."; return; }
         if (save.points < 15) { shopMsg.textContent = "Not enough points. Star snacks cost 15."; return; }
         if (!state.player || state.player.hp >= state.player.maxHp - 0.5) { shopMsg.textContent = "Health is already full."; return; }
         save.points -= 15;
