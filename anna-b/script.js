@@ -30,6 +30,11 @@
     next();
   }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function onScreen(el) {
+    if (!el || !el.getClientRects().length) return false;
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
 
   /* ---------- fireflies ---------- */
   const flies = document.getElementById("fireflies");
@@ -225,6 +230,7 @@
     const KINDS = ["🐶", "🐿️", "🐰", "🦊", "🐦", "🦔"];
     let mode = "idle", robotX = 90, carried = [], animals = [], logs = [], rescued = 0;
     let waterY = H, elapsed = 0, drown = 0, last = 0, spawnT = 0, msgT = 0, msg = "";
+    let visible = true;
 
     const HILL_X = 620;
     const ROBOT_Y = 344;
@@ -273,7 +279,7 @@
 
     function update(dt) {
       elapsed += dt;
-      waterY = H - (H - 236) * Math.min(1, elapsed / 52);
+      waterY = H - (H - 300) * Math.min(1, elapsed / 52);
       const speed = 280;
       if (keys.left) robotX -= speed * dt;
       if (keys.right) robotX += speed * dt;
@@ -325,7 +331,7 @@
         }
       }
 
-      if (ROBOT_Y > waterY) {
+      if (ROBOT_Y > waterY && robotX <= HILL_X) {
         drown += dt;
         if (drown > 2.2) {
           robotX = 90;
@@ -514,12 +520,15 @@
       if (mode !== "playing") { draw(); return; }
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      update(dt);
+      if (visible) update(dt);
       draw();
       if (mode === "playing") window.requestAnimationFrame(loop);
     }
 
     document.addEventListener("keydown", function (e) {
+      if (!onScreen(cv)) return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.left = true; e.preventDefault(); }
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.right = true; e.preventDefault(); }
       if (e.key === " " && (mode === "over" || mode === "won" || mode === "idle") && document.activeElement === document.body) {
@@ -531,6 +540,7 @@
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
     });
+    window.addEventListener("blur", function () { keys.left = keys.right = false; });
 
     function hold(id, key) {
       const el = document.getElementById(id);
@@ -564,7 +574,8 @@
     // pause drawing when scrolled away
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting && mode === "playing") keys.left = keys.right = false;
+        visible = es[0].isIntersecting;
+        if (!visible && mode === "playing") keys.left = keys.right = false;
       }, { threshold: 0 }).observe(cv);
     }
 
@@ -602,7 +613,7 @@
       };
       if (drag.el.parentElement !== frame) {
         const r = frame.getBoundingClientRect();
-        place(drag.el.textContent, e.clientX - r.left, e.clientY - r.top);
+        place(drag.el.textContent, e.clientX - r.left - 18, e.clientY - r.top - 18);
         drag.el = frame.lastElementChild;
         drag.dx = 18;
         drag.dy = 18;
@@ -797,7 +808,7 @@
       },
     ];
 
-    let playing = false, si = 0, li = 0, run = 0, voiceOn = true, typeTimer = null;
+    let playing = false, si = 0, li = 0, run = 0, voiceOn = true, typeTimer = null, lineSkip = null;
     const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
     const movieEl = document.querySelector("#movie .movie");
     const VOICE = "media/voice/";
@@ -822,6 +833,7 @@
       muteBtn.setAttribute("aria-pressed", String(!voiceOn));
       muteBtn.textContent = voiceOn ? "🔊 Voices on" : "🔇 Voices off";
       if (!voiceOn) {
+        if (lineSkip) lineSkip();
         if (synth) synth.cancel();
         if (lineAudio) lineAudio.pause();
         setAmb("");
@@ -929,9 +941,11 @@
       const once = function () {
         if (fired) return;
         fired = true;
+        lineSkip = null;
         clearTimeout(guard);
         done();
       };
+      lineSkip = once;
       // a missing recording or a slow browser should never stall the film
       guard = setTimeout(once, Math.max(3400, text.length * 105 + 1400));
       mine.onended = once;
@@ -957,6 +971,13 @@
     }
     function finish() {
       playing = false;
+      run += 1;
+      li = scenes[si].lines.length;
+      lineSkip = null;
+      clearInterval(typeTimer);
+      if (synth) synth.cancel();
+      if (lineAudio) { lineAudio.pause(); lineAudio = null; }
+      clearFx();
       setAmb("");
       screenEl.classList.add("ended");
       playBtn.textContent = "▶ Play again";
@@ -993,7 +1014,7 @@
     }
     playBtn.addEventListener("click", function () {
       if (playing) { stop(); return; }
-      if (si === scenes.length - 1 && li >= scenes[si].lines.length) { si = 0; li = 0; paintScene(); }
+      if (screenEl.classList.contains("ended") || (si === scenes.length - 1 && li >= scenes[si].lines.length)) { si = 0; li = 0; paintScene(); }
       playing = true;
       playBtn.textContent = "⏸ Pause";
       movieEl.classList.add("playing");
@@ -1057,6 +1078,7 @@
     let mouse, mangoes, dragon, score, over, won, started, target, sparkles;
 
     function reset() {
+      keys.up = keys.down = keys.left = keys.right = false;
       mouse = { x: W / 2, y: H / 2, r: 15 };
       dragon = { x: 90, y: 90, r: 26, t: 0 };
       mangoes = [];
@@ -1140,9 +1162,14 @@
       }
     }
 
-    function tick() {
+    let lastTick = 0;
+    function tick(now) {
+      if (!lastTick) lastTick = now || 0;
+      const dt = Math.min(0.05, ((now || 0) - lastTick) / 1000) || 0.016;
+      lastTick = now || 0;
+      const step = dt * 60;
       if (started && !over) {
-        const sp = 3.4;
+        const sp = 3.4 * step;
         let dx = 0, dy = 0;
         if (keys.up) dy -= sp;
         if (keys.down) dy += sp;
@@ -1159,11 +1186,12 @@
 
         // dragon: circles, then leans after the mouse
         const near = dist(dragon, mouse) < 150;
-        dragon.t += 0.02;
+        dragon.t += 0.02 * step;
         const cx = W / 2 + Math.cos(dragon.t * (near ? 2.2 : 1)) * (W * 0.3);
         const cy = H / 2 + Math.sin(dragon.t * (near ? 2.2 : 1) * 1.3) * (H * 0.3);
-        dragon.x += (cx - dragon.x) * 0.03;
-        dragon.y += (cy - dragon.y) * 0.03;
+        const ease = 1 - Math.pow(0.97, step);
+        dragon.x += (cx - dragon.x) * ease;
+        dragon.y += (cy - dragon.y) * ease;
 
         for (let i = mangoes.length - 1; i >= 0; i--) {
           if (dist(mouse, mangoes[i]) < mouse.r + mangoes[i].r) {
@@ -1187,12 +1215,16 @@
     function onKey(e) {
       const k = map[e.key];
       if (!k) return;
+      if (!onScreen(cv)) return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
       if (document.activeElement !== cv) e.preventDefault();
       keys[k] = true;
       if (!started || over) { reset(); begin(); }
     }
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", function (e) { const k = map[e.key]; if (k) keys[k] = false; });
+    window.addEventListener("blur", function () { keys.up = keys.down = keys.left = keys.right = false; });
 
     document.querySelectorAll(".mango-pad button").forEach(function (b) {
       const set = function (v) { keys[b.dataset.dir] = v; };
@@ -1207,6 +1239,7 @@
       target = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
     }
     cv.addEventListener("pointerdown", function (e) {
+      cv.focus({ preventScroll: true });
       cv.setPointerCapture(e.pointerId);
       if (!started || over) { reset(); begin(); }
       point(e);

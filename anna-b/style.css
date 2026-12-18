@@ -443,7 +443,7 @@
 
   /* ---------- print ---------- */
   @media print {
-    .nav, .hero .btn-row, .care, .games, .spa, .movie-controls, .mango-pad, .chat, .songcard, .foot .pledge { display: none !important; }
+    .nav, .hero .btn-row, .care, #game, #mango, #movie, .games, .spa, .movie-controls, .mango-pad, .chat, .songcard, .foot .pledge { display: none !important; }
     .chapter { display: block !important; break-inside: avoid; }
     body { background: #fff; color: #000; }
     .reader, .panel { box-shadow: none; border-color: #999; }
