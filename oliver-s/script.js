@@ -453,15 +453,16 @@
       window.cancelAnimationFrame(raf);
       var won = pos <= 3;
       var lastTrack = track >= CUPS[cup].tracks.length - 1;
+      var finalCup = cup >= CUPS.length - 1;
       if (won && lastTrack && wins.indexOf(cup) === -1) {
         wins.push(cup);
         store.set("oliver.cups", JSON.stringify(wins));
       }
       title.textContent = pos === 1 ? "1st. Gray day, beaten." : won ? "Podium finish. " + pos + "nd/rd place energy." : "Finished " + pos + "th. It still counts.";
       text.textContent = won
-        ? "Lap time " + (timeNow() / 1000).toFixed(1) + "s. " + (lastTrack ? "That was the last track of the " + CUPS[cup].name + " cup." : "Next track is waiting.") + " 67s collected: " + coins + "."
+        ? "Race time " + (timeNow() / 1000).toFixed(1) + "s. " + (lastTrack ? "That was the last track of the " + CUPS[cup].name + " cup." : "Next track is waiting.") + " 67s collected: " + coins + "."
         : "The CPU does not have to sit in a rainy house all day. Shake it off and go again. 67s collected: " + coins + ".";
-      startBtn.textContent = lastTrack ? (won ? "Race the next cup" : "Race this cup again") : (won ? "Next track" : "Retry track");
+      startBtn.textContent = lastTrack ? (won ? (finalCup ? "Race Cup 1 again" : "Race the next cup") : "Race this cup again") : (won ? "Next track" : "Retry track");
       startBtn.dataset.mode = lastTrack ? (won ? "nextcup" : "retrycup") : (won ? "next" : "retry");
       overlay.hidden = false;
       if (won) { confettiBurst(34); chirp(990, 0.12, "sine", 0.05); }
@@ -481,7 +482,7 @@
       } else if (mode === "next") {
         track += 1;
       } else if (mode === "nextcup") {
-        cup = Math.min(CUPS.length - 1, cup + 1);
+        cup = (cup + 1) % CUPS.length;
         track = 0;
       }
       startBtn.textContent = "Start race";
@@ -497,6 +498,8 @@
     }
 
     function loop(ts) {
+      var pane = canvas.closest(".game-pane");
+      if (pane && pane.hidden) { last = 0; raf = window.requestAnimationFrame(loop); return; }
       if (!last) last = ts;
       var dt = Math.min(2.4, (ts - last) / 16.67);
       last = ts;
@@ -507,12 +510,12 @@
 
     function update(dt) {
       var t = trackData();
-      startTime += dt * 16.67;
       if (countdown > 0) {
         countdown -= dt;
         return;
       }
       if (!started) { started = true; chirp(660, 0.08, "square", 0.04); }
+      startTime += dt * 16.67;
 
       var maxSpeed = t.speed * 1.9;
       var target = maxSpeed;
@@ -548,8 +551,8 @@
         k.x += (centerAt(kd) + Math.sin(k.progress / 190) * 60 - k.x) * 0.06 * dt;
         k.x = clamp(k.x, 30, W - 30);
         k.y = H - 96 - (k.progress - travel) * 0.06;
-        if (k.y < -40) { k.progress += rand(30); }
-        if (k.y > H + 40) { k.progress -= 40; }
+        if (k.y < -40) { k.progress -= rand(30); }
+        if (k.y > H + 40) { k.progress += 40; }
       });
 
       // items and hazards
@@ -719,7 +722,7 @@
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate(x, y);
-      ctx.rotate((player.spin > 0 && mine ? Math.sin(player.spin * 2) * 0.7 : 0) + player.wobble * 0.3);
+      ctx.rotate((player.spin > 0 && mine ? Math.sin(player.spin * 2) * 0.7 : 0) + (mine ? player.wobble * 0.3 : 0));
       ctx.fillStyle = "#101018";
       ctx.fillRect(-25, -9, 9, 18);
       ctx.fillRect(16, -9, 9, 18);
@@ -761,6 +764,8 @@
 
     document.addEventListener("keydown", function (e) {
       if (!running) return;
+      var pane = canvas.closest(".game-pane");
+      if (pane && pane.hidden) return;
       if (e.key === "Shift") { drifting = true; return; }
       if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); useItem(); return; }
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.preventDefault();
@@ -839,6 +844,7 @@
 
     $$(".cup").forEach(function (b) {
       b.addEventListener("click", function () {
+        if (running) return;
         cup = Number(b.dataset.cup) || 0;
         track = 0;
         updateCups();
@@ -1158,6 +1164,8 @@
 
     function loop(now) {
       if (!running) return;
+      var pane = canvas.closest(".game-pane");
+      if (pane && pane.hidden) { last = now; raf = requestAnimationFrame(loop); return; }
       var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       update(dt);
@@ -1204,6 +1212,8 @@
 
     document.addEventListener("keydown", function (e) {
       if (!running) return;
+      var pane = canvas.closest(".game-pane");
+      if (pane && pane.hidden) return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.preventDefault();
@@ -1238,6 +1248,7 @@
     ];
     var first = null;
     var lock = false;
+    var lockTimer = 0;
     var moves = 0;
     var pairs = 0;
 
@@ -1249,6 +1260,8 @@
     }
 
     function buildBoard() {
+      window.clearTimeout(lockTimer);
+      lockTimer = 0;
       first = null;
       lock = false;
       moves = 0;
@@ -1327,7 +1340,8 @@
         lock = true;
         var previous = first.card;
         first = null;
-        window.setTimeout(function () {
+        lockTimer = window.setTimeout(function () {
+          lockTimer = 0;
           previous.classList.remove("flip");
           card.classList.remove("flip");
           previous.setAttribute("aria-label", "Hidden Pokémon card");
@@ -1547,6 +1561,8 @@
 
     function loop(now) {
       if (!running) return;
+      var pane = canvas.closest(".game-pane");
+      if (pane && pane.hidden) { last = now; raf = requestAnimationFrame(loop); return; }
       var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       markerTime += dt;
@@ -1711,7 +1727,10 @@
       if (lineArt && lineArt.complete && lineArt.naturalWidth) {
         try { c.drawImage(lineArt, 0, 0, W, H); } catch {}
       }
+      c.save();
+      c.globalCompositeOperation = "multiply";
       try { c.drawImage(canvas, 0, 0); } catch {}
+      c.restore();
       return out;
     }
 
@@ -1848,7 +1867,8 @@
     });
   })();
 /* ---------------- 67 counter, ticker, confetti ---------------- */
-  var total67 = Number(store.get("oliver.67") || "67") || 67;
+  var saved67 = store.get("oliver.67");
+  var total67 = (saved67 === null || saved67 === "" || isNaN(Number(saved67))) ? 67 : Number(saved67);
 
   function paint67() {
     var c = $("#t67Count");
@@ -1857,6 +1877,10 @@
     if (h) h.textContent = total67;
     var rail = $("#t67Rail");
     if (rail) rail.textContent = "6 7   ".repeat(27) + " 6 7";
+    var obby = $("#obbySixtySeven");
+    if (obby) obby.textContent = total67;
+    var creeper = $("#creeperSixtySeven");
+    if (creeper) creeper.textContent = total67;
   }
 
   function bump67(n) {
@@ -2105,13 +2129,36 @@
       var before = map[y][x];
       if (kind === "erase" || kind === "empty") {
         map[y][x] = "empty";
-        if (before === "67") { placed67 -= 1; total67 = Math.max(0, total67 - 67); paint67(); }
+        if (before === "67") {
+          placed67 = Math.max(0, placed67 - 1);
+          total67 = Math.max(0, total67 - 67);
+          store.set("oliver.67", String(total67));
+          paint67();
+        }
       } else {
         map[y][x] = kind;
         if (kind === "67" && before !== "67") {
           placed67 += 1;
           bump67(67);
+        } else if (before === "67" && kind !== "67") {
+          placed67 = Math.max(0, placed67 - 1);
+          total67 = Math.max(0, total67 - 67);
+          store.set("oliver.67", String(total67));
+          paint67();
         }
+      }
+      paintCount();
+      save();
+      draw();
+    }
+
+    function clearSandbox() {
+      var removed = placed67;
+      blank();
+      if (removed) {
+        total67 = Math.max(0, total67 - removed * 67);
+        store.set("oliver.67", String(total67));
+        paint67();
       }
       paintCount();
       save();
@@ -2149,20 +2196,14 @@
     });
 
     $("#mcReset").addEventListener("click", function () {
-      blank();
-      paintCount();
-      save();
-      draw();
+      clearSandbox();
       chirp(400, 0.1, "triangle", 0.03);
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "r" && e.key !== "R") return;
       if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-      blank();
-      paintCount();
-      save();
-      draw();
+      clearSandbox();
     });
 
     paintHint();
