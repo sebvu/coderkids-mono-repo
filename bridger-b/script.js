@@ -342,6 +342,7 @@
 
   function startCatch() {
     if (game.mode === "play") return;
+    if (game.mode === "win" || game.mode === "lose") resetCatch();
     game.mode = "play";
     game.last = 0;
     catchMessage("Catch them! Arrow keys, A and D, or drag the wheelbarrow.");
@@ -402,7 +403,7 @@
   const chamHold = $("#chamHold");
   const swatches = $$(".swatch");
 
-  const zgame = { round: 1, score: 0, lives: 3, target: 100, chosen: null, busy: false, done: false };
+  const zgame = { round: 1, score: 0, lives: 3, target: 100, chosen: null, busy: false, done: false, timer: 0 };
   const hueNames = [
     [0, "poppy red"], [35, "sand gold"], [55, "squash yellow"], [90, "leaf green"],
     [120, "jungle green"], [165, "swamp teal"], [200, "river blue"], [235, "storm blue"],
@@ -443,6 +444,8 @@
   }
 
   function resetChameleon() {
+    clearTimeout(zgame.timer);
+    zgame.timer = 0;
     zgame.round = 1;
     zgame.score = 0;
     zgame.lives = 3;
@@ -482,7 +485,9 @@
     void chamBird.offsetWidth;
     chamBird.classList.add("swoop");
 
-    setTimeout(() => {
+    clearTimeout(zgame.timer);
+    zgame.timer = setTimeout(() => {
+      zgame.timer = 0;
       const gap = Math.abs(((zgame.chosen - zgame.target) + 540) % 360 - 180);
       if (gap <= 42) {
         zgame.score += 1;
@@ -515,7 +520,9 @@
       const swatch = swatches[Number(event.key) - 1];
       if (swatch) { event.preventDefault(); pickChameleon(Number(swatch.dataset.h)); }
     }
-    if (event.key === " " && document.activeElement === document.body && !zgame.done) {
+    if (event.key === " " && !zgame.done) {
+      const tag = (event.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
       // only when the games area is the current scroll position
       const rect = chamScene.getBoundingClientRect();
       if (rect.top < innerHeight && rect.bottom > 0) { event.preventDefault(); holdStill(); }

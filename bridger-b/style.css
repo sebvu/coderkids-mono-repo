@@ -969,7 +969,7 @@ dialog > p { font-size: 0.85rem; margin: 0.6rem 0.2rem 0.2rem; }
 /* print */
 @media print {
   body { background: #fff; color: #111; }
-  .site-head, .hero, #jack, #plates, #enclosure, #games, #year3000, #memories, .site-foot, .quiz { display: none; }
+  .site-head, .hero, #jack, #plates, #enclosure, #games, #year3000, #memories, #colouring, .site-foot, .quiz { display: none; }
   .certificate { padding: 0; border: 0; background: none; }
   .certificate .wrap { width: auto; }
   .certificate .kicker, .certificate .sub, .certificate h2 { display: none; }
