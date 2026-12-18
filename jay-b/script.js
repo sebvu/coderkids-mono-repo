@@ -78,13 +78,15 @@
   }
 
   async function playMusic() {
+    let blocked = false;
     try {
       await track.play();
       store.set("jb-music", "on");
     } catch {
-      nowPlaying.textContent = "press play";
+      blocked = true;
     }
     musicLabel();
+    if (blocked) nowPlaying.textContent = "press play";
   }
 
   function pauseMusic() {
@@ -315,7 +317,7 @@
   }
 
   function onG1Key(e) {
-    if (G1.state !== "playing" && G1.state !== "idle") return;
+    if (G1.state !== "playing") return;
     const k = e.key;
     if (k === " " || k === "Spacebar" || k === "Enter") { e.preventDefault(); swing(); return; }
     if (["ArrowUp", "w", "W"].includes(k)) { e.preventDefault(); moveBy(-52); return; }
@@ -739,8 +741,27 @@
     turn: "you",
     busy: false,
     tiles: [],
-    raf: 0
+    raf: 0,
+    timers: [],
+    gen: 0
   };
+
+  function clearG2Timers() {
+    G2.timers.forEach((id) => clearTimeout(id));
+    G2.timers = [];
+    G2.gen += 1;
+  }
+
+  function g2Later(fn, ms) {
+    const gen = G2.gen;
+    const id = setTimeout(() => {
+      if (gen !== G2.gen) return;
+      G2.timers = G2.timers.filter((t) => t !== id);
+      fn();
+    }, ms);
+    G2.timers.push(id);
+    return id;
+  }
 
   function buildBoard() {
     board.replaceChildren();
@@ -780,6 +801,7 @@
 
   function resetG2() {
     cancelAnimationFrame(G2.raf);
+    clearG2Timers();
     G2.state = "playing";
     G2.you = { pos: 0, coins: 20, token: "🪿" };
     G2.ai = { pos: 0, coins: 20, token: "🐊" };
@@ -793,6 +815,7 @@
   }
 
   function endG2(won, why) {
+    clearG2Timers();
     G2.state = won ? "won" : "lost";
     G2.busy = false;
     rollBtn.disabled = true;
@@ -828,32 +851,30 @@
       if (tile.chance) {
         const pick = CHANCES[Math.floor(Math.random() * CHANCES.length)];
         p.coins += pick.delta;
-        say(`Chance: ${pick.text}`);
-      } else if (tile.value > 0) {
-        p.coins += tile.value;
-        say(`${label} hit ${tile.name.split(" ·")[0]} (+${tile.value}).`);
-      } else {
-        p.coins += tile.value;
-        say(`${label} hit ${tile.name} (${tile.value}).`);
+        return `Chance: ${pick.text}`;
       }
-      return;
+      if (tile.value > 0) {
+        p.coins += tile.value;
+        return `${label} hit ${tile.name.split(" ·")[0]} (+${tile.value}).`;
+      }
+      p.coins += tile.value;
+      return `${label} hit ${tile.name} (${tile.value}).`;
     }
 
     const owner = G2.owners[p.pos];
-    if (owner === who) {
-      say(`${label} already own ${tile.name}. Nice.`);
-    } else if (owner) {
+    if (owner === who) return `${label} already own ${tile.name}. Nice.`;
+    if (owner) {
       const rent = Math.max(2, Math.ceil(tile.price / 2));
       p.coins -= rent;
       G2[owner].coins += rent;
-      say(`${label} paid ${rent} rent to the ${owner === "you" ? "goose" : "gator"} for ${tile.name}.`);
-    } else if (p.coins >= tile.price) {
+      return `${label} paid ${rent} rent to the ${owner === "you" ? "goose" : "gator"} for ${tile.name}.`;
+    }
+    if (p.coins >= tile.price) {
       p.coins -= tile.price;
       G2.owners[p.pos] = who;
-      say(`${label} bought ${tile.name} for ${tile.price}.`);
-    } else {
-      say(`${label} can’t afford ${tile.name} (${tile.price}).`);
+      return `${label} bought ${tile.name} for ${tile.price}.`;
     }
+    return `${label} can’t afford ${tile.name} (${tile.price}).`;
   }
 
   function spendCheck() {
@@ -871,21 +892,22 @@
     g2die.textContent = String(die);
     const lapped = movePlayer(who, die);
     paintBoard();
-    say(`${who === "you" ? "You" : "The gator"} rolled ${die}.${lapped ? " Passed GO, +10." : ""}`);
-    resolveTile(who);
+    const rolled = `${who === "you" ? "You" : "The gator"} rolled ${die}.${lapped ? " Passed GO, +10." : ""}`;
+    const outcome = resolveTile(who);
+    say(`${rolled} ${outcome}`);
     paintBoard();
 
-    setTimeout(() => {
+    g2Later(() => {
       G2.busy = false;
       if (G2.state !== "playing") return;
       if (spendCheck()) return;
       G2.turn = who === "you" ? "ai" : "you";
       paintBoard();
       if (G2.turn === "ai") {
-        say("Gator’s turn…");
-        setTimeout(() => { if (G2.state === "playing" && G2.turn === "ai") aiTurn(); }, 650);
+        say(`${rolled} ${outcome} Gator’s turn…`);
+        g2Later(() => { if (G2.state === "playing" && G2.turn === "ai") aiTurn(); }, 650);
       } else {
-        say("Your turn. Roll.");
+        say(`${rolled} ${outcome} Your turn — roll!`);
       }
     }, 550);
   }
@@ -895,7 +917,7 @@
   }
 
   rollBtn.addEventListener("click", () => {
-    if (G2.state !== "playing") { resetG2(); return; }
+    if (G2.state !== "playing") resetG2();
     if (G2.turn !== "you" || G2.busy) return;
     takeTurn("you");
   });
@@ -909,9 +931,11 @@
     const tag = document.activeElement ? document.activeElement.tagName : "";
     if (["INPUT", "TEXTAREA", "BUTTON"].includes(tag)) return;
     if (document.activeElement === canvas) return;
+    const canRoll = G2.state !== "playing" || (G2.turn === "you" && !G2.busy);
+    if (!canRoll) return;
     e.preventDefault();
     if (G2.state !== "playing") resetG2();
-    else if (G2.turn === "you" && !G2.busy) takeTurn("you");
+    if (G2.turn === "you" && !G2.busy) takeTurn("you");
   });
 
   buildBoard();
