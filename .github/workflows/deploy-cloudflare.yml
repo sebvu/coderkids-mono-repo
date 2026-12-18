@@ -1,0 +1,42 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "shots/**"
+      - "list.txt"
+      - "README.md"
+      - "INSTRUCTIONS.md"
+      - "MUSIC/**"
+      - "assets-src/**"
+      - "scripts/**"
+      - ".agents/**"
+      - "microfrontends*.json"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Deploy to Cloudflare Workers
+        # cloudflare/wrangler-action v3.9.0
+        uses: >-
+          cloudflare/wrangler-action@9681c2997648301493e78cacbfb790a9f19c833f
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.176.0"
+          command: deploy

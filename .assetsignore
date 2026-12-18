@@ -1,0 +1,41 @@
+# Only deploy the hub index.html and the kid-site folders.
+# Keep repo tooling, docs, source assets, screenshots, and secrets out of Cloudflare.
+
+# Version control / local tooling (exclude these at every depth, including inside kid folders)
+.git
+.wrangler
+.vercel
+.env*
+.gitignore
+.vercelignore
+node_modules
+.DS_Store
+Thumbs.db
+package.json
+vercel.json
+_tmp.html
+_t4.html
+
+# Root-only repo/tooling files
+/.agents
+/.github
+/.assetsignore
+/wrangler.jsonc
+
+# Repo-only folders
+/docs
+/shots
+/scripts
+/MUSIC
+/assets-src
+/coderkids-sites
+
+# Root-level files that are not part of the site
+/shot-*.png
+/README.md
+/INSTRUCTIONS.md
+/list.txt
+/microfrontends*.json
+/package-lock.json
+/pnpm-lock.yaml
+/skills-lock.json

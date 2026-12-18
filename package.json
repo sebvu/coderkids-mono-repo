@@ -7,7 +7,9 @@
     "proxy": "npx --yes vercel@latest microfrontends proxy microfrontends.json --local-apps coderkids",
     "group": "npx --yes vercel@latest microfrontends create-group --name coderkids --project coderkids --default-app coderkids --default-route=/ --project=coderkids-anna-b --project-default-route=coderkids-anna-b=/anna-b",
     "inspect": "npx --yes vercel@latest microfrontends inspect-group --group coderkids",
-    "finish": "./scripts/finish-group.sh"
+    "finish": "./scripts/finish-group.sh",
+    "deploy:cloudflare": "./scripts/deploy-cloudflare.sh",
+    "deploy:cloudflare:dry": "./scripts/deploy-cloudflare.sh --dry-run"
   },
   "devDependencies": {
     "@vercel/microfrontends": "latest",
