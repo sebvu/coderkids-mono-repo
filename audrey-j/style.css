@@ -161,32 +161,52 @@
   .pad { min-width: 58px; height: 40px; border: 2px solid var(--navy); border-radius: 10px; background: #eef8ff; font-weight: 900; box-shadow: 2px 2px 0 var(--navy); touch-action: none; }
   .pad:active { transform: translate(2px, 2px); box-shadow: none; }
 
-  /* books */
-  .book-layout { display: grid; grid-template-columns: 240px 1fr; gap: 22px; }
-  .shelf { display: flex; flex-direction: column; gap: 9px; }
-  .shelf button {
-    display: flex; align-items: center; gap: 10px; text-align: left; border: 3px solid var(--navy);
-    border-radius: 14px; padding: 9px 10px; background: #fff; box-shadow: var(--shadow-sm); color: var(--ink);
+  /* comics */
+  .comic-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; }
+  .comic-rack { display: flex; flex-direction: column; gap: 9px; }
+  .comic-rack button {
+    position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; text-align: left; border: 3px solid var(--navy);
+    border-radius: 12px; padding: 9px 10px; background: #fff; box-shadow: var(--shadow-sm); color: var(--ink);
   }
-  .shelf button[aria-pressed="true"] { background: var(--butter); color: #17324a; }
-  .shelf button[aria-pressed="true"] small { color: #17324a; }
-  .shelf .mini-book { color: #17324a; width: 34px; height: 42px; border-radius: 3px 6px 6px 3px; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 1rem; flex: none; }
-  .shelf b { display: block; font-size: 0.82rem; line-height: 1.2; }
-  .shelf small { font-size: 0.68rem; color: var(--muted); }
-  .reader { background: #fff; border: 3px solid var(--navy); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
-  .page { display: none; }
-  .page.on { display: block; animation: turn 0.3s ease; }
+  .comic-rack button::after { content: ""; position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: var(--butter); border-left: 2px solid var(--navy); border-bottom: 2px solid var(--navy); border-radius: 0 0 0 8px; }
+  .comic-rack button[aria-pressed="true"] { background: var(--butter); color: #17324a; }
+  .comic-rack button[aria-pressed="true"] small { color: #17324a; }
+  .comic-rack .mini-comic { color: #17324a; width: 38px; height: 48px; border-radius: 4px; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 1rem; flex: none; box-shadow: 2px 2px 0 var(--navy); }
+  .comic-rack .comic-issue { display: inline-block; font-family: var(--display); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--navy); color: #fff; border-radius: 999px; padding: 1px 6px; margin-bottom: 2px; }
+  .comic-rack b { display: block; font-size: 0.82rem; line-height: 1.2; }
+  .comic-rack small { font-size: 0.68rem; color: var(--muted); }
+  .comic-reader { background: #fff; border: 3px solid var(--navy); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; min-width: 0; }
+  .comic-pages { position: relative; background: #fffdf5; }
+  .comic-page { display: none; padding: 14px; }
+  .comic-page.on { display: block; animation: turn 0.3s ease; }
   @keyframes turn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
-  .page-art { height: 220px; border-bottom: 3px solid var(--navy); overflow: hidden; }
-  .page-art svg { display: block; width: 100%; height: 100%; }
-  .page-text { padding: 18px 20px 8px; }
-  .page-text h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); text-transform: uppercase; margin-bottom: 8px; }
-  .page-text p { font-size: 1.04rem; margin-bottom: 10px; }
+  .comic-page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid var(--navy); padding-bottom: 8px; margin-bottom: 10px; }
+  .comic-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .comic-page-head .comic-issue { font-family: var(--display); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--pink-deep); color: #fff; border: 2px solid var(--navy); border-radius: 999px; padding: 2px 8px; }
+  .comic-title { font-family: var(--display); font-size: 0.78rem; text-transform: uppercase; }
+  .comic-page-no { font-family: var(--display); font-size: 0.66rem; color: var(--muted); }
+  .scene-title { font-size: clamp(1.1rem, 2.4vw, 1.55rem); text-transform: uppercase; margin-bottom: 10px; }
+  .comic-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .comic-panel { position: relative; border: 3px solid var(--navy); border-radius: 10px; background: #fff; padding: 12px 12px 10px; box-shadow: 4px 4px 0 var(--navy); min-width: 0; }
+  .comic-panel p { margin: 0; }
+  .panel-art { grid-column: 1 / -1; padding: 10px; background: #fff; }
+  .panel-label { display: inline-block; font-family: var(--display); font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--butter); color: #17324a; border: 2px solid var(--navy); border-radius: 4px; padding: 0 5px; margin-bottom: 7px; }
+  .panel-art-inner { border: 2px solid var(--navy); border-radius: 7px; overflow: hidden; background: #fff; }
+  .panel-art-inner svg { display: block; width: 100%; height: auto; }
+  .panel-speech { background: #fff6fb; padding-bottom: 20px; }
+  .speech-bubble { position: relative; background: #fff; border: 2px solid var(--navy); border-radius: 18px; padding: 10px 13px; }
+  .speech-bubble::after { content: ""; position: absolute; left: 22px; bottom: -11px; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); }
+  .speech-bubble p { font-size: 1rem; }
+  .panel-narration { background: #fffbe8; }
+  .narration-caption { border: 2px solid var(--navy); border-radius: 6px; background: #fff; padding: 9px 11px; }
+  .narration-caption p { font-size: 0.98rem; font-style: italic; }
+  .panel-end { grid-column: 1 / -1; text-align: center; background: var(--butter); color: #17324a; }
+  .panel-end p, .panel-end .lyric-label { font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #17324a; margin: 0; }
   .reader-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 18px 16px; border-top: 2px dashed var(--line); }
   .reader-foot .spacer { flex: 1; }
   .reader-count { font-family: var(--display); font-size: 0.74rem; color: var(--muted); }
-  .bookmark { background: var(--butter); color: #17324a; border: 2px solid var(--navy); border-radius: 999px; padding: 3px 9px; font-size: 0.7rem; font-weight: 800; }
-  .bookmark-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .comic-save { background: var(--butter); color: #17324a; border: 2px solid var(--navy); border-radius: 999px; padding: 3px 9px; font-size: 0.7rem; font-weight: 800; }
+  .comic-save-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
 
   /* songs */
   .song-card { background: #fff; border: 3px solid var(--navy); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
@@ -273,9 +293,11 @@
     .hero-in { grid-template-columns: 1fr; }
     .hero-art { max-width: 430px; margin: 0 auto; }
     .section-head { flex-direction: column; align-items: flex-start; gap: 7px; }
-    .book-layout { grid-template-columns: 1fr; }
-    .shelf { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-    .shelf button { min-width: 210px; }
+    .comic-layout { grid-template-columns: 1fr; }
+    .comic-rack { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+    .comic-rack button { min-width: 210px; }
+    .comic-save-row { flex: none; align-items: center; }
+    .comic-save { white-space: nowrap; }
     .color-layout { grid-template-columns: 1fr; }
     .lyric-body { columns: 1; }
     .tools { display: grid; grid-template-columns: 1fr 1fr; }
@@ -305,7 +327,10 @@
     .over-card .btn { padding: 6px 10px; font-size: 0.72rem; border-width: 2px; }
     .over-card p { display: block; font-size: 0.68rem; }
     .over-card h4 { font-size: 0.85rem; }
-    .page-art { height: 160px; }
+    .comic-page { padding: 10px; }
+    .comic-panels { grid-template-columns: 1fr; }
+    .comic-panel { padding: 9px; box-shadow: 2px 2px 0 var(--navy); }
+    .panel-speech { padding-bottom: 18px; }
     .song-head { grid-template-columns: 96px 1fr; gap: 10px; padding: 10px; }
     .tools { grid-template-columns: 1fr; }
     .showcase { grid-template-columns: 96px 1fr; }
@@ -366,7 +391,7 @@ html[data-theme="dark"] .section.gym {
   background: linear-gradient(135deg, #12283a, #0e1f2f 45%, #1d1733);
 }
 html[data-theme="dark"] :is(.chip, .pill, .btn.alt, .hero-sticker, .arcade, .over-card,
-  .reader, .song-card, .color-stage, .color-wrap, .card, .showcase, .modal-box,
+  .comic-reader, .song-card, .color-stage, .color-wrap, .card, .showcase, .modal-box,
   .modal-close, .sizes button, .gcard, [class*="-card"], [class*="card-"]):not(.ticker) {
   background: #122033;
   color: var(--ink);
@@ -430,7 +455,7 @@ html[data-theme="dark"] .site-foot, html[data-theme="dark"] .foot { background: 
 .jumps b { display: block; }
 .jumps em { display: block; font-style: normal; font-size: 0.75rem; color: var(--muted); }
 .narrow { width: min(760px, calc(100% - 40px)); }
-.book-pages { position: relative; }
+
 
 /* ---------- viewer ---------- */
 dialog#viewer { width: min(920px, 96vw); max-height: 94vh; border: 3px solid var(--navy); border-radius: 16px; padding: 0; background: #fff; color: var(--ink); overflow: hidden; }
@@ -447,7 +472,7 @@ html[data-theme="dark"] .said,
 html[data-theme="dark"] .rather,
 html[data-theme="dark"] .quotes li,
 html[data-theme="dark"] .jumps a,
-html[data-theme="dark"] .shelf button,
+html[data-theme="dark"] .comic-rack button,
 html[data-theme="dark"] .shot,
 html[data-theme="dark"] .poster-btn,
 html[data-theme="dark"] dialog#viewer { background: #122033; color: var(--ink); }
@@ -462,13 +487,25 @@ html[data-theme="dark"] .kicker,
 html[data-theme="dark"] .gcard-ico,
 html[data-theme="dark"] .pick-key,
 html[data-theme="dark"] .shot-tag,
-html[data-theme="dark"] .bookmark,
+html[data-theme="dark"] .comic-save,
 html[data-theme="dark"] .viewer-bar { color: #0b1726; }
 html[data-theme="dark"] .gtab[aria-selected="true"],
 html[data-theme="dark"] .pick[aria-pressed="true"],
-html[data-theme="dark"] .shelf button[aria-pressed="true"] { background: var(--butter); color: #0b1726; }
+html[data-theme="dark"] .comic-rack button[aria-pressed="true"] { background: var(--butter); color: #0b1726; }
 html[data-theme="dark"] .gtab[aria-selected="true"] small,
-html[data-theme="dark"] .shelf button[aria-pressed="true"] small { color: #0b1726; }
+html[data-theme="dark"] .comic-rack button[aria-pressed="true"] small { color: #0b1726; }
+html[data-theme="dark"] .comic-pages { background: #0f1d2c; }
+html[data-theme="dark"] .comic-panel,
+html[data-theme="dark"] .panel-art,
+html[data-theme="dark"] .speech-bubble,
+html[data-theme="dark"] .narration-caption { background: #122033; color: var(--ink); }
+html[data-theme="dark"] .panel-speech { background: #1a2538; }
+html[data-theme="dark"] .panel-narration { background: #1e2a3a; }
+html[data-theme="dark"] .speech-bubble::after { background: #122033; }
+html[data-theme="dark"] .comic-rack .comic-issue { background: #16293d; color: var(--ink); }
+html[data-theme="dark"] .panel-end { background: var(--butter); color: #0b1726; }
+html[data-theme="dark"] .panel-end p,
+html[data-theme="dark"] .panel-end .lyric-label { color: #0b1726; }
 html[data-theme="dark"] .stage,
 html[data-theme="dark"] .gstage { background: #0f2030; }
 html[data-theme="dark"] .song-cover { background: #16293d; }

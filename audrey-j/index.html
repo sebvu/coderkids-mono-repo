@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Audrey's Tie-Dye Field Day</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8C%BC%3C%2Ftext%3E%3C%2Fsvg%3E" />
-<meta name="description" content="Audrey's happy corner: six field-day games, three read-along e-books, the Pumpkin Rock 'n' Roll song, a circus cobra who cannot juggle, and a game of Would You Rather." />
-<link rel="stylesheet" href="./style.css?v=4" />
+<meta name="description" content="Audrey's happy corner: six field-day games, three read-along comics, the Pumpkin Rock 'n' Roll song, a circus cobra who cannot juggle, and a game of Would You Rather." />
+<link rel="stylesheet" href="./style.css?v=5" />
 <script>
   /* set the theme before paint so the page never flashes */
   (function () {
@@ -27,7 +27,7 @@
     <div class="nav-links">
       <a href="#games">Games</a>
       <a href="#gym">Gym</a>
-      <a href="#books">Books</a>
+      <a href="#comics">Comics</a>
       <a href="#songs">Song</a>
       <a href="#cobra">Cobra</a>
       <a href="#color">Colour</a>
@@ -50,11 +50,11 @@
     <div>
       <span class="kicker pink">Tie-dye · county fair · sunshine</span>
       <h1><span class="line">Audrey's</span><span class="line"><span class="b">Tie-Dye</span></span><span class="line"><span class="p">Field Day</span> 🌼</span></h1>
-      <p class="lede">Ribbons, balance beams, a soccer ball in the tall grass, six games on the gym scoreboard, and three little books with your name on the shelf. A fat cobra in a circus and the happiest kind of noise.</p>
+      <p class="lede">Ribbons, balance beams, a soccer ball in the tall grass, six games on the gym scoreboard, and three little comics with your name on the cover. A fat cobra in a circus and the happiest kind of noise.</p>
       <div class="hero-cta">
         <a class="btn" href="#games">Play the field day 🌼</a>
         <a class="btn alt" href="#gym">Hit the gym 🤸</a>
-        <a class="btn alt" href="#books">Open a book 📖</a>
+        <a class="btn alt" href="#comics">Open a comic 💬</a>
       </div>
       <div class="hero-pills">
         <span class="pill">🎀 Gymnastics</span>
@@ -171,7 +171,7 @@
           <circle cx="16" cy="18" r="6.5" fill="#8b5a2b" stroke="#17324a" stroke-width="2.5"/>
         </g>
       </svg>
-      <div class="hero-sticker">6 GAMES · 3 BOOKS · <b>1 HAPPY DAY</b></div>
+      <div class="hero-sticker">6 GAMES · 3 COMICS · <b>1 HAPPY DAY</b></div>
     </div>
   </div>
   <div class="ticker" aria-hidden="true">
@@ -392,40 +392,50 @@
     </div>
   </section>
 
-<section class="section alt" id="books">
+<section class="section alt" id="comics">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="kicker blue">The reading nook</span>
-          <h2>Three books about <span class="accent-blue">being brave</span></h2>
+          <span class="kicker blue">The comic corner</span>
+          <h2>Three comics about <span class="accent-blue">being brave</span></h2>
         </div>
-        <p>Short, sweet, and made to be read out loud. Pick a book from the shelf, turn the pages, and let the story reader say it with you.</p>
+        <p>Short, sweet, and made to be read out loud. Pick a comic from the rack, turn the panels, and let the comic reader say it with you.</p>
       </div>
-      <div class="book-layout">
-        <div class="shelf" role="group" aria-label="Choose a book">
-          <button type="button" data-book="0" aria-pressed="true">
-            <span class="mini-book" style="background:#ffd6e4" aria-hidden="true">🎀</span>
-            <span><b>The Ribbon That Wouldn't Stop</b><small>6 pages · bravery</small></span>
+      <div class="comic-layout">
+        <div class="comic-rack" role="group" aria-label="Choose a comic">
+          <button type="button" data-comic="0" aria-pressed="true">
+            <span class="mini-comic" style="background:#ffd6e4" aria-hidden="true">🎀</span>
+            <span><span class="comic-issue">Issue #1</span><b>The Ribbon That Wouldn't Stop</b><small>6 pages · bravery</small></span>
           </button>
-          <button type="button" data-book="1" aria-pressed="false">
-            <span class="mini-book" style="background:#cfe9ff" aria-hidden="true">🌾</span>
-            <span><b>County Fair Blue</b><small>6 pages · belonging</small></span>
+          <button type="button" data-comic="1" aria-pressed="false">
+            <span class="mini-comic" style="background:#cfe9ff" aria-hidden="true">🌾</span>
+            <span><span class="comic-issue">Issue #2</span><b>County Fair Blue</b><small>6 pages · belonging</small></span>
           </button>
-          <button type="button" data-book="2" aria-pressed="false">
-            <span class="mini-book" style="background:#d9f5dd" aria-hidden="true">⚽</span>
-            <span><b>The Goal in the Tall Grass</b><small>6 pages · practice</small></span>
+          <button type="button" data-comic="2" aria-pressed="false">
+            <span class="mini-comic" style="background:#d9f5dd" aria-hidden="true">⚽</span>
+            <span><span class="comic-issue">Issue #3</span><b>The Goal in the Tall Grass</b><small>6 pages · practice</small></span>
           </button>
-          <div class="bookmark-row">
-            <span class="bookmark" id="bookMark">Saved · book 1, page 1</span>
+          <div class="comic-save-row">
+            <span class="comic-save" id="comicMark">Saved · comic 1, page 1</span>
           </div>
         </div>
 
-        <div class="reader" id="reader">
-          <div class="book-pages" id="bookPages">
-            <!-- BOOK 1 -->
-            <article class="page on" data-book="0" data-page="0" data-title="The Ribbon That Wouldn't Stop">
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="A pink ribbon loops out of an open gym bag in the morning.">
+        <div class="comic-reader" id="reader">
+          <div class="comic-pages" id="comicPages">
+            <article class="comic-page on" data-comic="0" data-page="0" data-title="The Ribbon That Wouldn't Stop">
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 1 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 1 · The Ribbon Wakes Up</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="A pink ribbon loops out of an open gym bag in the morning.">
                   <rect width="760" height="220" fill="#fff1f6"/>
                   <circle cx="640" cy="52" r="32" fill="#ffe28a" stroke="#17324a" stroke-width="4"/>
                   <path d="M0 180q150-30 380-4t380-6v50H0z" fill="#ffd9e7" stroke="#17324a" stroke-width="4"/>
@@ -447,16 +457,35 @@
                   <g fill="#fff" stroke="#17324a" stroke-width="2.5"><circle cx="150" cy="54" r="4"/><circle cx="672" cy="132" r="4"/><circle cx="704" cy="84" r="3"/></g>
 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 1 · The Ribbon Wakes Up</h3>
-                <p>On a Tuesday that smelled like chalk and oranges, Audrey's ribbon slipped out of her gym bag all by itself.</p>
-                <p>"Where are you going?" Audrey asked.</p>
-                <p>The ribbon did not answer. It just danced out the door, pink as a birthday candle, and waited.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>On a Tuesday that smelled like chalk and oranges, Audrey's ribbon slipped out of her gym bag all by itself.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"Where are you going?" Audrey asked.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The ribbon did not answer. It just danced out the door, pink as a birthday candle, and waited.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="0" data-page="1" data-title="The Ribbon That Wouldn't Stop" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="The ribbon leads Audrey down a path past the gym and into the trees.">
+            <article class="comic-page" data-comic="0" data-page="1" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 2 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 2 · Follow the Pink</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="The ribbon leads Audrey down a path past the gym and into the trees.">
                   <rect width="760" height="220" fill="#eaf7ff"/>
                   <path d="M0 170q190 10 380 2t380-2v50H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
                   <path d="M0 188q210-12 380-6t380 10v28H0z" fill="#e8d6b8" stroke="#17324a" stroke-width="4"/>
@@ -507,16 +536,35 @@
                   <g fill="#fff" stroke="#17324a" stroke-width="2.5"><circle cx="250" cy="70" r="4"/><circle cx="560" cy="60" r="4"/><circle cx="300" cy="100" r="3"/></g>
 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 2 · Follow the Pink</h3>
-                <p>Audrey pulled on her sneakers and followed. Out past the gym, past the water fountain, and into the trees where the path turned to gold.</p>
-                <p>"You know I have practice," she said. "You know the routine has a new part."</p>
-                <p>The ribbon floated just ahead, always a hop out of reach. It looked, somehow, like it was smiling.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>Audrey pulled on her sneakers and followed. Out past the gym, past the water fountain, and into the trees where the path turned to gold.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"You know I have practice," she said. "You know the routine has a new part."</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The ribbon floated just ahead, always a hop out of reach. It looked, somehow, like it was smiling.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="0" data-page="2" data-title="The Ribbon That Wouldn't Stop" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="The ribbon tangles high in a maple tree while Audrey looks up.">
+            <article class="comic-page" data-comic="0" data-page="2" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 3 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 3 · Stuck in the Maple</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="The ribbon tangles high in a maple tree while Audrey looks up.">
                   <rect width="760" height="220" fill="#fff6df"/>
                   <path d="M0 184q190-20 380 0t380-2v38H0z" fill="#ffe0a3" stroke="#17324a" stroke-width="4"/>
                   <g transform="translate(566 0)">
@@ -545,16 +593,35 @@
                   <g fill="#fff" stroke="#17324a" stroke-width="2"><circle cx="120" cy="60" r="4"/><circle cx="200" cy="96" r="3"/><circle cx="660" cy="150" r="3"/></g>
 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 3 · Stuck in the Maple</h3>
-                <p>The ribbon sailed up, up, up — and stopped. It was tangled in the oldest maple tree in the park, fluttering like a small pink flag.</p>
-                <p>Audrey put her hands on her hips. "I can't climb that in gymnastics shoes."</p>
-                <p>But she climbed anyway. Slowly. One careful branch at a time, the way Coach Rosa taught her: look first, then move.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The ribbon sailed up, up, up — and stopped. It was tangled in the oldest maple tree in the park, fluttering like a small pink flag.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>Audrey put her hands on her hips. "I can't climb that in gymnastics shoes."</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>But she climbed anyway. Slowly. One careful branch at a time, the way Coach Rosa taught her: look first, then move.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="0" data-page="3" data-title="The Ribbon That Wouldn't Stop" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey balances on a branch and untangles the ribbon.">
+            <article class="comic-page" data-comic="0" data-page="3" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 4 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 4 · A Branch and a Breath</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey balances on a branch and untangles the ribbon.">
                   <rect width="760" height="220" fill="#e9f7ff"/>
                   <path d="M0 204q220-14 400 0t360 0v16H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
                   <g>
@@ -578,16 +645,35 @@
                   <g fill="#fff" stroke="#17324a" stroke-width="2"><circle cx="600" cy="130" r="3"/><circle cx="650" cy="90" r="4"/><circle cx="120" cy="140" r="3"/></g>
 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 4 · A Branch and a Breath</h3>
-                <p>At the top, the branch was skinny as a pencil. Audrey spread her arms and breathed out through her nose, just like on the beam.</p>
-                <p>She untangled the ribbon one loop at a time. "You made me climb a whole tree," she told it.</p>
-                <p>The ribbon wrapped around her wrist and squeezed, which is how a ribbon says sorry.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>At the top, the branch was skinny as a pencil. Audrey spread her arms and breathed out through her nose, just like on the beam.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>She untangled the ribbon one loop at a time. "You made me climb a whole tree," she told it.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The ribbon wrapped around her wrist and squeezed, which is how a ribbon says sorry.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="0" data-page="4" data-title="The Ribbon That Wouldn't Stop" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Back in the gym, Audrey performs a ribbon routine in front of her coach.">
+            <article class="comic-page" data-comic="0" data-page="4" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 5 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 5 · The New Part</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Back in the gym, Audrey performs a ribbon routine in front of her coach.">
                   <rect width="760" height="220" fill="#eef8ff"/>
                   <path d="M0 178h760v42H0z" fill="#cfe9ff" stroke="#17324a" stroke-width="4"/>
                   <g stroke="#96d3f7" stroke-width="4" stroke-dasharray="12 10"><path d="M0 40h760M0 112h760"/></g>
@@ -631,17 +717,39 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 5 · The New Part</h3>
-                <p>They got back to the gym just as Coach Rosa looked at her watch. Audrey's cheeks were red and there was a leaf in her hair.</p>
-                <p>"You're late," said Coach. Then she saw the ribbon, still wrapped around Audrey's wrist. "And you found the new part."</p>
-                <p>Audrey blinked. "The new part?"</p>
-                <p>"The tree climb," Coach said. "I put it in the routine yesterday. You just did it before the music."</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>They got back to the gym just as Coach Rosa looked at her watch. Audrey's cheeks were red and there was a leaf in her hair.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"You're late," said Coach. Then she saw the ribbon, still wrapped around Audrey's wrist. "And you found the new part."</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>Audrey blinked. "The new part?"</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 5</span>
+              <div class="speech-bubble"><p>"The tree climb," Coach said. "I put it in the routine yesterday. You just did it before the music."</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="0" data-page="5" data-title="The Ribbon That Wouldn't Stop" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey holds the ribbon up proudly after her routine, and the ribbon writes a heart in the air.">
+            <article class="comic-page" data-comic="0" data-page="5" data-title="The Ribbon That Wouldn't Stop" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #1</span>
+                  <span class="comic-title">The Ribbon That Wouldn't Stop</span>
+                </div>
+                <span class="comic-page-no">Page 6 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 6 · Pink in the Air</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey holds the ribbon up proudly after her routine, and the ribbon writes a heart in the air.">
                   <rect width="760" height="220" fill="#fff1f6"/>
                   <circle cx="380" cy="200" r="150" fill="#ffe1ec"/>
                   <g transform="translate(356 12) scale(0.84)">
@@ -664,20 +772,42 @@
                   <g fill="#ffd93d" stroke="#17324a" stroke-width="2.5"><circle cx="190" cy="70" r="6"/><circle cx="570" cy="54" r="6"/><circle cx="620" cy="130" r="5"/></g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 6 · Pink in the Air</h3>
-                <p>The music started. Audrey did the whole routine, and when she got to the new part, she climbed the rope like it was the maple tree.</p>
-                <p>The ribbon followed every move. At the end it drew a heart in the air, right over her head.</p>
-                <p>Coach Rosa clapped. "Same time tomorrow?"</p>
-                <p>Audrey looked at the ribbon. "Same time tomorrow," she said. "But maybe we take the path."</p>
-                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The music started. Audrey did the whole routine, and when she got to the new part, she climbed the rope like it was the maple tree.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>The ribbon followed every move. At the end it drew a heart in the air, right over her head.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>Coach Rosa clapped. "Same time tomorrow?"</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 5</span>
+              <div class="speech-bubble"><p>Audrey looked at the ribbon. "Same time tomorrow," she said. "But maybe we take the path."</p></div>
+            </div>
+            <div class="comic-panel panel-end">
+              <p class="lyric-label">The end 🌼</p>
+            </div>
               </div>
             </article>
-
-            <!-- BOOK 2 -->
-            <article class="page" data-book="1" data-page="0" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="A blue tie-dye shirt hangs on a clothesline at a county fair.">
+            <article class="comic-page" data-comic="1" data-page="0" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 1 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 1 · The Shirt on the Line</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="A blue tie-dye shirt hangs on a clothesline at a county fair.">
                   <rect width="760" height="220" fill="#eaf7ff"/>
                   <path d="M0 176q190-26 380 0t380-4v48H0z" fill="#ffd9b3" stroke="#17324a" stroke-width="4"/>
                   <path d="M0 92q190 18 380 0t380 0" fill="none" stroke="#17324a" stroke-width="3"/>
@@ -713,16 +843,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 1 · The Shirt on the Line</h3>
-                <p>The county fair had a pie table, a goat tent, and a clothesline full of things people made. Audrey's tie-dye shirt hung at the very end, light blue with white swirls like weather.</p>
-                <p>A judge with a clipboard stopped in front of it. "Who made this one?"</p>
-                <p>Audrey's hand went up before her worry could stop it.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The county fair had a pie table, a goat tent, and a clothesline full of things people made. Audrey's tie-dye shirt hung at the very end, light blue with white swirls like weather.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>A judge with a clipboard stopped in front of it. "Who made this one?"</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>Audrey's hand went up before her worry could stop it.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="1" data-page="1" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="The judge holds the blue tie-dye shirt up and nods while Audrey watches.">
+            <article class="comic-page" data-comic="1" data-page="1" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 2 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 2 · The Clipboard</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="The judge holds the blue tie-dye shirt up and nods while Audrey watches.">
                   <rect width="760" height="220" fill="#fff9ee"/>
                   <path d="M0 184h760v36H0z" fill="#ffe0a3" stroke="#17324a" stroke-width="4"/>
                   <g transform="translate(262 34)">
@@ -768,16 +917,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 2 · The Clipboard</h3>
-                <p>The judge held the shirt up to the sun. "Look at those circles," she said. "You tied them yourself?"</p>
-                <p>"Rubber bands," Audrey said. "And a bucket. It took three tries."</p>
-                <p>The judge wrote something long on her clipboard. Audrey tried to read it upside down, which never works.</p>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 2</span>
+              <div class="speech-bubble"><p>The judge held the shirt up to the sun. "Look at those circles," she said. "You tied them yourself?"</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"Rubber bands," Audrey said. "And a bucket. It took three tries."</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The judge wrote something long on her clipboard. Audrey tried to read it upside down, which never works.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="1" data-page="2" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="A blue ribbon pinned to the shirt flutters in the breeze.">
+            <article class="comic-page" data-comic="1" data-page="2" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 3 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 3 · Blue Ribbon</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="A blue ribbon pinned to the shirt flutters in the breeze.">
                   <rect width="760" height="220" fill="#dff2ff"/>
                   <circle cx="380" cy="118" r="118" fill="#fff" opacity="0.5"/>
                   <g transform="translate(330 50)">
@@ -792,16 +960,35 @@
                   <g fill="#ff8fb1" stroke="#17324a" stroke-width="2"><path d="M160 56l6 14 14 2-10 10 2 14-12-8-12 8 2-14-10-10 14-2z"/><path d="M620 140l5 12 12 2-9 8 2 12-10-7-10 7 2-12-9-8 12-2z"/></g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 3 · Blue Ribbon</h3>
-                <p>When the judges came back, there was a blue ribbon on Audrey's shirt. First place. The loudspeaker said her whole name, all three parts.</p>
-                <p>A lady from the newspaper wanted a picture. "Hold it up! Big smile!"</p>
-                <p>Audrey held up the shirt. She smiled so big her eyes went small.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>When the judges came back, there was a blue ribbon on Audrey's shirt. First place. The loudspeaker said her whole name, all three parts.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>A lady from the newspaper wanted a picture. "Hold it up! Big smile!"</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>Audrey held up the shirt. She smiled so big her eyes went small.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="1" data-page="3" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="A younger kid at the fair admires the shirt and Audrey kneels to talk.">
+            <article class="comic-page" data-comic="1" data-page="3" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 4 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 4 · A Smaller Pair of Hands</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="A younger kid at the fair admires the shirt and Audrey kneels to talk.">
                   <rect width="760" height="220" fill="#fff4e2"/>
                   <path d="M0 180h760v40H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
                   <g transform="translate(260 48)">
@@ -840,16 +1027,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 4 · A Smaller Pair of Hands</h3>
-                <p>On the way to the car, a little kid in a too-big hat tugged Audrey's sleeve. "How did you make the circles?"</p>
-                <p>Audrey knelt down in the dust. "Rubber bands," she said. "Tie them tight before the dye. Want me to show you?"</p>
-                <p>The kid nodded so hard the hat fell off.</p>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 2</span>
+              <div class="speech-bubble"><p>On the way to the car, a little kid in a too-big hat tugged Audrey's sleeve. "How did you make the circles?"</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>Audrey knelt down in the dust. "Rubber bands," she said. "Tie them tight before the dye. Want me to show you?"</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The kid nodded so hard the hat fell off.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="1" data-page="4" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey and the kid make tie-dye at a picnic table with buckets and rubber bands.">
+            <article class="comic-page" data-comic="1" data-page="4" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 5 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 5 · Tie-Dye Table</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey and the kid make tie-dye at a picnic table with buckets and rubber bands.">
                   <rect width="760" height="220" fill="#eaf7ff"/>
                   <path d="M0 182h760v38H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
                   <rect x="244" y="150" width="312" height="16" fill="#a9713f" stroke="#17324a" stroke-width="4"/>
@@ -888,16 +1094,35 @@
                   </g>
                   </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 5 · Tie-Dye Table</h3>
-                <p>They set up at the picnic table with three buckets and a bag of rubber bands. The kid's shirt came out with six lopsided circles and one very blue elbow.</p>
-                <p>"Mine's not as good as yours," the kid said.</p>
-                <p>Audrey looked at it. "Yours has six circles. Mine only has five."</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>They set up at the picnic table with three buckets and a bag of rubber bands. The kid's shirt came out with six lopsided circles and one very blue elbow.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"Mine's not as good as yours," the kid said.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>Audrey looked at it. "Yours has six circles. Mine only has five."</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="1" data-page="5" data-title="County Fair Blue" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Two tie-dye shirts hang side by side on the line at sunset.">
+            <article class="comic-page" data-comic="1" data-page="5" data-title="County Fair Blue" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #2</span>
+                  <span class="comic-title">County Fair Blue</span>
+                </div>
+                <span class="comic-page-no">Page 6 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 6 · Two Shirts on the Line</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Two tie-dye shirts hang side by side on the line at sunset.">
                   <rect width="760" height="220" fill="#ffe9d6"/>
                   <circle cx="598" cy="158" r="48" fill="#ffc94d" stroke="#17324a" stroke-width="4"/>
                   <path d="M0 164q190 12 380 0t380 0v56H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
@@ -916,19 +1141,38 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 6 · Two Shirts on the Line</h3>
-                <p>At sunset, both shirts hung on the line, drying side by side. Blue next to purple. Five circles next to six.</p>
-                <p>"Next year I'm doing seven," the kid said.</p>
-                <p>"Next year," Audrey said, "we'll do a whole row."</p>
-                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>At sunset, both shirts hung on the line, drying side by side. Blue next to purple. Five circles next to six.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"Next year I'm doing seven," the kid said.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>"Next year," Audrey said, "we'll do a whole row."</p></div>
+            </div>
+            <div class="comic-panel panel-end">
+              <p class="lyric-label">The end 🌼</p>
+            </div>
               </div>
             </article>
-
-            <!-- BOOK 3 -->
-            <article class="page" data-book="2" data-page="0" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey stands in tall grass with a soccer ball, looking at a distant goal.">
+            <article class="comic-page" data-comic="2" data-page="0" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 1 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 1 · The Far Goal</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey stands in tall grass with a soccer ball, looking at a distant goal.">
                   <rect width="760" height="220" fill="#eaf7ff"/>
                   <path d="M0 130q190-18 380 0t380 0v90H0z" fill="#a8e4b6" stroke="#17324a" stroke-width="4"/>
                   <g stroke="#4f9e64" stroke-width="4" stroke-linecap="round">
@@ -957,16 +1201,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 1 · The Far Goal</h3>
-                <p>The goal at the far end of the field had a net with two holes in it and grass grown up around the posts. Nobody practiced there. It was too far, and the ball always got lost.</p>
-                <p>Audrey looked at it. Then she looked at the ball at her feet.</p>
-                <p>"Just once," she said.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The goal at the far end of the field had a net with two holes in it and grass grown up around the posts. Nobody practiced there. It was too far, and the ball always got lost.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>Audrey looked at it. Then she looked at the ball at her feet.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>"Just once," she said.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="2" data-page="1" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="The soccer ball sails over the tall grass toward the far goal.">
+            <article class="comic-page" data-comic="2" data-page="1" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 2 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 2 · Over the Grass</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="The soccer ball sails over the tall grass toward the far goal.">
                   <rect width="760" height="220" fill="#dff2ff"/>
                   <path d="M0 150q210-20 380 0t380 0v70H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
                   <path d="M60 160q150-60 300-88t270-16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 9"/>
@@ -1001,16 +1264,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 2 · Over the Grass</h3>
-                <p>The ball went up, up, and over the first stretch of tall grass. It looked, for a second, like it might really go in.</p>
-                <p>Then the wind leaned on it.</p>
-                <p>The ball curved left, kissed the post, and rolled into the weeds. Audrey put both hands on her head.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The ball went up, up, and over the first stretch of tall grass. It looked, for a second, like it might really go in.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>Then the wind leaned on it.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The ball curved left, kissed the post, and rolled into the weeds. Audrey put both hands on her head.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="2" data-page="2" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey searches through the tall weeds for the lost ball.">
+            <article class="comic-page" data-comic="2" data-page="2" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 3 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 3 · Weeds Up to Here</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey searches through the tall weeds for the lost ball.">
                   <rect width="760" height="220" fill="#fff6df"/>
                   <path d="M0 60q190 16 380 0t380 0v160H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
                   <g stroke="#4f9e64" stroke-width="5" stroke-linecap="round" fill="none">
@@ -1036,16 +1318,35 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 3 · Weeds Up to Here</h3>
-                <p>The weeds were taller than Audrey's knees. She pushed through them, one slow step at a time, until her sock was full of burrs and her hair was full of seeds.</p>
-                <p>She found the ball by stepping on it.</p>
-                <p>"Ow," she told the ball. "You did that on purpose."</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The weeds were taller than Audrey's knees. She pushed through them, one slow step at a time, until her sock was full of burrs and her hair was full of seeds.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>She found the ball by stepping on it.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>"Ow," she told the ball. "You did that on purpose."</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="2" data-page="3" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="Audrey practices at the far goal, over and over, as the sun moves.">
+            <article class="comic-page" data-comic="2" data-page="3" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 4 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 4 · Ten More Times</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="Audrey practices at the far goal, over and over, as the sun moves.">
                   <rect width="760" height="220" fill="#eaf7ff"/>
                   <path d="M0 160h760v60H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
                   <g transform="translate(480 60)" fill="none">
@@ -1081,17 +1382,39 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 4 · Ten More Times</h3>
-                <p>She tried again. And again. The ball went left, then right, then straight into the post twice.</p>
-                <p>On the tenth try, Audrey stopped aiming with her whole body and aimed with the inside of her foot, the way Coach showed her.</p>
-                <p>The ball went in.</p>
-                <p>It was such a small sound — <em>thump, rustle</em> — but Audrey heard it all the way in her teeth.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>She tried again. And again. The ball went left, then right, then straight into the post twice.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>On the tenth try, Audrey stopped aiming with her whole body and aimed with the inside of her foot, the way Coach showed her.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 4</span>
+              <div class="narration-caption"><p>The ball went in.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 5</span>
+              <div class="narration-caption"><p>It was such a small sound — <em>thump, rustle</em> — but Audrey heard it all the way in her teeth.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="2" data-page="4" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="The team crowds around Audrey at the far goal, cheering.">
+            <article class="comic-page" data-comic="2" data-page="4" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 5 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 5 · Thump, Rustle</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="The team crowds around Audrey at the far goal, cheering.">
                   <rect width="760" height="220" fill="#fff4e2"/>
                   <path d="M0 176h760v44H0z" fill="#8fd6a2" stroke="#17324a" stroke-width="4"/>
                   <g transform="translate(300 40)" fill="none">
@@ -1148,17 +1471,39 @@
                   </g>
                 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 5 · Thump, Rustle</h3>
-                <p>The team came crashing through the grass with grass stains and muddy shoes. They piled on Audrey so fast she almost went down.</p>
-                <p>"Far goal!" somebody yelled.</p>
-                <p>"Far goal!" everybody said.</p>
-                <p>Even the wind came back, just to ruffle everybody's hair like it was proud of them.</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The team came crashing through the grass with grass stains and muddy shoes. They piled on Audrey so fast she almost went down.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 3</span>
+              <div class="speech-bubble"><p>"Far goal!" somebody yelled.</p></div>
+            </div>
+            <div class="comic-panel panel-speech">
+              <span class="panel-label">Panel 4</span>
+              <div class="speech-bubble"><p>"Far goal!" everybody said.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 5</span>
+              <div class="narration-caption"><p>Even the wind came back, just to ruffle everybody's hair like it was proud of them.</p></div>
+            </div>
               </div>
             </article>
-            <article class="page" data-book="2" data-page="5" data-title="The Goal in the Tall Grass" hidden>
-              <div class="page-art">
-                <svg viewBox="0 0 760 220" role="img" aria-label="After practice, Audrey mows a path to the far goal with a push mower.">
+            <article class="comic-page" data-comic="2" data-page="5" data-title="The Goal in the Tall Grass" hidden>
+              <div class="comic-page-head">
+                <div class="comic-meta">
+                  <span class="comic-issue">Issue #3</span>
+                  <span class="comic-title">The Goal in the Tall Grass</span>
+                </div>
+                <span class="comic-page-no">Page 6 of 6</span>
+              </div>
+              <h3 class="scene-title">Scene 6 · A Path Worth Taking</h3>
+              <div class="comic-panels">
+            <div class="comic-panel panel-art">
+              <span class="panel-label">Panel 1</span>
+              <div class="panel-art-inner">
+<svg viewBox="0 0 760 220" role="img" aria-label="After practice, Audrey mows a path to the far goal with a push mower.">
                   <rect width="760" height="220" fill="#ffe9d6"/>
                   <circle cx="636" cy="62" r="30" fill="#ffc94d" stroke="#17324a" stroke-width="4"/>
                   <g stroke="#17324a" stroke-width="3.5" stroke-linecap="round"><path d="M636 20v-10M636 104v10M594 62h-10M678 62h10M606 32l-7-7M666 92l7 7M666 32l7-7M606 92l-7 7"/></g>
@@ -1202,20 +1547,27 @@
                   </g>
 </svg>
               </div>
-              <div class="page-text">
-                <h3>Chapter 6 · A Path Worth Taking</h3>
-                <p>The next Saturday, Audrey and Coach mowed a path out to the far goal. It took two hours and three lemonades.</p>
-                <p>Now the whole team practices there. The grass is short, the ball stays found, and the net has no holes in it.</p>
-                <p class="lyric-label" style="margin-top:12px">The end 🌼</p>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 2</span>
+              <div class="narration-caption"><p>The next Saturday, Audrey and Coach mowed a path out to the far goal. It took two hours and three lemonades.</p></div>
+            </div>
+            <div class="comic-panel panel-narration">
+              <span class="panel-label">Panel 3</span>
+              <div class="narration-caption"><p>Now the whole team practices there. The grass is short, the ball stays found, and the net has no holes in it.</p></div>
+            </div>
+            <div class="comic-panel panel-end">
+              <p class="lyric-label">The end 🌼</p>
+            </div>
               </div>
             </article>
           </div>
           <div class="reader-foot">
-            <span class="reader-count" id="readerCount">Page 1 of 6</span>
+            <span class="reader-count" id="readerCount">Comic 1 · Page 1 of 6</span>
             <div class="spacer"></div>
-            <button class="btn small alt" id="bookPrev" type="button" disabled>← Prev</button>
-            <button class="btn small" id="bookRead" type="button" aria-pressed="false">🔊 Read to me</button>
-            <button class="btn small blue" id="bookNext" type="button">Next →</button>
+            <button class="btn small alt" id="comicPrev" type="button" disabled>← Prev</button>
+            <button class="btn small" id="comicRead" type="button" aria-pressed="false">🔊 Read comic</button>
+            <button class="btn small blue" id="comicNext" type="button">Next →</button>
           </div>
         </div>
       </div>
@@ -1429,7 +1781,7 @@
       <ul class="jumps">
         <li><a href="#games"><span aria-hidden="true">🎀</span><b>The field day</b><em>Ribbon, beam, soccer, and a timer that never blinks.</em></a></li>
         <li><a href="#gym"><span aria-hidden="true">🤸</span><b>The gym board</b><em>Land it, leap it, remember it.</em></a></li>
-        <li><a href="#books"><span aria-hidden="true">📚</span><b>Three books</b><em>Read-along pages with their own pictures.</em></a></li>
+        <li><a href="#comics"><span aria-hidden="true">💬</span><b>Three comics</b><em>Read-along comic panels with their own pictures.</em></a></li>
         <li><a href="#songs"><span aria-hidden="true">🎧</span><b>Pumpkin Rock</b><em>The song, the words, the poster.</em></a></li>
         <li><a href="#rather"><span aria-hidden="true">🃏</span><b>Would you rather</b><em>Eight impossible choices.</em></a></li>
       </ul>
@@ -1443,13 +1795,13 @@
     <div class="foot-top">
       <div>
         <h3>Made for Audrey 🌼</h3>
-        <p>Six events, three books, one loud song, and one failing cobra. Built to live on your own computer, so it works with the Wi-Fi off.</p>
+        <p>Six events, three comics, one loud song, and one failing cobra. Built to live on your own computer, so it works with the Wi-Fi off.</p>
       </div>
       <div class="mini">
         <a href="#top">Back to top ↑</a>
         <a href="#games">Games</a>
         <a href="#gym">Gym</a>
-        <a href="#books">Books</a>
+        <a href="#comics">Comics</a>
         <a href="#songs">Song</a>
         <a href="#cobra">Cobra</a>
         <a href="#rather">Rather?</a>
@@ -1481,4 +1833,4 @@
   </div>
 </div>
 
-<script src="./script.js?v=5"></script>
+<script src="./script.js?v=6"></script>

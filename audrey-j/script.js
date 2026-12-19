@@ -1454,37 +1454,38 @@
     tabs.forEach(function (tab, i) { tab.addEventListener("click", function () { show(i); }); });
   })();
 
-  /* ---------- books ---------- */
-  (function books() {
-    var pages = $$(".page");
+  /* ---------- comics ---------- */
+  (function comics() {
+    var pages = $$(".comic-page");
     if (!pages.length) return;
-    var shelf = $$(".shelf [data-book]");
-    var prev = $("#bookPrev");
-    var next = $("#bookNext");
-    var readBtn = $("#bookRead");
+    var rack = $$(".comic-rack [data-comic]");
+    var prev = $("#comicPrev");
+    var next = $("#comicNext");
+    var readBtn = $("#comicRead");
     var count = $("#readerCount");
-    var mark = $("#bookMark");
+    var mark = $("#comicMark");
     var speaking = false;
     var token = 0;
-    var book = parseInt(store.get("audrey.book"), 10) || 0;
-    if (book < 0 || book > 2) book = 0;
-    var page = parseInt(store.get("audrey.page." + book), 10);
+    var comic = parseInt(store.get("audrey.comic"), 10) || 0;
+    if (comic < 0 || comic > 2) comic = 0;
+    var page = parseInt(store.get("audrey.page." + comic), 10);
     if (isNaN(page)) page = parseInt(store.get("audrey.page"), 10) || 0;
-    var bookPages = pages.filter(function (p) { return Number(p.dataset.book) === book; });
-    if (page >= bookPages.length || page < 0) page = 0;
+    var comicPages = pages.filter(function (p) { return Number(p.dataset.comic) === comic; });
+    if (page >= comicPages.length || page < 0) page = 0;
 
     function stop() {
       token += 1;
       if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
       speaking = false;
       readBtn.setAttribute("aria-pressed", "false");
-      readBtn.textContent = "🔊 Read to me";
+      readBtn.textContent = "🔊 Read comic";
     }
     function say() {
       if (!window.SpeechSynthesisUtterance || !window.speechSynthesis) { readBtn.textContent = "Reading unavailable"; return; }
       stop();
       var my = ++token;
-      var text = bookPages[page].querySelector(".page-text").textContent.replace(/\s+/g, " ").trim();
+      var parts = $$(".panel-narration p, .panel-speech p, .panel-end p", comicPages[page]);
+      var text = parts.map(function (el) { return el.textContent; }).join(" ").replace(/\s+/g, " ").trim();
       speaking = true;
       readBtn.setAttribute("aria-pressed", "true");
       readBtn.textContent = "⏹ Stop";
@@ -1492,44 +1493,44 @@
         if (my !== token) return;
         speaking = false;
         readBtn.setAttribute("aria-pressed", "false");
-        readBtn.textContent = "🔊 Read to me";
+        readBtn.textContent = "🔊 Read comic";
       });
     }
     function render() {
       pages.forEach(function (p) {
-        var on = Number(p.dataset.book) === book && Number(p.dataset.page) === page;
+        var on = Number(p.dataset.comic) === comic && Number(p.dataset.page) === page;
         p.classList.toggle("on", on);
         if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
       });
-      shelf.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.dataset.book) === book ? "true" : "false"); });
-      count.textContent = "Page " + (page + 1) + " of " + bookPages.length;
+      rack.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.dataset.comic) === comic ? "true" : "false"); });
+      count.textContent = "Comic " + (comic + 1) + " · Page " + (page + 1) + " of " + comicPages.length;
       prev.disabled = page === 0;
-      next.textContent = page === bookPages.length - 1 ? "Back to page 1 ↺" : "Next →";
-      mark.textContent = "Saved · book " + (book + 1) + ", page " + (page + 1);
-      store.set("audrey.book", String(book));
+      next.textContent = page === comicPages.length - 1 ? "Back to page 1 ↺" : "Next →";
+      mark.textContent = "Saved · comic " + (comic + 1) + ", page " + (page + 1);
+      store.set("audrey.comic", String(comic));
       store.set("audrey.page", String(page));
-      store.set("audrey.page." + book, String(page));
+      store.set("audrey.page." + comic, String(page));
       stop();
     }
     function choose(i) {
-      book = i;
+      comic = i;
       page = parseInt(store.get("audrey.page." + i), 10) || 0;
-      bookPages = pages.filter(function (p) { return Number(p.dataset.book) === book; });
-      if (page >= bookPages.length) page = 0;
+      comicPages = pages.filter(function (p) { return Number(p.dataset.comic) === comic; });
+      if (page >= comicPages.length) page = 0;
       render();
       blip(580, 0.05, "sine", 0.025);
     }
-    shelf.forEach(function (btn) { btn.addEventListener("click", function () { choose(Number(btn.dataset.book)); }); });
+    rack.forEach(function (btn) { btn.addEventListener("click", function () { choose(Number(btn.dataset.comic)); }); });
     prev.addEventListener("click", function () { if (page > 0) { page -= 1; render(); } });
     next.addEventListener("click", function () {
-      if (page === bookPages.length - 1) { page = 0; render(); return; }
+      if (page === comicPages.length - 1) { page = 0; render(); return; }
       page += 1;
       render();
     });
     readBtn.addEventListener("click", function () { if (speaking) stop(); else say(); });
     window.addEventListener("pagehide", stop);
     render();
-    window.__audreyBooks = { choose: choose, save: function () { store.set("audrey.page." + book, String(page)); }, state: function () { return { book: book, page: page }; } };
+    window.__audreyComics = { choose: choose, save: function () { store.set("audrey.page." + comic, String(page)); }, state: function () { return { comic: comic, page: page }; } };
   })();
 
   /* ---------- songs ---------- */
