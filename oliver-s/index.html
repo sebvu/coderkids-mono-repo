@@ -575,7 +575,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="kicker">The arcade</span>
-        <h2>Four games for a <span class="accent">gray day</span></h2>
+        <h2>Seven games for a <span class="accent">gray day</span></h2>
         <p class="sub">The rain is outside. The arcade is in here. Pick a world, press start, and let the colors do the rest. Sound is optional; the games work without it. Everything is flat, quiet, and a little bit sad, exactly like the brief says.</p>
       </div>
       <div class="arcade">
@@ -595,6 +595,18 @@
           <button class="gtab" id="tabPoke" type="button" role="tab" aria-selected="false" aria-controls="gamePoke" data-game="poke" style="--tab: var(--yellow)">
             <span class="gtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pokeball" width="24" height="24"/></svg></span>
             <span><b>Poké-Pairs</b><small>Match the creatures</small></span>
+          </button>
+          <button class="gtab" id="tabMerge" type="button" role="tab" aria-selected="false" aria-controls="gameMerge" data-game="merge" style="--tab: var(--mauve)">
+            <span class="gtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="12" width="8" height="8" rx="1.5" fill="currentColor" opacity=".7"/><rect x="8" y="3" width="8" height="8" rx="1.5" fill="currentColor" opacity=".85"/></svg></span>
+            <span><b>Merge Blockarina</b><small>3D arena · 5 slots</small></span>
+          </button>
+          <button class="gtab" id="tabVoxel" type="button" role="tab" aria-selected="false" aria-controls="gameVoxel" data-game="voxel" style="--tab: var(--green)">
+            <span class="gtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+            <span><b>Block World 3D</b><small>Minecraft sandbox</small></span>
+          </button>
+          <button class="gtab" id="tabFall" type="button" role="tab" aria-selected="false" aria-controls="gameFall" data-game="fall" style="--tab: var(--peach)">
+            <span class="gtab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c4 0 6 3 6 7v5a6 6 0 0 1-12 0v-5c0-4 2-7 6-7Z" fill="currentColor"/><circle cx="9.5" cy="10" r="1.4" fill="#191d2b"/><circle cx="14.5" cy="10" r="1.4" fill="#191d2b"/><path d="M8 20l-2 2M16 20l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span><b>Fall Bean Rush</b><small>Obstacle battle royale</small></span>
           </button>
         </div>
 
@@ -656,7 +668,7 @@
             </div>
             <div class="hud" aria-label="Obby status">
               <span class="stat">Stage <b id="obbyLevel">0 / 10</b></span>
-              <span class="stat">Lives <b class="hearts" id="obbyLives">♥♥♥</b></span>
+              <span class="stat">Lives <b class="hearts" id="obbyLives">♥♥♥♥♥</b></span>
               <span class="stat">67s <b id="obbySixtySeven">0</b></span>
             </div>
           </div>
@@ -665,14 +677,14 @@
             <div class="game-overlay" id="obbyOverlay">
               <div class="overlay-card">
                 <h4 id="obbyTitle">Blockarina, ready!</h4>
-                <p id="obbyText">Ten platforms. Three hearts. Time your jump when the marker crosses the green zone. Do not trust the lobby guy called gray_day_guy.</p>
+                <p id="obbyText">Ten platforms. Five hearts. Time your jump when the marker crosses the big green safe zone. Do not trust the lobby guy called gray_day_guy.</p>
                 <button class="btn" id="obbyStart" type="button">Join obby</button>
               </div>
             </div>
           </div>
           <div class="game-foot">
             <button class="btn small" id="obbyJump" type="button">Jump!</button>
-            <p class="game-tip">Press Space or click Jump in the green zone. Blockarina pirouettes on the spot when she lands.</p>
+            <p class="game-tip">Press Space or click Jump in the green safe zone. Five lives, slower markers, wider zones — you've got this, Blockarina.</p>
           </div>
         </div>
 
@@ -730,6 +742,132 @@
               <button class="btn small alt" id="pokeRestart" type="button">Shuffle again</button>
               <p class="memory-win" id="pokeWin" role="status" aria-live="polite"></p>
             </aside>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameMerge" role="tabpanel" aria-labelledby="tabMerge" style="--tab: var(--mauve)" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">3D arena · merge, punch, battle, steal their stuff</span>
+              <h3>Merge Blockarina</h3>
+            </div>
+            <div class="hud" aria-label="Merge arena status">
+              <span class="stat">Opponent <b id="mergeOpponent">SnackRat67</b></span>
+              <span class="stat">Wave <b id="mergeWave">1 / 3</b></span>
+              <span class="stat">Health <b id="mergeHealth">100</b></span>
+              <span class="stat">Loot <b id="mergeLoot">0</b></span>
+            </div>
+          </div>
+          <div class="merge-slots-wrap">
+            <span class="slots-label">5 item slots</span>
+            <div class="merge-slots" id="mergeSlots" role="group" aria-label="Item slots">
+              <button class="merge-slot" type="button" data-slot="0" aria-label="Item slot 1, empty">·</button>
+              <button class="merge-slot" type="button" data-slot="1" aria-label="Item slot 2, empty">·</button>
+              <button class="merge-slot" type="button" data-slot="2" aria-label="Item slot 3, empty">·</button>
+              <button class="merge-slot" type="button" data-slot="3" aria-label="Item slot 4, empty">·</button>
+              <button class="merge-slot" type="button" data-slot="4" aria-label="Item slot 5, empty">·</button>
+            </div>
+            <span class="slots-hint" id="mergeSlotHint">selected: 1 · click a slot to pick it</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mergeCanvas" width="720" height="440" aria-label="Merge Blockarina 3D arena. Move around your base, punch and merge blocks to make rocket launchers, swords, shields and speed boots, then battle the AI opponent and steal their loot. You have five item slots.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="mergeOverlay">
+              <div class="overlay-card">
+                <h4 id="mergeTitle">Merge. Punch. Battle.</h4>
+                <p id="mergeText">You get a base, an AI rival gets a base, and blocks keep spawning. Move to your base and press Punch or Merge to turn blocks into items like a rocket launcher, sword, blaster, shield, or speed boots. You have 5 slots. Use items to beat your opponent, then steal everything they had. Win three waves.</p>
+                <button class="btn" id="mergeStart" type="button">Enter arena</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot">
+            <div class="pad merge-pad">
+              <button class="pad-btn" id="mergeLeft" type="button" aria-label="Move left">◀</button>
+              <button class="pad-btn" id="mergeUp" type="button" aria-label="Move up">▲</button>
+              <button class="pad-btn" id="mergeDown" type="button" aria-label="Move down">▼</button>
+              <button class="pad-btn" id="mergeRight" type="button" aria-label="Move right">▶</button>
+              <button class="pad-btn wide" id="mergePunch" type="button">Punch</button>
+              <button class="pad-btn wide" id="mergeMerge" type="button">Merge</button>
+              <button class="pad-btn wide" id="mergeUse" type="button">Use item</button>
+            </div>
+            <p class="game-tip">WASD / arrows move · Space punch · M merge · E use item · 1-5 pick slot · or tap the buttons.</p>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameVoxel" role="tabpanel" aria-labelledby="tabVoxel" style="--tab: var(--green)" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">Minecraft-style · first-person 3D voxel world</span>
+              <h3>Block World 3D</h3>
+            </div>
+            <div class="hud" aria-label="Voxel world status">
+              <span class="stat">Block <b id="voxelSelected">Grass</b></span>
+              <span class="stat">Mined <b id="voxelMined">0</b></span>
+              <span class="stat">Placed <b id="voxelPlaced">0</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="voxelCanvas" width="720" height="440" aria-label="Block World 3D. A first-person 3D voxel world with grass, dirt, stone, trees, and water. Move with WASD, look by dragging or using arrow keys, mine blocks with click or E, place blocks with right-click or Q, jump with Space, and pick blocks with 1 to 6.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="voxelOverlay">
+              <div class="overlay-card">
+                <h4 id="voxelTitle">Build a blocky world</h4>
+                <p id="voxelText">Explore a real 3D voxel island of grass, dirt, stone, trees, and water. WASD moves, drag or arrow keys look around, click or E mines, right-click or Q places, Space jumps, and 1-6 picks a block from the hotbar. On touch, use the buttons below the world.</p>
+                <button class="btn" id="voxelStart" type="button">Start exploring</button>
+              </div>
+            </div>
+          </div>
+          <div class="voxel-hotbar" id="voxelHotbar" role="group" aria-label="Block hotbar">
+            <button class="hotbar-slot on" type="button" data-block="1"><span class="hb-cube" style="--c:#6d8f4e"></span>Grass<small data-count="1">16</small></button>
+            <button class="hotbar-slot" type="button" data-block="2"><span class="hb-cube" style="--c:#7a5436"></span>Dirt<small data-count="2">16</small></button>
+            <button class="hotbar-slot" type="button" data-block="3"><span class="hb-cube" style="--c:#8b8b94"></span>Stone<small data-count="3">16</small></button>
+            <button class="hotbar-slot" type="button" data-block="4"><span class="hb-cube" style="--c:#a9803f"></span>Wood<small data-count="4">12</small></button>
+            <button class="hotbar-slot" type="button" data-block="5"><span class="hb-cube" style="--c:#4f8f4a"></span>Leaves<small data-count="5">12</small></button>
+            <button class="hotbar-slot" type="button" data-block="6"><span class="hb-cube" style="--c:#4d8fc4"></span>Water<small data-count="6">12</small></button>
+          </div>
+          <div class="game-foot">
+            <div class="pad voxel-pad">
+              <button class="pad-btn" id="voxelFwd" type="button" aria-label="Move forward">▲</button>
+              <button class="pad-btn" id="voxelBack" type="button" aria-label="Move back">▼</button>
+              <button class="pad-btn" id="voxelLeft" type="button" aria-label="Strafe left">◀</button>
+              <button class="pad-btn" id="voxelRight" type="button" aria-label="Strafe right">▶</button>
+              <button class="pad-btn wide" id="voxelTurnL" type="button">Turn ⟲</button>
+              <button class="pad-btn wide" id="voxelTurnR" type="button">Turn ⟳</button>
+              <button class="pad-btn wide" id="voxelJump" type="button">Jump</button>
+              <button class="pad-btn wide" id="voxelMine" type="button">Mine</button>
+              <button class="pad-btn wide" id="voxelPlace" type="button">Place</button>
+            </div>
+            <p class="game-tip">WASD move · drag / arrows look · click or E mine · right-click or Q place · Space jump · 1-6 pick block.</p>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameFall" role="tabpanel" aria-labelledby="tabFall" style="--tab: var(--peach)" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">Fall Guys-style · 8 beans, 4 qualify</span>
+              <h3>Fall Bean Rush</h3>
+            </div>
+            <div class="hud" aria-label="Fall Bean Rush status">
+              <span class="stat">Place <b id="fallPlace">8 / 8</b></span>
+              <span class="stat">Time <b id="fallTime">45</b>s</span>
+              <span class="stat">Qualified <b id="fallQualified">0 / 4</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="fallCanvas" width="720" height="440" aria-label="Fall Bean Rush. Guide a colorful bean down a wobbly obstacle course, dodge moving sweepers, jump hurdles and bouncy balls, and finish in the top four of eight beans to qualify.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="fallOverlay">
+              <div class="overlay-card">
+                <h4 id="fallTitle">Ready to wobble?</h4>
+                <p id="fallText">Eight beans, one wild obstacle course, four qualification spots. Move left and right to dodge moving sweepers, jump over hurdles and bouncy balls, and reach the finish line in the top four before the timer runs out.</p>
+                <button class="btn" id="fallStart" type="button">Start race</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot">
+            <div class="pad fall-pad">
+              <button class="pad-btn" id="fallLeft" type="button" aria-label="Move left">◀</button>
+              <button class="pad-btn" id="fallRight" type="button" aria-label="Move right">▶</button>
+              <button class="pad-btn wide" id="fallJump" type="button">Jump</button>
+            </div>
+            <p class="game-tip">A/D or arrows move · Space / W / Up jump · or tap the buttons. Top four beans qualify!</p>
           </div>
         </div>
       </div>

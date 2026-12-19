@@ -963,3 +963,48 @@ html[data-theme="light"] .kicker { color: #5c5f73; }
   .hud { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
   .mc-palette { grid-template-columns: 1fr 1fr; }
 }
+
+/* ================= final feedback games ================= */
+.merge-slots-wrap {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+  margin: 0 0 12px; padding: 9px 12px; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--panel-2);
+}
+.slots-label {
+  font-family: var(--mono); font-size: 0.56rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);
+}
+.merge-slots { display: flex; gap: 6px; flex-wrap: wrap; }
+.merge-slot {
+  width: 44px; height: 44px; padding: 0; border-radius: 11px;
+  border: 1px solid var(--line-strong); background: rgba(0,0,0,0.16);
+  color: var(--muted); font-size: 1.1rem; font-weight: 900; line-height: 1;
+  display: grid; place-items: center; position: relative;
+}
+.merge-slot:hover { border-color: var(--mauve); color: var(--ink); }
+.merge-slot.filled { border-color: var(--mauve); background: color-mix(in srgb, var(--mauve) 14%, transparent); color: var(--ink); }
+.merge-slot.selected { box-shadow: 0 0 0 2px var(--mauve), inset 0 0 0 1px var(--mauve); }
+.merge-slot .slot-num {
+  position: absolute; left: 4px; top: 2px; font-family: var(--mono);
+  font-size: 0.48rem; color: var(--faint); font-weight: 800;
+}
+.slots-hint { font-family: var(--mono); font-size: 0.54rem; color: var(--faint); letter-spacing: 0.04em; }
+.merge-pad { align-items: center; }
+.merge-pad .pad-btn { white-space: nowrap; }
+.voxel-hotbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hotbar-slot {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--ink);
+  border-radius: 10px; padding: 6px 9px; font-size: 0.72rem; font-weight: 800;
+}
+.hotbar-slot small { font-family: var(--mono); font-size: 0.56rem; color: var(--faint); }
+.hotbar-slot.on { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.hb-cube { width: 14px; height: 14px; border-radius: 2px; background: var(--c); border: 1px solid rgba(0,0,0,0.4); flex: 0 0 auto; }
+.voxel-pad { align-items: center; }
+.fall-pad { align-items: center; }
+@media (max-width: 560px) {
+  .merge-slot { width: 38px; height: 38px; font-size: 0.95rem; }
+  .hotbar-slot { padding: 5px 7px; font-size: 0.64rem; }
+  .merge-slots-wrap { gap: 6px; padding: 7px 9px; }
+  .slots-hint { width: 100%; }
+}
