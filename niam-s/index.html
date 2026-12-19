@@ -664,44 +664,63 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="kicker rainbow">60 second build</span>
-          <h2 id="sec-castle">Rainbow <span class="accent-green">castle builder</span></h2>
+          <span class="kicker rainbow">7 levels · 1 final boss</span>
+          <h2 id="sec-castle">Rainbow Bay <span class="accent-green">castle fighters</span></h2>
         </div>
-        <p>Click a block to stack it. Dragons swoop in and knock the top block off whatever they fly through. Keep something standing for sixty seconds. Then look at the real castle photos.</p>
+        <p>Build a rainbow castle, then fight on it! Collect bricks to raise the castle, then battle through seven levels of shadow monsters, dragons and ink knights. The last level is King Rainbow Godzilla. Beat a level to unlock the next one.</p>
       </div>
 
       <div class="game-shell">
         <div class="game-top">
           <div>
-            <h3>Hold the tower</h3>
-            <p>Dragons go for the highest block they can reach. Build wide as well as tall.</p>
+            <h3>Castle Fighters</h3>
+            <p>Build the castle, use its ramparts and cover, then defeat every wave. Final boss: King Rainbow Godzilla.</p>
           </div>
           <div class="hud">
-            <span class="stat">Time <b id="towerTime">60</b></span>
-            <span class="stat">Blocks <b id="towerBlocks">0</b></span>
+            <span class="stat">Level <b id="towerLevel">1 / 7</b></span>
+            <span class="stat">Health <b id="towerHealth">100</b></span>
+            <span class="stat">Enemy <b id="towerEnemy">—</b></span>
+            <span class="stat">Castle <b id="towerCastle">—</b></span>
             <span class="stat">Score <b id="towerScore">0</b></span>
           </div>
         </div>
+        <div class="fight-bars" aria-hidden="true">
+          <div class="fight-bar-row"><span class="fight-name">Niam</span><div class="fight-bar"><i id="playerBar"></i></div></div>
+          <div class="fight-bar-row"><span class="fight-name" id="enemyName">Enemy</span><div class="fight-bar enemy"><i id="enemyBar"></i></div></div>
+        </div>
         <div class="stage-wrap" id="towerWrap">
-          <canvas id="towerCanvas" width="960" height="540" aria-label="A rainbow castle tower. Choose a column with the arrow keys or by moving the mouse, then press Space or click to drop a block. Dragons knock blocks off. Keep the tower standing for sixty seconds.">Your browser needs canvas for the castle game.</canvas>
-          <div class="stage-overlay hide" id="towerOverlay">
-            <div class="overlay-card">
-              <h4 id="towerTitle">Castle down!</h4>
-              <p id="towerText">The dragons win this one.</p>
-              <button class="btn" id="towerAgain" type="button">Build it again</button>
+          <canvas id="towerCanvas" width="960" height="540" aria-label="Rainbow Bay Castle Fighters. Build a castle from rainbow bricks, then fight enemies on and around it using A and D to move, W or Space to jump, J to attack, F for a rainbow blast, K to block, and L to dash. Defeat seven levels ending with King Rainbow Godzilla.">Your browser needs canvas for the castle fighting game.</canvas>
+          <div class="stage-overlay" id="towerOverlay">
+            <div class="overlay-card fight-card">
+              <h4 id="towerTitle">Rainbow Bay: Castle Fighters</h4>
+              <p id="towerText">Build a rainbow castle, then fight on it! Seven levels, shadow fighters and a final boss: King Rainbow Godzilla.</p>
+              <div class="overlay-keys" id="towerKeys"><span>A D / ← → move</span><span>W / ↑ / Space jump</span><span>J attack</span><span>F rainbow blast</span><span>K block</span><span>L dash</span><span>B build castle</span></div>
+              <div class="level-grid" id="levelGrid" aria-label="Choose a level"></div>
+              <div class="overlay-actions">
+                <button class="btn" id="towerAgain" type="button">Start level 1</button>
+                <button class="btn small alt" id="towerMenuBtn" type="button">Levels</button>
+              </div>
             </div>
           </div>
         </div>
-        <div class="game-bar">
-          <div class="dpad" role="group" aria-label="Choose a column">
-            <button class="left" type="button" data-tower="left" aria-label="Column left">◀</button>
-            <button class="right" type="button" data-tower="right" aria-label="Column right">▶</button>
+        <div class="game-bar fight-controls">
+          <div class="fight-pad" role="group" aria-label="Move and jump">
+            <button class="fight-btn" type="button" data-fight="left" aria-label="Move left">◀</button>
+            <button class="fight-btn" type="button" data-fight="right" aria-label="Move right">▶</button>
+            <button class="fight-btn jump" type="button" data-fight="jump" aria-label="Jump">⤒</button>
           </div>
-          <button class="btn small green" id="dropBtn" type="button">⬇ Drop a block</button>
-          <button class="btn small alt" id="towerRestart" type="button">Start over</button>
+          <div class="fight-pad actions" role="group" aria-label="Fight actions">
+            <button class="fight-btn atk" type="button" data-fight="attack" aria-label="Attack with rainbow sword">⚔</button>
+            <button class="fight-btn" type="button" data-fight="blast" aria-label="Fire a rainbow blast">🌈</button>
+            <button class="fight-btn" type="button" data-fight="block" aria-label="Block">🛡</button>
+            <button class="fight-btn" type="button" data-fight="dash" aria-label="Dash">💨</button>
+          </div>
+          <button class="btn small green" id="buildCastleBtn" type="button">🔨 Build castle</button>
+          <button class="btn small alt" id="towerRestart" type="button">Restart level</button>
+          <button class="btn small alt" id="towerLevelsBtn" type="button">Levels</button>
           <p class="build-note" id="towerNote" role="status" aria-live="polite"></p>
           <span class="grow"></span>
-          <p class="game-tip">Blocks: ← → to aim, Space to drop. Gold blocks are worth 3.</p>
+          <p class="game-tip">Move A/D or ← → · Jump W/↑/Space · Attack J · Blast F · Block K (hold) · Dash L · Build B</p>
         </div>
       </div>
 

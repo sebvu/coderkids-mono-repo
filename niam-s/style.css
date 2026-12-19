@@ -292,6 +292,13 @@
     .reader { padding: 13px; }
     .modal { padding: 7px; }
     .game-tip { flex-basis: 100%; }
+    .fight-bars { padding: 6px 9px; }
+    .fight-name { flex-basis: 70px; font-size: 0.62rem; }
+    .fight-card p { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+    .level-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 6px 0 8px; }
+    .level-grid button { padding: 4px 3px; font-size: 0.58rem; text-align: center; }
+    .fight-controls .fight-pad { gap: 4px; }
+    .fight-btn { min-width: 40px; height: 38px; }
   }
 
   /* ============ added: nav, hero, tooling ============ */
@@ -357,8 +364,30 @@
   .scroll-pane p { margin-bottom: 9px; font-size: 0.92rem; }
   .scroll-chapter p:last-child { margin-bottom: 0; }
 
-  /* ============ added: castle game bits ============ */
-  #towerWrap canvas { display: block; width: 100%; height: auto; touch-action: manipulation; cursor: pointer; }
+  /* ============ added: castle fighting game ============ */
+  #towerWrap canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .fight-bars { display: grid; gap: 5px; padding: 8px 14px; background: #1b2540; }
+  .fight-bar-row { display: flex; align-items: center; gap: 8px; }
+  .fight-name { flex: 0 0 116px; color: #fff; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fight-bar { flex: 1; height: 12px; border: 2px solid #fff; border-radius: 999px; background: #0e1528; overflow: hidden; }
+  .fight-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #43e0c8, #43b85c, #ffd93d); transition: width 0.12s linear; }
+  .fight-bar.enemy i { background: linear-gradient(90deg, #ff7eb6, #e63946, #9b5de5); }
+  .stage-overlay { overflow-y: auto; }
+  .fight-card { width: min(520px, 96%); max-height: 100%; overflow-y: auto; }
+  .overlay-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .level-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 10px 0 12px; }
+  .level-grid[hidden] { display: none; }
+  .level-grid button { border: 2px solid var(--ink); border-radius: 9px; background: #f4f9ff; color: var(--ink); padding: 6px 8px; font-weight: 800; font-size: 0.72rem; text-align: left; cursor: pointer; box-shadow: 2px 2px 0 rgba(28,36,64,0.2); }
+  .level-grid button:hover:not([disabled]) { background: #ffe98a; }
+  .level-grid button[disabled] { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+  .level-grid button.current { outline: 3px solid var(--blue); }
+  .fight-controls .fight-pad { display: flex; gap: 6px; }
+  .fight-btn { min-width: 44px; height: 42px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 900; font-size: 1.05rem; line-height: 1; box-shadow: 2px 2px 0 var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .fight-btn:active, .fight-btn.on { transform: translate(2px, 2px); box-shadow: none; background: #ffe98a; }
+  .fight-pad.actions .fight-btn.atk { background: #ffd93d; }
+  .fight-pad.actions .fight-btn[data-fight="blast"] { background: #d9c7ff; }
+  .fight-pad.actions .fight-btn[data-fight="block"] { background: #bfe8ff; }
+  .fight-pad.actions .fight-btn[data-fight="dash"] { background: #c9f5d8; }
   .castle-gallery { margin-top: 18px; }
   .castle-gallery h3 { text-transform: uppercase; font-size: 1.05rem; margin-bottom: 8px; }
 
