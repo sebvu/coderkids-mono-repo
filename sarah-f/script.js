@@ -1004,7 +1004,8 @@
       { kind: "ferris", x: 27 * TILE, y: 7 * TILE, ix: 27 * TILE, iy: 12.3 * TILE, w: 250, h: 320, label: "Ride the Ferris wheel", ride: "ferris", title: "The Ferris Wheel", text: "Up, up, and over the whole fair." },
       { kind: "carousel", x: 30 * TILE, y: 19 * TILE, ix: 30 * TILE, iy: 23.8 * TILE, w: 240, h: 210, label: "Ride the carousel", ride: "carousel", title: "The Carousel", text: "Pick a painted pony and hold the pole." },
       { kind: "swing", x: 23 * TILE, y: 28 * TILE, ix: 23 * TILE, iy: 31.7 * TILE, w: 180, h: 250, label: "Ride the giant swing", ride: "swing", title: "The Giant Swing", text: "Feet up. The whole sky tips over." },
-      { kind: "slide", x: 8 * TILE, y: 28 * TILE, ix: 8 * TILE, iy: 32.8 * TILE, w: 190, h: 240, label: "Ride the curly slide", ride: "slide", title: "The Curly Slide", text: "One last push and down you go." }
+      { kind: "slide", x: 8 * TILE, y: 28 * TILE, ix: 8 * TILE, iy: 32.8 * TILE, w: 190, h: 240, label: "Ride the curly slide", ride: "slide", title: "The Curly Slide", text: "One last push and down you go." },
+      { kind: "seesaw", x: 12 * TILE, y: 33 * TILE, ix: 12 * TILE, iy: 33.8 * TILE, w: 130, h: 80, label: "Ride the seesaw", ride: "seesaw", title: "The Seesaw", text: "Up and down, bump, up and down!" }
     ];
     rides.forEach(function (r) {
       var s = makeSprite(r.kind, r.x, r.y, r.w, r.h);
@@ -1018,9 +1019,8 @@
       sprites.push(s);
     });
 
-    // seesaws, hay bales, pumpkins
+    // hay bales, pumpkins
     [[9, 32], [12, 31]].forEach(function (p) { sprites.push(makeSprite("hay", p[0] * TILE, p[1] * TILE, 90, 66)); });
-    sprites.push(makeSprite("seesaw", 12 * TILE, 33 * TILE, 130, 80));
     for (var n = 0; n < 7; n++) {
       var p = makeSprite("pumpkin", (4.7 + (n % 3) * 1.1) * TILE, (20 + Math.floor(n / 3) * 0.9) * TILE, 54, 46);
       p.action = "Pick a pumpkin";
@@ -1977,7 +1977,41 @@
       ctx.lineTo(W / 2 + Math.cos(ang) * 390, H / 2 + Math.sin(ang) * 300); ctx.stroke();
     }
   }
-  var scenes = { ferris: ferris, carousel: carousel, swing: swing, slide: slide };
+  function seesaw(time) {
+    sky();
+    fairBelow(100);
+    // playground ground
+    ctx.fillStyle = "#c98d5a"; ctx.fillRect(0, H - 150, W, 150);
+    ctx.fillStyle = "rgba(255,233,201,0.35)";
+    for (var g = 0; g < 12; g++) ctx.fillRect((g * 79) % W, H - 120, 44, 8);
+    // fulcrum
+    ctx.fillStyle = "#5b2a6e"; ctx.strokeStyle = "#2b1b33"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(W / 2, H / 2 + 48); ctx.lineTo(W / 2 - 56, H / 2 + 118); ctx.lineTo(W / 2 + 56, H / 2 + 118); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // tilting plank and handles
+    var tilt = Math.sin(time * 2.4) * 0.36;
+    ctx.save(); ctx.translate(W / 2, H / 2 + 70); ctx.rotate(tilt);
+    ctx.fillStyle = "#f4624f"; ctx.strokeStyle = "#2b1b33"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-270, -18, 540, 36, 18) : ctx.rect(-270, -18, 540, 36); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffcf5c"; ctx.fillRect(-190, -28, 70, 20); ctx.fillRect(120, -28, 70, 20);
+    ctx.strokeStyle = "#2b1b33"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-220, -18); ctx.lineTo(-220, -86); ctx.moveTo(220, -18); ctx.lineTo(220, -86); ctx.stroke();
+    ctx.strokeStyle = "#ffe9c9"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-220, -18); ctx.lineTo(-220, -86); ctx.moveTo(220, -18); ctx.lineTo(220, -86); ctx.stroke();
+    ctx.restore();
+    // bobbing riders
+    var side = Math.sin(time * 2.4) > 0 ? -1 : 1;
+    for (var r = -1; r <= 1; r += 2) {
+      var ry = H / 2 + 70 + Math.sin(time * 2.4) * 115 * r;
+      var rx = W / 2 + r * 210;
+      ctx.fillStyle = r === side ? "#ffcf5c" : "#ff9bb5"; ctx.strokeStyle = "#2b1b33"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(rx, ry - 26, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#2b1b33";
+      ctx.beginPath(); ctx.arc(rx - 7, ry - 29, 2.6, 0, Math.PI * 2); ctx.arc(rx + 7, ry - 29, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = "rgba(43,27,51,0.55)"; ctx.font = "800 18px Trebuchet MS, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("up and down!", W / 2, H - 24);
+  }
+  var scenes = { ferris: ferris, carousel: carousel, swing: swing, slide: slide, seesaw: seesaw };
 
   function draw() {
     if (!kind) return;
@@ -2007,12 +2041,17 @@
     if (window.__sarahSfx) window.__sarahSfx(660, 0.12, "triangle", 0.03);
   }
   function closeRide() {
+    var wasOpen = open;
     open = false;
     layer.classList.remove("open");
     layer.setAttribute("aria-hidden", "true");
     kind = null;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (window.__sarahWorld) window.__sarahWorld.resume();
+    if (wasOpen) {
+      var worldCanvas = document.getElementById("worldCanvas");
+      if (worldCanvas) { try { worldCanvas.focus({ preventScroll: true }); } catch (err) { worldCanvas.focus(); } }
+    }
     if (window.__sarahSfx) window.__sarahSfx(440, 0.1, "sine", 0.02);
   }
   off.addEventListener("click", closeRide);
@@ -3061,10 +3100,21 @@
     musicBtn.setAttribute("aria-label", on ? "Pause Wings Over This Wide-Open Land" : "Play Wings Over This Wide-Open Land");
     musicLabel.textContent = on ? "Music on" : "Music";
   }
+  track.volume = 1;
+  track.muted = false;
   paintMusic();
   musicBtn.addEventListener("click", function () {
-    if (track.paused) { track.play().catch(function () {}); } else { track.pause(); }
+    if (track.paused) {
+      track.muted = false;
+      if (track.volume === 0) track.volume = 1;
+      var playing = track.play();
+      if (playing && playing.catch) playing.catch(function () { paintMusic(); });
+    } else {
+      track.pause();
+    }
   });
   track.addEventListener("play", paintMusic);
   track.addEventListener("pause", paintMusic);
+  track.addEventListener("ended", paintMusic);
+  track.addEventListener("error", paintMusic);
 })();

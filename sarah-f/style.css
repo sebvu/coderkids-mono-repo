@@ -161,7 +161,7 @@ p { margin: 0; }
 .lookpad { position: absolute; right: 10px; bottom: 46px; width: 96px; height: 96px; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.7); background: rgba(43,27,51,0.2); pointer-events: auto; touch-action: none; display: grid; place-items: center; color: #fff; font-size: 0.6rem; }
 .ride-btn { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); pointer-events: auto; display: none; background: var(--butter); color: #2b1b33; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 18px; font-family: var(--display); font-size: 0.78rem; box-shadow: 3px 3px 0 var(--ink); }
 .ride-btn.show { display: block; animation: pulse 1.2s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: translateX(-50%) scale(1.06); } }
+@keyframes pulse { 50% { box-shadow: 4px 4px 0 var(--ink), 0 0 0 5px rgba(255,207,92,0.45); } }
 .world-hudbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; align-items: center; }
 .world-hudbar .chip { border: 2px solid var(--ink); border-radius: 999px; background: #fff; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; }
 .world-hudbar .chip b { color: var(--coral-deep); }
@@ -381,6 +381,8 @@ p { margin: 0; }
 .lyrics summary:hover { text-decoration: underline; }
 .lyric-sheet { margin-top: 8px; border-left: 3px solid var(--butter); padding: 2px 0 2px 12px; }
 .verseline { margin: 0 0 3px; line-height: 1.5; color: #ffe9c9; }
+.verseline.lyric-label { margin: 10px 0 4px; font-size: 0.68rem; letter-spacing: 0.08em; color: #ffcf5c; font-weight: 800; }
+.lyric-sheet .verseline.lyric-label:first-child { margin-top: 0; }
 .verseline.chorus { color: var(--sun-ink); font-weight: 800; }
 .lyric-sheet p + p.chorus { margin-top: 8px; }
 .band-h { margin-top: 18px; font-size: 0.92rem; text-transform: uppercase; color: var(--sun-ink); }
