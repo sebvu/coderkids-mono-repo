@@ -208,9 +208,9 @@
       <div class="section-head">
         <div>
           <span class="kicker red">Today's lineup</span>
-          <h2>Five games for a <span class="accent-blue">happy</span> day</h2>
+          <h2>Nine games for a <span class="accent-blue">happy</span> day</h2>
         </div>
-        <p>Pick a sport, a block world, an obby, or a Pokémon memory match. Every game works with a mouse, a finger, or the keyboard.</p>
+        <p>Pick a soccer challenge, a 3D block arena, a voxel world, an obby, or a Pokémon memory match. Every game works with a mouse, a finger, or the keyboard.</p>
       </div>
       <div class="lineup">
         <a class="event-card" href="#arcade" data-open="penalty">
@@ -235,6 +235,30 @@
           <span class="event-icon" aria-hidden="true">🟡</span>
           <h3>Poké-Pairs</h3>
           <p>Six silly creatures, twelve cards, one very proud Chonkrat cameo. Match them all.</p>
+          <span class="go">Play now →</span>
+        </a>
+        <a class="event-card" href="#arcade" data-open="freeKick">
+          <span class="event-icon" aria-hidden="true">🥅</span>
+          <h3>Free Kick Frenzy</h3>
+          <p>Five free kicks, a wall, a keeper, and a curve you control. Bend it into the corner.</p>
+          <span class="go">Play now →</span>
+        </a>
+        <a class="event-card" href="#arcade" data-open="keeper">
+          <span class="event-icon" aria-hidden="true">🧤</span>
+          <h3>Keeper Hero</h3>
+          <p>Eight shots flying at your goal. Move, dive, and save at least five to win.</p>
+          <span class="go">Play now →</span>
+        </a>
+        <a class="event-card" href="#arcade" data-open="merge">
+          <span class="event-icon" aria-hidden="true">🧱</span>
+          <h3>Merge Blockarina</h3>
+          <p>A 3D block arena. Merge, punch for loot, use five item slots, and beat three rivals.</p>
+          <span class="go">Play now →</span>
+        </a>
+        <a class="event-card" href="#arcade" data-open="mine">
+          <span class="event-icon" aria-hidden="true">🟩</span>
+          <h3>3D Minecraft</h3>
+          <p>A real 3D voxel world. Walk, look, mine, and place blocks across grass, stone, water, and trees.</p>
           <span class="go">Play now →</span>
         </a>
         <a class="event-card" href="#tower">
@@ -436,7 +460,7 @@
           <span class="kicker red">The arcade</span>
           <h2 id="arcadeHead">Pick your <span class="accent-blue">sport</span></h2>
         </div>
-        <p>Four little games, all built into this page. No downloads, no accounts, no waiting for the Wi-Fi.</p>
+        <p>Eight little games, all built into this page. No downloads, no accounts, no waiting for the Wi-Fi.</p>
       </div>
       <div class="arcade-shell">
         <div class="gtabs" role="tablist" aria-label="Arcade games">
@@ -444,6 +468,10 @@
           <button class="gtab" id="tabBlock" type="button" role="tab" aria-selected="false" aria-controls="gameBlock"><span class="ico" aria-hidden="true">⛏</span><span>Block Bash<small>Minecraft catch</small></span></button>
           <button class="gtab" id="tabObby" type="button" role="tab" aria-selected="false" aria-controls="gameObby"><span class="ico" aria-hidden="true">🟥</span><span>Obby Sprint<small>Roblox timing</small></span></button>
           <button class="gtab" id="tabPoke" type="button" role="tab" aria-selected="false" aria-controls="gamePoke"><span class="ico" aria-hidden="true">🟡</span><span>Poké-Pairs<small>Memory match</small></span></button>
+          <button class="gtab" id="tabFreeKick" type="button" role="tab" aria-selected="false" aria-controls="gameFreeKick"><span class="ico" aria-hidden="true">🥅</span><span>Free Kick Frenzy<small>Curve it in</small></span></button>
+          <button class="gtab" id="tabKeeper" type="button" role="tab" aria-selected="false" aria-controls="gameKeeper"><span class="ico" aria-hidden="true">🧤</span><span>Keeper Hero<small>Save the shots</small></span></button>
+          <button class="gtab" id="tabMerge" type="button" role="tab" aria-selected="false" aria-controls="gameMerge"><span class="ico" aria-hidden="true">🧱</span><span>Merge Blockarina<small>3D block battle</small></span></button>
+          <button class="gtab" id="tabMine" type="button" role="tab" aria-selected="false" aria-controls="gameMine"><span class="ico" aria-hidden="true">🟩</span><span>3D Minecraft<small>Voxel builder</small></span></button>
         </div>
 
         <div class="game-pane" id="gamePenalty" role="tabpanel" aria-labelledby="tabPenalty">
@@ -558,6 +586,155 @@
               <button class="btn small alt" id="pokeRestart" type="button">Shuffle again</button>
               <p class="memory-win" id="pokeWin" role="status" aria-live="polite"></p>
             </aside>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameFreeKick" role="tabpanel" aria-labelledby="tabFreeKick" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">Soccer · five free kicks</span>
+              <h3>Free Kick Frenzy</h3>
+            </div>
+            <div class="hud" aria-label="Free Kick status">
+              <span class="stat">Goals <b id="fkGoals">0</b></span>
+              <span class="stat">Kicks <b id="fkShots">0 / 5</b></span>
+              <span class="stat">Last <b id="fkLast">—</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="freeKickCanvas" width="720" height="420" aria-label="Free Kick Frenzy. Aim left and right, add curve to bend around the wall, time your kick, and score at least three goals in five kicks.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="freeKickOverlay">
+              <div class="overlay-card">
+                <h4 id="fkTitle">Free Kick Frenzy!</h4>
+                <p id="fkText">Five free kicks. Aim for a corner, bend the ball around the wall with curve, and catch the power meter in the sweet spot. Score three or more to win.</p>
+                <button class="btn green" id="fkStart" type="button">Line up the first kick</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot">
+            <div class="goal-row" role="group" aria-label="Free kick controls">
+              <button class="btn small blue" id="fkAimLeft" type="button">↖ Aim left</button>
+              <button class="btn small blue" id="fkAimRight" type="button">Aim right ↗</button>
+              <button class="btn small alt" id="fkCurveLeft" type="button">↩ Curve left</button>
+              <button class="btn small alt" id="fkCurveRight" type="button">Curve right ↪</button>
+              <button class="btn small green" id="fkKick" type="button">⚽ Kick!</button>
+            </div>
+            <p class="game-tip">←/→ aim, A/D curve the ball, Space or Kick when the power meter is in the green. Bend it around the wall and away from the keeper.</p>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameKeeper" role="tabpanel" aria-labelledby="tabKeeper" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">Soccer · eight shots</span>
+              <h3>Keeper Hero</h3>
+            </div>
+            <div class="hud" aria-label="Keeper Hero status">
+              <span class="stat">Saves <b id="keeperSaves">0</b></span>
+              <span class="stat">Shots <b id="keeperShots">0 / 8</b></span>
+              <span class="stat">Last <b id="keeperStatus">—</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="keeperCanvas" width="720" height="420" aria-label="Keeper Hero. Move the goalkeeper left and right and dive to save at least five of eight shots.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="keeperOverlay">
+              <div class="overlay-card">
+                <h4 id="keeperTitle">Keeper Hero!</h4>
+                <p id="keeperText">You are the goalkeeper. Eight shots are coming. Slide left and right, then dive to stretch your reach. Save five or more to win the shootout.</p>
+                <button class="btn blue" id="keeperStart" type="button">Take your gloves</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot">
+            <div class="goal-row" role="group" aria-label="Goalkeeper controls">
+              <button class="btn small blue" id="keeperLeft" type="button">◀ Move left</button>
+              <button class="btn small" id="keeperDive" type="button">🤾 Dive!</button>
+              <button class="btn small blue" id="keeperRight" type="button">Move right ▶</button>
+            </div>
+            <p class="game-tip">A/D, arrow keys, or drag to move. Space or Dive stretches your gloves for a big save. Keep the ball out of the net.</p>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameMerge" role="tabpanel" aria-labelledby="tabMerge" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">3D arena · merge &amp; battle</span>
+              <h3>Merge Blockarina</h3>
+            </div>
+            <div class="hud" aria-label="Merge Blockarina status">
+              <span class="stat">Health <b id="mergeHealth">100</b></span>
+              <span class="stat">Opponent <b id="mergeOpponent">1 / 3</b></span>
+              <span class="stat">Loot <b id="mergeLoot">0</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mergeCanvas" width="720" height="420" aria-label="Merge Blockarina 3D arena. Move around your base, merge matching blocks, punch blocks for items, and battle three AI opponents.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="mergeOverlay">
+              <div class="overlay-card">
+                <h4 id="mergeTitle">Merge Blockarina!</h4>
+                <p id="mergeText">Blocks pop up on your blue base. Stand close and punch them for items, or merge two matching blocks into a bigger one for better loot. Pick a slot, use rockets, shields and boots, and defeat all three opponents. Defeated rivals drop their loot for you.</p>
+                <button class="btn green" id="mergeStart" type="button">Enter the arena</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot merge-foot">
+            <div class="slots" id="mergeSlots" role="group" aria-label="Item slots"></div>
+            <div class="merge-controls">
+              <div class="dpad" role="group" aria-label="Move around the arena">
+                <button class="pad-btn dpad-up" id="mergeUp" type="button" aria-label="Move up">▲</button>
+                <button class="pad-btn dpad-left" id="mergeLeft" type="button" aria-label="Move left">◀</button>
+                <button class="pad-btn dpad-down" id="mergeDown" type="button" aria-label="Move down">▼</button>
+                <button class="pad-btn dpad-right" id="mergeRight" type="button" aria-label="Move right">▶</button>
+              </div>
+              <div class="action-pad" role="group" aria-label="Block actions">
+                <button class="btn small" id="mergePunch" type="button">👊 Punch</button>
+                <button class="btn small blue" id="mergeDoMerge" type="button">🔀 Merge</button>
+                <button class="btn small green" id="mergeUse" type="button">✨ Use item</button>
+              </div>
+            </div>
+            <p class="game-tip">WASD or arrows to move. Space punches a nearby block (or a rival). E merges two matching blocks on your base. 1–5 pick a slot, F or Use fires the item. Defeated rivals drop loot and items.</p>
+          </div>
+        </div>
+
+        <div class="game-pane" id="gameMine" role="tabpanel" aria-labelledby="tabMine" hidden>
+          <div class="game-head">
+            <div>
+              <span class="game-kicker">Voxel world · mine &amp; build</span>
+              <h3>3D Minecraft</h3>
+            </div>
+            <div class="hud" aria-label="3D Minecraft status">
+              <span class="stat">Mined <b id="mineBroken">0</b></span>
+              <span class="stat">Placed <b id="minePlaced">0</b></span>
+              <span class="stat">Holding <b id="mineHolding">Grass</b></span>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mineCanvas" width="720" height="420" aria-label="3D Minecraft voxel world. Walk, look around, break blocks, place blocks from the hotbar, and explore grass, trees, water, sand, and stone.">Your browser does not support the game canvas.</canvas>
+            <div class="game-overlay" id="mineOverlay">
+              <div class="overlay-card">
+                <h4 id="mineTitle">3D Minecraft</h4>
+                <p id="mineText">Explore a real 3D block world. Walk with WASD, look around by dragging or with the arrow keys, break blocks with a click or Space, and place the block in your hotbar with right-click or R. Trees, water, sand, stone and grass are all waiting.</p>
+                <button class="btn green" id="mineStart" type="button">Enter the world</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-foot mine-foot">
+            <div class="hotbar" id="mineHotbar" role="group" aria-label="Block hotbar"></div>
+            <div class="mine-controls">
+              <div class="dpad" role="group" aria-label="Move around the world">
+                <button class="pad-btn dpad-up" id="mineUp" type="button" aria-label="Move forward">▲</button>
+                <button class="pad-btn dpad-left" id="mineLeft" type="button" aria-label="Strafe left">◀</button>
+                <button class="pad-btn dpad-down" id="mineDown" type="button" aria-label="Move back">▼</button>
+                <button class="pad-btn dpad-right" id="mineRight" type="button" aria-label="Strafe right">▶</button>
+              </div>
+              <div class="action-pad" role="group" aria-label="World actions">
+                <button class="btn small blue" id="mineLookLeft" type="button">↺ Look left</button>
+                <button class="btn small blue" id="mineLookRight" type="button">Look right ↻</button>
+                <button class="btn small" id="mineBreak" type="button">⛏ Mine</button>
+                <button class="btn small green" id="minePlace" type="button">🧱 Place</button>
+              </div>
+            </div>
+            <p class="game-tip">WASD move · drag or arrow keys look · left click / Space mine · right click / R place · 1–6 pick a block. Aim the crosshair at a block.</p>
           </div>
         </div>
       </div>
