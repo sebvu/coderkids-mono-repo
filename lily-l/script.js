@@ -290,8 +290,16 @@
       answer = rows * each;
       prompt = `A farmer has ${rows} rows of trees. Each row has ${each} trees. How many trees altogether?`;
     }
-    const options = shuffle([answer, answer + 10, answer - 10, answer + 1]);
-    return { prompt, options, answer, passage: false };
+    const distractors = [];
+    for (const offset of [10, -10, 1, -1, 2, -2, 5, -5]) {
+      const candidate = answer + offset;
+      if (candidate > 0 && candidate !== answer && !distractors.includes(candidate)) {
+        distractors.push(candidate);
+      }
+      if (distractors.length === 3) break;
+    }
+    const options = shuffle([answer, ...distractors]);
+    return { prompt, options, answer: options.indexOf(answer), passage: false };
   }
 
   function spellingItem() {
@@ -333,6 +341,7 @@
         feedback.textContent = "🏅 Three of three. Sticker earned!";
         feedback.className = "game-feedback ok";
         progress.textContent = "3 / 3";
+        prompt.className = "game-prompt";
         prompt.textContent = `Nice work, says ${teachers[teacher].name}.`;
         choices.innerHTML = "";
         if (!state.awarded) {
