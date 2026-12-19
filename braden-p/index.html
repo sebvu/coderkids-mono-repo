@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light dark" />
 <title>BRADEN P. · Ender Dragon vs Godzilla ⛏️🐉🔥</title>
-<meta name="description" content="Braden P.'s Minecraft world: a boss battle against the Ender Dragon and Godzilla, a dirt-block poem, a dragon colour book, the song Sonic Speed and Dragon Flame, a ROBLOX report, and true field notes from 2046." />
+<meta name="description" content="Braden P.'s Minecraft world: a six-boss battle from the Ender Dragon and Godzilla through Mecha-King Ghidorah, Mothra, Rodan and Destoroyah, a dirt-block poem, a dragon colour book, the song Sonic Speed and Dragon Flame, a ROBLOX report, and true field notes from 2046." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2320160f'/%3E%3Crect y='22' width='32' height='10' fill='%234f7d24'/%3E%3Crect y='19' width='32' height='4' fill='%236db130'/%3E%3Cpath d='M8 14l4-7 4 5 4-7 4 9-4 3H12z' fill='%239b5cf6'/%3E%3Ccircle cx='13' cy='13' r='1.4' fill='%23ffe9a8'/%3E%3Ccircle cx='20' cy='13' r='1.4' fill='%23ffe9a8'/%3E%3C/svg%3E" />
 <script>
   (function () {
@@ -153,7 +153,7 @@
       <div class="hero-copy">
         <p class="kicker">World save: BRADEN_P · version 2046</p>
         <h1 id="hero-h">ENDER&nbsp;DRAGON<br /><span class="vs">vs</span><br /><span class="gz">GODZILLA</span></h1>
-        <p class="lead">Two bosses. One dirt arena. A pickaxe with your name on it. Braden built this world out of blocks, fire, drums and absolute nerve — and he is being serious.</p>
+        <p class="lead">Six bosses. One arena. A pickaxe with your name on it. Braden built this world out of fire, drums and absolute nerve — and he is being serious.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#boss">Enter the Boss Battle</a>
           <a class="btn ghost" href="#music">Hear the song</a>
@@ -189,9 +189,9 @@
       <div class="section-head">
         <div>
           <p class="kicker">The main event · keyboard + pointer</p>
-          <h2 id="boss-h">BOSS BATTLE: <span class="gz">the End</span>, then the <span class="vs">deep</span></h2>
+          <h2 id="boss-h">BOSS BATTLE: <span class="gz">six bosses</span>, one <span class="vs">arena</span></h2>
         </div>
-        <p>You are the player. Dig up blocks, stack cover, and swing that pickaxe. The dragon dives — then Godzilla climbs out of the lava. Ten hearts. No homework. Go.</p>
+        <p>You are the player. Dig up blocks, stack cover, and swing that pickaxe. The dragon dives, Godzilla climbs out of the lava, and four more bosses are waiting. Ten hearts. No homework. Go.</p>
       </div>
 
       <div class="arena-shell">
@@ -199,20 +199,20 @@
           <div class="hearts" id="hearts" role="img" aria-label="10 hearts of health"></div>
           <div class="hud-stats">
             <span>BLOCKS <b id="blockCount">8</b></span>
-            <span>BOSS <b id="bossName">ENDER DRAGON</b></span>
+            <span>BOSS <b id="bossName">ENDER DRAGON</b> <em id="bossCount">1 / 6</em></span>
           </div>
           <div class="boss-track" aria-hidden="true"><span id="bossFill"></span></div>
           <button class="btn tiny" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
         </div>
 
         <div class="arena-frame">
-          <canvas id="arena" width="960" height="540" tabindex="0" aria-label="Top-down blocky arena. Move with W A S D or arrow keys, or hold the pointer to walk. Space or click swings the pickaxe. B places a block, X breaks one."></canvas>
+          <canvas id="arena" width="960" height="540" tabindex="0" aria-label="Smooth top-down arena. Move with W A S D or arrow keys, or hold the pointer to walk. Space or click swings the pickaxe. B places a block, X breaks one."></canvas>
 
           <div class="arena-overlay" id="overlay">
             <div class="overlay-card">
-              <p class="overlay-kicker" id="overlayKicker">World loaded</p>
-              <h3 id="overlayTitle">The End is open</h3>
-              <p id="overlayText">The Ender Dragon is circling. Then something bigger is coming. Build cover, collect blocks, and swing on the dives.</p>
+              <p class="overlay-kicker" id="overlayKicker">Boss 1 of 6 · Stage 1 — The End</p>
+              <h3 id="overlayTitle">Six bosses are waiting</h3>
+              <p id="overlayText">The Ender Dragon is circling, then Godzilla and four more bosses are coming. Build cover, collect blocks, and swing on the dives.</p>
               <button class="btn primary" id="startBtn" type="button">Start the fight</button>
               <p class="overlay-keys">WASD / arrows · SPACE swing · B place · X break · P pause</p>
             </div>
